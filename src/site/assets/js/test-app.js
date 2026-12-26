@@ -167,6 +167,8 @@ function saveResult(result) {
 function completeTest() {
   const result = calculateTestResult(state.test, state.answers);
   saveResult(result);
+  const countKey = 'daily-test-lab.play-count.v1';
+  safeStorage.set(countKey, (Number(safeStorage.get(countKey, 0)) || 0) + 1);
   const resultUrl = toSiteUrl(`/test/${state.test.slug}/result/?type=${encodeURIComponent(result.id)}`);
   location.assign(resultUrl);
 }

@@ -18,6 +18,8 @@ const defaultPublicSiteUrl = 'https://dtlabkr.dpdns.org';
 const publicSiteUrl = (process.env.PUBLIC_SITE_URL || defaultPublicSiteUrl)
   .replace(/\/$/, '');
 const releaseDate = '2026-08-24';
+const editorialDate = '2026-12-26';
+const editorialGuides = JSON.parse(await readFile(path.join(contentDirectory, 'editorial-guides.json'), 'utf8'));
 const firebaseAppCheckSiteKey = /^[A-Za-z0-9_-]{20,}$/.test(
   process.env.FIREBASE_APP_CHECK_SITE_KEY ?? ''
 )
@@ -164,7 +166,7 @@ function injectGlobalEnhancements(html) {
   ) return html;
   return html.replace(
     '</body>',
-    '    <script type="module" src="/assets/js/locale.js?v=i18n-20261010-1"></script>\n  </body>'
+    '    <script type="module" src="/assets/js/locale.js?v=i18n-20261226-1"></script>\n  </body>'
   );
 }
 
@@ -232,6 +234,17 @@ function ensureSecurityMeta(html) {
   return cleaned.replace('</head>', `    ${securityTags}\n  </head>`);
 }
 
+function renderEditorialGuide(kind, item) {
+  const text = editorialGuides[kind]?.[item.slug];
+  if (!text || item.status !== 'published') return '';
+  const details = kind === 'test'
+    ? `<details class="editorial-types"><summary>결과 유형과 활용 팁 미리 보기</summary>
+       <div class="editorial-type-grid">${item.results.map(result => `<article><h3>${escapeHtml(result.title)}</h3><p>${escapeHtml(result.description)}</p><ul>${result.tips.map(tip => `<li>${escapeHtml(tip)}</li>`).join('')}</ul></article>`).join('')}</div></details>`
+    : '';
+  const heading = { test: '결과를 생활 속에서 활용하는 방법', balance: '함께 나눠볼 이야기', game: '기록을 비교하는 방법' }[kind];
+  return `<section class="editorial-guide" lang="ko"><h2>${heading}</h2><p>${escapeHtml(text)}</p>${details}</section>`;
+}
+
 function createTestPageHtml(test, view) {
   const isResultPage = view === 'result';
   const indexable = test.status === 'published' && !isResultPage;
@@ -281,7 +294,7 @@ function createTestPageHtml(test, view) {
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#6d4aff">
     ${createSeoHead({ route, title, description, indexable, integrations: test.status === 'published', schemas })}
-    <link rel="stylesheet" href="/assets/css/app.css?v=step8-1">
+    <link rel="stylesheet" href="/assets/css/app.css?v=editorial-20261226-1">
   </head>
   <body class="test-detail-page" data-test-slug="${escapeHtml(test.slug)}" data-test-view="${view}">
     <header class="site-header">
@@ -306,6 +319,7 @@ function createTestPageHtml(test, view) {
         <div><h2 id="test-guide-${escapeHtml(test.slug)}">${escapeHtml(test.shortTitle)} 테스트 안내</h2><p>${escapeHtml(test.description)} 총 ${test.questionCount}개 질문에 답하면 나와 가까운 유형과 생활 속 활용 팁을 확인할 수 있습니다. 결과는 재미와 자기이해를 위한 참고 콘텐츠입니다.</p></div>
       </section>` : ''}
 
+      ${!isResultPage ? renderEditorialGuide('test', test) : ''}
       ${test.status === 'published' ? (isResultPage ? '<!-- ADSENSE_SLOT:result -->' : '<!-- ADSENSE_SLOT:content -->') : ''}
 
       <section class="recommend-section" aria-labelledby="recommend-title">
@@ -328,7 +342,7 @@ function createTestPageHtml(test, view) {
     <nav class="bottom-nav" aria-label="모바일 빠른 메뉴">
       <a href="/"><span>⌂</span>홈</a><a href="/test/" aria-current="page"><span>🧠</span>테스트</a><a href="/vote/"><span>⚖️</span>밸런스</a><a href="/game/"><span>⚡</span>게임</a><a href="/my/"><span>●</span>MY</a>
     </nav>
-    <script type="module" src="/assets/js/test-app.js?v=i18n-20261010-1"></script>
+    <script type="module" src="/assets/js/test-app.js?v=i18n-20261226-1"></script>
   </body>
 </html>
 `;
@@ -360,7 +374,7 @@ function createBalancePageHtml(game) {
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#ff5f8f">
     ${createSeoHead({ route, title: pageTitle, description: game.seo.description, indexable, schemas })}
-    <link rel="stylesheet" href="/assets/css/app.css?v=step8-1">
+    <link rel="stylesheet" href="/assets/css/app.css?v=editorial-20261226-1">
   </head>
   <body class="balance-detail-page" data-balance-page="detail" data-balance-slug="${escapeHtml(game.slug)}">
     <header class="site-header">
@@ -401,6 +415,7 @@ function createBalancePageHtml(game) {
         <div><h2 id="balance-guide-${escapeHtml(game.slug)}">정답 없는 오늘의 선택</h2><p>${escapeHtml(game.description)} ${escapeHtml(firstOption.shortLabel)}와 ${escapeHtml(secondOption.shortLabel)} 중 마음이 가는 쪽을 고르면 참여 비율을 바로 확인할 수 있습니다.</p></div>
       </section>` : ''}
 
+      ${renderEditorialGuide('balance', game)}
       ${indexable ? '<!-- ADSENSE_SLOT:result -->' : ''}
 
       <section class="balance-recommend-section" aria-labelledby="balance-recommend-title">
@@ -423,7 +438,7 @@ function createBalancePageHtml(game) {
     <nav class="bottom-nav" aria-label="모바일 빠른 메뉴">
       <a href="/"><span>⌂</span>홈</a><a href="/test/"><span>🧠</span>테스트</a><a href="/vote/" aria-current="page"><span>⚖️</span>밸런스</a><a href="/game/"><span>⚡</span>게임</a><a href="/my/"><span>●</span>MY</a>
     </nav>
-    <script type="module" src="/assets/js/balance-app.js?v=i18n-20261010-1"></script>
+    <script type="module" src="/assets/js/balance-app.js?v=i18n-20261226-1"></script>
   </body>
 </html>
 `;
@@ -463,7 +478,7 @@ function createMiniGamePageHtml(game, allGames) {
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#f4a100">
     ${createSeoHead({ route, title: pageTitle, description: game.seo.description, indexable, schemas })}
-    <link rel="stylesheet" href="/assets/css/app.css?v=step8-1">
+    <link rel="stylesheet" href="/assets/css/app.css?v=editorial-20261226-1">
   </head>
   <body class="mini-game-detail-page" data-game-slug="${escapeHtml(game.slug)}">
     <header class="site-header">
@@ -497,6 +512,7 @@ function createMiniGamePageHtml(game, allGames) {
         <div><h2 id="game-guide-${escapeHtml(game.slug)}">${escapeHtml(game.shortTitle)} 기록 도전 방법</h2><p>${escapeHtml(game.instruction)} 설치 없이 무료로 플레이할 수 있고, 최고 기록은 현재 브라우저와 로그인 계정에 이어서 저장할 수 있습니다.</p></div>
       </section>
 
+      ${renderEditorialGuide('game', game)}
       <!-- ADSENSE_SLOT:result -->
 
       <section class="mini-game-related-section" aria-labelledby="related-game-title">
@@ -519,7 +535,7 @@ function createMiniGamePageHtml(game, allGames) {
     <nav class="bottom-nav" aria-label="모바일 빠른 메뉴">
       <a href="/"><span>⌂</span>홈</a><a href="/test/"><span>🧠</span>테스트</a><a href="/vote/"><span>⚖️</span>밸런스</a><a href="/game/" aria-current="page"><span>⚡</span>게임</a><a href="/my/"><span>●</span>MY</a>
     </nav>
-    <script type="module" src="/assets/js/game-app.js?v=i18n-20261010-1"></script>
+    <script type="module" src="/assets/js/game-app.js?v=i18n-20261226-1"></script>
   </body>
 </html>
 `;
@@ -736,7 +752,7 @@ const indexableRoutes = [
   ...publishedMiniGames.map((game) => `/game/${game.slug}/`)
 ];
 const sitemapEntries = indexableRoutes
-  .map((route) => `  <url><loc>${escapeXml(toPublicUrl(route))}</loc><lastmod>${releaseDate}</lastmod></url>`)
+  .map((route) => `  <url><loc>${escapeXml(toPublicUrl(route))}</loc><lastmod>${/^\/(test|vote|game)\/[^/]+\/$/.test(route) || route === '/' ? editorialDate : releaseDate}</lastmod></url>`)
   .join('\n');
 await writeFile(
   path.join(outputDirectory, 'sitemap.xml'),

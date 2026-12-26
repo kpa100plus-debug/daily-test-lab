@@ -1,7 +1,7 @@
 import { shareOrCopy } from './share-service.js';
 import { getFirebaseServices } from './firebase-client.js';
 import { hasScheduledDailyContent, normalizeDailyContent, selectDailyContentItem } from './daily-content-engine.js';
-import { getCurrentLocale, getMessage, localizeContentData } from './locale.js?v=i18n-20261010-1';
+import { getCurrentLocale, getMessage, localizeContentData } from './locale.js?v=i18n-20261226-1';
 
 const buildStep = 'REF-DAILYFUN-STEP7-ADMIN-DAILY-01';
 const appUrl = new URL(import.meta.url);
@@ -96,7 +96,6 @@ function createContentLink(item, className) {
   const link = document.createElement('a');
   link.className = className;
   link.href = toSiteUrl(item.route);
-  if (!item.route?.startsWith('#')) link.dataset.trackPlay = '';
   return link;
 }
 
@@ -157,7 +156,11 @@ function renderPopularItems(items, selectedItem) {
   const grid = document.querySelector('#popular-content-grid');
   if (!grid || !Array.isArray(items) || !items.length) return;
 
-  const popularItems = items
+  const selectedIndex = items.findIndex((item) => item.route === selectedItem?.route);
+  const dateOffset = Math.floor(Date.parse(`${todayKey}T00:00:00+09:00`) / 86400000);
+  const firstIndex = Number.isFinite(dateOffset) ? Math.abs(dateOffset + 1) % items.length : (selectedIndex + 1) % items.length;
+  const rotatedItems = [...items.slice(firstIndex), ...items.slice(0, firstIndex)];
+  const popularItems = rotatedItems
     .filter((item) => item.id !== selectedItem?.id && item.route !== selectedItem?.route)
     .slice(0, 3);
   if (!popularItems.length) return;
@@ -241,13 +244,6 @@ function setupQuiz() {
       showQuizResult(answer);
       if (!alreadyAnswered) incrementPlayCount();
     });
-  });
-}
-
-function setupPlayTracking() {
-  document.addEventListener('click', (event) => {
-    const target = event.target.closest('[data-track-play]');
-    if (target) incrementPlayCount();
   });
 }
 
@@ -348,7 +344,6 @@ document.addEventListener('daily-test-lab:locale-ready', () => {
 setTodayLabel();
 updateVisitStats();
 setupQuiz();
-setupPlayTracking();
 loadDailyContent();
 updateServiceStats();
 updateVisitorCounts();
