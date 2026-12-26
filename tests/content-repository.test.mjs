@@ -1,3 +1,4 @@
+import { premiumLocalizedTitles } from '../src/site/assets/js/premium-localized-titles.js';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { runInNewContext } from 'node:vm';
@@ -18,7 +19,7 @@ function repository({ fetch = async () => response(), getDocs = async () => ({ d
     URL, Map, Promise, console: { warn() {} }, fetch,
     localizeContentData: async (value) => value,
     getCurrentLocale: () => 'ko',
-    enrichKoreanTest, enrichKoreanBalance, matchesStaticTestBundle, preparePremiumLocale, premiumEnglishTitles,
+    enrichKoreanTest, enrichKoreanBalance, matchesStaticTestBundle, preparePremiumLocale, premiumEnglishTitles, premiumLocalizedTitles,
     getFirebaseServices: async () => ({
       db: {}, firestoreSdk: {
         collection: (_db, name) => name,

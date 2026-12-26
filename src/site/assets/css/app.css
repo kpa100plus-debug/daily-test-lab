@@ -2036,7 +2036,6 @@ html[data-locale]:not([data-locale="ko"]) .premium-ko-only { display: none; }
   .premium-followup[aria-pressed="true"] { background:#7051cb;color:white; }
 }
 
-html[data-locale]:not([data-locale="ko"]) .premium-localized[lang="ko"],html[data-locale]:not([data-locale="en"]) .premium-localized[lang="en"]{display:none;}
 
 /* DTL game difficulty — preserve the original classic layout and records. */
 .mini-game-difficulty { width: min(100%, 560px); margin: 4px 0 18px; }
@@ -2095,4 +2094,13 @@ html[data-locale]:not([data-locale="ko"]) .premium-localized[lang="ko"],html[dat
 .mini-game-app-card:has(.observation-game-screen),.mini-game-app-card:has(.observation-score){scroll-margin-block-start:12px;}
 .observation-game-screen .mini-game-exit { background:#f4fbfb;color:#153f45;border:1px solid #9bb4b7; }
 
-html[data-locale]:not([data-locale="ja"]) .premium-localized[lang="ja"],html[data-locale]:not([data-locale="zh-TW"]) .premium-localized[lang="zh-TW"],html[data-locale]:not([data-locale="zh-CN"]) .premium-localized[lang="zh-CN"],html[data-locale]:not([data-locale="es"]) .premium-localized[lang="es"]{display:none;}
+
+
+
+
+html[data-locale]:not([data-locale="ko"]) .premium-localized[lang="ko"],html[data-locale]:not([data-locale="en"]) .premium-localized[lang="en"],html[data-locale]:not([data-locale="ja"]) .premium-localized[lang="ja"],html[data-locale]:not([data-locale="zh-CN"]) .premium-localized[lang="zh-CN"],html[data-locale]:not([data-locale="zh-TW"]) .premium-localized[lang="zh-TW"],html[data-locale]:not([data-locale="es"]) .premium-localized[lang="es"],html[data-locale]:not([data-locale="id"]) .premium-localized[lang="id"],html[data-locale]:not([data-locale="fr"]) .premium-localized[lang="fr"],html[data-locale]:not([data-locale="de"]) .premium-localized[lang="de"],html[data-locale]:not([data-locale="pt"]) .premium-localized[lang="pt"],html[data-locale]:not([data-locale="th"]) .premium-localized[lang="th"],html[data-locale]:not([data-locale="vi"]) .premium-localized[lang="vi"],html[data-locale]:not([data-locale="hi"]) .premium-localized[lang="hi"],html[data-locale]:not([data-locale="ar"]) .premium-localized[lang="ar"],html[data-locale]:not([data-locale="ru"]) .premium-localized[lang="ru"]{display:none;}
+
+.test-start-button[data-action="start"]:disabled,.balance-choice[data-choice]:disabled{cursor:wait;opacity:.72;}
+
+/* Korean static SEO notes duplicate the localized interactive content; retain for Korean/SEO only. */
+html[data-locale]:not([data-locale="ko"]) .test-detail-page .test-list-note[lang="ko"],html[data-locale]:not([data-locale="ko"]) .balance-detail-page .balance-list-note[lang="ko"]{display:none;}

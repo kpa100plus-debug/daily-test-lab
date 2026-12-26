@@ -1,9 +1,9 @@
-import { premiumUi } from './premium-ui.js?v=20261226-4';
-import { hasPremiumLocale } from './premium-editorial.js?v=20261226-4';
+import { premiumUi } from './premium-ui.js?v=20261226-5';
+import { hasPremiumLocale } from './premium-editorial.js?v=20261226-5';
 import { shareOrCopy } from './share-service.js';
 import { getFirebaseServices } from './firebase-client.js';
-import { loadPublishedBalanceGames } from './content-repository.js?v=content-20261226-4';
-import { getCurrentLocale } from './locale.js?v=i18n-20261226-4';
+import { loadPublishedBalanceGames } from './content-repository.js?v=content-20261226-5';
+import { getCurrentLocale } from './locale.js?v=i18n-20261226-5';
 import {
   applyVote,
   calculateVotePercentages,
@@ -486,9 +486,15 @@ function renderUnpublishedBalanceGame() {
   app?.replaceChildren(screen);
 }
 
+let pendingLocale=null,loadedLocale=null,loadRevision=0;
 async function loadBalanceGames() {
+  const locale=getCurrentLocale();
+  if(pendingLocale===locale||(loadedLocale===locale&&state.game))return;
+  const revision=++loadRevision;pendingLocale=locale;
   try {
-    state.games = await loadPublishedBalanceGames();
+    const games=await loadPublishedBalanceGames();
+    if(revision!==loadRevision||getCurrentLocale()!==locale)return;
+    state.games=games;loadedLocale=locale;
     state.game = requestedSlug
       ? state.games.find((game) => game.slug === requestedSlug)
       : selectDailyGame(state.games, todayKey);
@@ -508,9 +514,10 @@ async function loadBalanceGames() {
       renderQuestion(state.game);
     }
   } catch (error) {
+    if(revision!==loadRevision)return;
     console.warn('밸런스 게임 로드 오류:', error.message);
     renderLoadError();
-  }
+  } finally {if(revision===loadRevision)pendingLocale=null;}
 }
 
 setupFilters();

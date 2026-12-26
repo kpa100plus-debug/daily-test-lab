@@ -1,6 +1,7 @@
+import { premiumLocalizedTitles } from './premium-localized-titles.js?v=20261226-5';
 import { getFirebaseServices } from './firebase-client.js';
-import { localizeContentData, getCurrentLocale } from './locale.js?v=i18n-20261226-4';
-import { enrichKoreanTest, enrichKoreanBalance, matchesStaticTestBundle, preparePremiumLocale } from './premium-editorial.js?v=20261226-4';
+import { localizeContentData, getCurrentLocale } from './locale.js?v=i18n-20261226-5';
+import { enrichKoreanTest, enrichKoreanBalance, matchesStaticTestBundle, preparePremiumLocale } from './premium-editorial.js?v=20261226-5';
 import { premiumEnglishTitles } from './premium-en-titles.js?v=20261226-3';
 
 const staticUrls = {
@@ -80,9 +81,9 @@ async function localizeTestData(value) {
     if (!item?.editorialEdition) return item;
     const locale = item.editorialEdition.split('2026-12-26-')[1];
     if (!['ko','en'].includes(locale)) {
-      const patterns = {'ja':/6(?=\s*(?:問|つの質問))/g,'zh-CN':/6(?=\s*(?:道|个|项)?\s*(?:题|问题))/g,'zh-TW':/6(?=\s*(?:道|個|項)?\s*(?:題|問題))/g,'id':/\b(?:6|enam)(?=\s+pertanyaan)/gi,'es':/\b(?:6|seis)(?=\s+preguntas)/gi};
+      const patterns = {'ja':/6(?=\s*(?:問|つの質問))/g,'zh-CN':/6(?=\s*(?:道|个|项)?\s*(?:题|问题))/g,'zh-TW':/6(?=\s*(?:道|個|項)?\s*(?:題|問題))/g,'id':/\b(?:6|enam)(?=\s+pertanyaan)/gi,'es':/\b(?:6|seis)(?=\s+preguntas)/gi,'fr':/\b(?:6|six)(?=\s+questions)/gi,'de':/\b(?:6|sechs)(?=\s+Fragen)/gi,'pt':/\b(?:6|seis)(?=\s+perguntas)/gi,'vi':/\b(?:6|sáu)(?=\s+câu hỏi)/gi,'th':/6(?=\s*(?:ข้อ|คำถาม))/g,'hi':/[6६](?=\s*प्रश्न)/g,'ar':/[6٦](?=\s*(?:أسئلة|سؤال))/g,'ru':/\b(?:6|шесть)(?=\s+вопрос)/gi};
       const fix=text=>typeof text==='string'&&patterns[locale]?text.replace(patterns[locale],String(item.questionCount)):text;
-      return {...item,description:fix(item.description),seo:item.seo?{...item.seo,description:fix(item.seo.description)}:item.seo};
+      return {...item,description:fix(item.description),seo:item.seo?{...item.seo,description:fix(item.seo.description)}:item.seo,results:item.results?.map(result=>{const title=premiumLocalizedTitles[locale]?.[item.slug]?.[result.id];const intro=result.editorial?.interpretation; const summary=intro?((intro.match(/^.*?[.!?。！？।]/u)||[])[0]||intro).trim():result.summary;return title?{...result,title,summary,shareText:title+' · DAILY TEST LAB'}:result;})};
     }
     if (locale !== 'en') return item;
     const adjustCount = text => typeof text === 'string'

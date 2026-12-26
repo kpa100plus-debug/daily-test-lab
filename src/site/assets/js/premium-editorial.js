@@ -1,8 +1,8 @@
 import { testPremium, balancePremium, testPremiumEn, balancePremiumEn } from './premium-editorial-data.js?v=20261226-3';
 
-import { premiumUi } from './premium-ui.js?v=20261226-4';
+import { premiumUi } from './premium-ui.js?v=20261226-5';
 const localized = new Map();
-const loaders = {'ja':()=>import('./premium-ja.js?v=20261226-4'),'zh-TW':()=>import('./premium-zh-TW.js?v=20261226-4'),'zh-CN':()=>import('./premium-zh-CN.js?v=20261226-4'),'es':()=>import('./premium-es.js?v=20261226-4')};
+const loaders = {'ja':()=>import('./premium-ja.js?v=20261226-5'),'zh-TW':()=>import('./premium-zh-TW.js?v=20261226-5'),'zh-CN':()=>import('./premium-zh-CN.js?v=20261226-5'),'es':()=>import('./premium-es.js?v=20261226-5'),'id':()=>import('./premium-id.js?v=20261226-5'),'fr':()=>import('./premium-fr.js?v=20261226-5'),'de':()=>import('./premium-de.js?v=20261226-5'),'pt':()=>import('./premium-pt.js?v=20261226-5'),'th':()=>import('./premium-th.js?v=20261226-5'),'vi':()=>import('./premium-vi.js?v=20261226-5'),'hi':()=>import('./premium-hi.js?v=20261226-5'),'ar':()=>import('./premium-ar.js?v=20261226-5'),'ru':()=>import('./premium-ru.js?v=20261226-5')};
 export async function preparePremiumLocale(locale) {
   if (!loaders[locale] || localized.has(locale)) return;
   try { localized.set(locale,await loaders[locale]()); } catch (error) { console.warn('Premium locale unavailable',locale,error); }

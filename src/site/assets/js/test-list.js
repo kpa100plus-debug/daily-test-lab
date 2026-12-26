@@ -1,4 +1,4 @@
-import { loadPublishedTests } from './content-repository.js?v=content-20261226-4';
+import { loadPublishedTests } from './content-repository.js?v=content-20261226-5';
 
 const buildStep = 'REF-DAILYFUN-STEP8-CONTENT-CRUD-01';
 const appUrl = new URL(import.meta.url);

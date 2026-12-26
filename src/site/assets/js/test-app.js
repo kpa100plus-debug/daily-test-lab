@@ -1,9 +1,9 @@
-import { premiumUi } from './premium-ui.js?v=20261226-4';
+import { premiumUi } from './premium-ui.js?v=20261226-5';
 import { shareOrCopy } from './share-service.js';
 import { calculateTestOutcome } from './test-engine.js?v=20261226-2';
-import { orderedOptions, hasPremiumLocale } from './premium-editorial.js?v=20261226-4';
-import { getCurrentLocale } from './locale.js?v=i18n-20261226-4';
-import { loadPublishedTests, loadTestBundle } from './content-repository.js?v=content-20261226-4';
+import { orderedOptions, hasPremiumLocale } from './premium-editorial.js?v=20261226-5';
+import { getCurrentLocale } from './locale.js?v=i18n-20261226-5';
+import { loadPublishedTests, loadTestBundle } from './content-repository.js?v=content-20261226-5';
 
 const buildStep = 'REF-DAILYFUN-STEP8-CONTENT-CRUD-01';
 const appUrl = new URL(import.meta.url);
@@ -19,7 +19,8 @@ const state = {
   allTests: [],
   questionIndex: 0,
   answers: [],
-  optionSeed: 0
+  optionSeed: 0,
+  transitioning: false
 };
 
 const toSiteUrl = (route) => `${siteBasePath}${route.startsWith('/') ? route : `/${route}`}`;
@@ -76,6 +77,7 @@ function renderIntro() {
   start.addEventListener('click', () => {
     state.questionIndex = 0;
     state.answers = [];
+    state.transitioning=false;
     state.optionSeed = new Date().getUTCDate() % 4;
     renderQuestion();
   });
@@ -86,6 +88,8 @@ function renderIntro() {
 }
 
 function chooseAnswer(option, button) {
+  if(state.transitioning)return;
+  state.transitioning=true;
   state.answers[state.questionIndex] = option;
   document.querySelectorAll('.answer-button').forEach((item) => {
     item.disabled = true;
@@ -93,6 +97,7 @@ function chooseAnswer(option, button) {
   });
 
   window.setTimeout(() => {
+    state.transitioning=false;
     if (state.questionIndex < state.test.questions.length - 1) {
       state.questionIndex += 1;
       renderQuestion();
@@ -133,6 +138,7 @@ function renderQuestion() {
   orderedOptions(question, state.questionIndex, state.optionSeed).forEach((option, index) => {
     const button = createElement('button', 'answer-button');
     button.type = 'button';
+    button.disabled=state.transitioning;
     const letter = createElement('span', 'answer-letter', optionLetters[index] || String(index + 1));
     const text = createElement('span', 'answer-text', option.text);
     button.append(letter, text);
@@ -144,6 +150,7 @@ function renderQuestion() {
   if (state.questionIndex > 0) {
     const back = createElement('button', 'question-back', '← 이전 질문');
     back.type = 'button';
+    back.disabled=state.transitioning;
     back.addEventListener('click', () => {
       state.questionIndex -= 1;
       renderQuestion();
@@ -247,7 +254,7 @@ function renderResult(result) {
   resultTop.append(kicker, emoji, label, title, summary);
 
   const detail = createElement('div', 'result-detail');
-  if (!(getCurrentLocale()==='en' && result.editorial)) detail.append(createElement('p', 'result-description', result.description));
+  if (!(getCurrentLocale()!=='ko' && result.editorial)) detail.append(createElement('p', 'result-description', result.description));
 
   const traitsTitle = createElement('h2', '', '나를 설명하는 3가지');
   const traits = createElement('div', 'result-traits');
@@ -347,32 +354,38 @@ function renderUnpublishedTest() {
   replaceApp(screen);
 }
 
+let pendingLocale=null, loadedLocale=null, loadRevision=0;
 async function loadTest() {
+  const locale=getCurrentLocale();
+  if (pendingLocale===locale || (loadedLocale===locale && state.test)) return;
+  const revision=++loadRevision;
+  pendingLocale=locale;
   try {
-    [state.allTests, state.test] = await Promise.all([
-      loadPublishedTests(),
-      loadTestBundle(testSlug)
-    ]);
-    if (!state.test) {
-      renderUnpublishedTest();
-      return;
-    }
+    const [allTests,test] = await Promise.all([loadPublishedTests(),loadTestBundle(testSlug)]);
+    if (revision!==loadRevision || getCurrentLocale()!==locale) return;
+    const previous=state.test;
+    const inProgress=app?.querySelector('[data-screen="question"]');
+    state.allTests=allTests;state.test=test;loadedLocale=locale;
+    if (!test) {renderUnpublishedTest();return;}
     renderRecommendations();
-
     if (initialView === 'result') {
-      const savedResult = safeStorage.get('daily-test-lab.test-results.v1', {})[testSlug];
-      const resultId = new URLSearchParams(location.search).get('type') || savedResult?.resultId;
-      const result = state.test.results.find((item) => item.id === resultId);
-      if (result) renderResult(result);
-      else renderMissingResult();
+      const savedResult=safeStorage.get('daily-test-lab.test-results.v1', {})[testSlug];
+      const resultId=new URLSearchParams(location.search).get('type') || savedResult?.resultId;
+      const result=test.results.find(item=>item.id===resultId);
+      if(result)renderResult(result);else renderMissingResult();
       return;
     }
-
+    // Preserve progress on a language switch when the underlying question/option IDs still match.
+    if(inProgress && previous && state.questionIndex<test.questions.length &&
+       previous.questions.slice(0,state.questionIndex+1).every((q,i)=>q.id===test.questions[i]?.id)) {
+      state.answers=state.answers.map((answer,i)=>test.questions[i]?.options.find(o=>o.id===answer.id)||answer);
+      renderQuestion();return;
+    }
     renderIntro();
-  } catch (error) {
-    console.warn('심리테스트 로드 오류:', error.message);
-    renderLoadError();
-  }
+  } catch(error) {
+    if(revision!==loadRevision)return;
+    console.warn('심리테스트 로드 오류:',error.message);renderLoadError();
+  } finally {if(revision===loadRevision)pendingLocale=null;}
 }
 
 loadTest();

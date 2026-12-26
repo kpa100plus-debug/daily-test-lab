@@ -167,7 +167,7 @@ function injectGlobalEnhancements(html) {
   ) return html;
   return html.replace(
     '</body>',
-    '    <script type="module" src="/assets/js/locale.js?v=i18n-20261226-4"></script>\n  </body>'
+    '    <script type="module" src="/assets/js/locale.js?v=i18n-20261226-5"></script>\n  </body>'
   );
 }
 
@@ -292,7 +292,7 @@ function createTestPageHtml(test, view) {
             <p class="section-kicker">DAILY PERSONALITY TEST</p>
             <h1>${escapeHtml(test.title)}</h1>
             <p class="test-lead">${escapeHtml(test.description)}</p>
-            <button class="test-start-button" type="button" data-action="start">테스트 시작하기</button>
+            <button class="test-start-button" type="button" data-action="start" disabled aria-disabled="true">테스트 시작하기</button>
             <p class="test-disclaimer">${escapeHtml(test.disclaimer)}</p>
           </div>`;
 
@@ -303,7 +303,7 @@ function createTestPageHtml(test, view) {
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#6d4aff">
     ${createSeoHead({ route, title, description, indexable, integrations: test.status === 'published', ads: !isResultPage, schemas })}
-    <link rel="stylesheet" href="/assets/css/app.css?v=i18n-20261226-4">
+    <link rel="stylesheet" href="/assets/css/app.css?v=i18n-20261226-5">
   </head>
   <body class="test-detail-page" data-test-slug="${escapeHtml(test.slug)}" data-test-view="${view}">
     <header class="site-header">
@@ -323,7 +323,7 @@ function createTestPageHtml(test, view) {
         ${initialContent}
       </section>
 
-      ${!isResultPage ? `<section class="test-list-note" aria-labelledby="test-guide-${escapeHtml(test.slug)}">
+      ${!isResultPage ? `<section class="test-list-note" lang="ko" aria-labelledby="test-guide-${escapeHtml(test.slug)}">
         <span aria-hidden="true">🔎</span>
         <div><h2 id="test-guide-${escapeHtml(test.slug)}">${escapeHtml(test.shortTitle)} 테스트 안내</h2><p>${escapeHtml(test.description)} 총 ${test.questionCount}개 질문에 답하면 나와 가까운 유형과 생활 속 활용 팁을 확인할 수 있습니다. 결과는 재미와 자기이해를 위한 참고 콘텐츠입니다.</p></div>
       </section>` : ''}
@@ -351,7 +351,7 @@ function createTestPageHtml(test, view) {
     <nav class="bottom-nav" aria-label="모바일 빠른 메뉴">
       <a href="/"><span>⌂</span>홈</a><a href="/test/" aria-current="page"><span>🧠</span>테스트</a><a href="/vote/"><span>⚖️</span>밸런스</a><a href="/game/"><span>⚡</span>게임</a><a href="/my/"><span>●</span>MY</a>
     </nav>
-    <script type="module" src="/assets/js/test-app.js?v=i18n-20261226-4"></script>
+    <script type="module" src="/assets/js/test-app.js?v=i18n-20261226-5"></script>
   </body>
 </html>
 `;
@@ -383,7 +383,7 @@ function createBalancePageHtml(game) {
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#ff5f8f">
     ${createSeoHead({ route, title: pageTitle, description: game.seo.description, indexable, schemas })}
-    <link rel="stylesheet" href="/assets/css/app.css?v=i18n-20261226-4">
+    <link rel="stylesheet" href="/assets/css/app.css?v=i18n-20261226-5">
   </head>
   <body class="balance-detail-page" data-balance-page="detail" data-balance-slug="${escapeHtml(game.slug)}">
     <header class="site-header">
@@ -407,11 +407,11 @@ function createBalancePageHtml(game) {
           <h1>${escapeHtml(game.question)}</h1>
           <p class="balance-description">${escapeHtml(game.description)}</p>
           <div class="balance-choices">
-            <button class="balance-choice balance-choice-a" type="button" data-choice="a" aria-label="${escapeHtml(firstOption.label)} 선택">
+            <button class="balance-choice balance-choice-a" type="button" data-choice="a" disabled aria-disabled="true" aria-label="${escapeHtml(firstOption.label)} 선택">
               <span class="balance-choice-emoji">${escapeHtml(firstOption.emoji)}</span><strong>${escapeHtml(firstOption.label)}</strong><small>이것을 선택</small>
             </button>
             <span class="balance-vs">VS</span>
-            <button class="balance-choice balance-choice-b" type="button" data-choice="b" aria-label="${escapeHtml(secondOption.label)} 선택">
+            <button class="balance-choice balance-choice-b" type="button" data-choice="b" disabled aria-disabled="true" aria-label="${escapeHtml(secondOption.label)} 선택">
               <span class="balance-choice-emoji">${escapeHtml(secondOption.emoji)}</span><strong>${escapeHtml(secondOption.label)}</strong><small>이것을 선택</small>
             </button>
           </div>
@@ -419,7 +419,7 @@ function createBalancePageHtml(game) {
         </div>
       </section>
 
-      ${indexable ? `<section class="balance-list-note" aria-labelledby="balance-guide-${escapeHtml(game.slug)}">
+      ${indexable ? `<section class="balance-list-note" lang="ko" aria-labelledby="balance-guide-${escapeHtml(game.slug)}">
         <span aria-hidden="true">⚖️</span>
         <div><h2 id="balance-guide-${escapeHtml(game.slug)}">정답 없는 오늘의 선택</h2><p>${escapeHtml(game.description)} ${escapeHtml(firstOption.shortLabel)}와 ${escapeHtml(secondOption.shortLabel)} 중 마음이 가는 쪽을 고르면 참여 비율을 바로 확인할 수 있습니다.</p></div>
       </section>` : ''}
@@ -447,7 +447,7 @@ function createBalancePageHtml(game) {
     <nav class="bottom-nav" aria-label="모바일 빠른 메뉴">
       <a href="/"><span>⌂</span>홈</a><a href="/test/"><span>🧠</span>테스트</a><a href="/vote/" aria-current="page"><span>⚖️</span>밸런스</a><a href="/game/"><span>⚡</span>게임</a><a href="/my/"><span>●</span>MY</a>
     </nav>
-    <script type="module" src="/assets/js/balance-app.js?v=i18n-20261226-4"></script>
+    <script type="module" src="/assets/js/balance-app.js?v=i18n-20261226-5"></script>
   </body>
 </html>
 `;
@@ -488,7 +488,7 @@ function createMiniGamePageHtml(game, allGames) {
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#f4a100">
     ${createSeoHead({ route, title: pageTitle, description: game.seo.description, indexable, schemas })}
-    <link rel="stylesheet" href="/assets/css/app.css?v=i18n-20261226-4">
+    <link rel="stylesheet" href="/assets/css/app.css?v=i18n-20261226-5">
   </head>
   <body class="mini-game-detail-page" data-game-slug="${escapeHtml(game.slug)}">
     <header class="site-header">
@@ -545,7 +545,7 @@ function createMiniGamePageHtml(game, allGames) {
     <nav class="bottom-nav" aria-label="모바일 빠른 메뉴">
       <a href="/"><span>⌂</span>홈</a><a href="/test/"><span>🧠</span>테스트</a><a href="/vote/"><span>⚖️</span>밸런스</a><a href="/game/" aria-current="page"><span>⚡</span>게임</a><a href="/my/"><span>●</span>MY</a>
     </nav>
-    <script type="module" src="/assets/js/game-app.js?v=i18n-20261226-4"></script>
+    <script type="module" src="/assets/js/game-app.js?v=i18n-20261226-5"></script>
   </body>
 </html>
 `;

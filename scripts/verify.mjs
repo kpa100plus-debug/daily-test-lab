@@ -272,7 +272,7 @@ for (const relativePath of ['index.html', 'test/index.html', 'vote/index.html', 
 }
 for (const relativePath of ['about/index.html', 'legal/privacy/index.html']) {
   const html = await readFile(path.join(outputDirectory, relativePath), 'utf8');
-  if (!html.includes('src="/assets/js/locale.js?v=i18n-20261226-4"')) {
+  if (!html.includes('src="/assets/js/locale.js?v=i18n-20261226-5"')) {
     throw new Error(`Static policy page is missing locale support: ${relativePath}`);
   }
 }
@@ -676,10 +676,10 @@ if (
   !testAppJavaScript.includes("from './share-service.js'") ||
   !balanceAppJavaScript.includes("from './share-service.js'") ||
   !gameAppJavaScript.includes("from './share-service.js'") ||
-  !indexHtml.includes('app.js?v=i18n-20261226-4') ||
-  !balanceListShareHtml.includes('balance-app.js?v=i18n-20261226-4') ||
-  !buildJavaScript.includes('test-app.js?v=i18n-20261226-4') ||
-  !buildJavaScript.includes('game-app.js?v=i18n-20261226-4')
+  !indexHtml.includes('app.js?v=i18n-20261226-5') ||
+  !balanceListShareHtml.includes('balance-app.js?v=i18n-20261226-5') ||
+  !buildJavaScript.includes('test-app.js?v=i18n-20261226-5') ||
+  !buildJavaScript.includes('game-app.js?v=i18n-20261226-5')
 ) {
   throw new Error('Reliable share and copy fallback is incomplete.');
 }
@@ -1050,4 +1050,13 @@ if (buildMeta.integrations.adsense) {
   }
 }
 
+// Static fallback is readable but must never expose an unbound action.
+for(const test of publishedTests){
+ const html=await readFile(path.join(outputDirectory,'test',test.slug,'index.html'),'utf8');
+ if(!/data-action="start" disabled aria-disabled="true"/.test(html))throw new Error('Static quiz button may accept clicks before hydration: '+test.slug);
+}
+for(const game of publishedBalanceGames){
+ const html=await readFile(path.join(outputDirectory,'vote',game.slug,'index.html'),'utf8');
+ for(const choice of ['a','b'])if(!html.includes('data-choice="'+choice+'" disabled aria-disabled="true"'))throw new Error('Static balance button may accept clicks before hydration: '+game.slug);
+}
 console.log(`Verification complete: ${requiredFiles.length} required files`);

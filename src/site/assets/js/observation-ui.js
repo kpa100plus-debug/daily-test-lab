@@ -2,7 +2,7 @@ import { GAME_MODES, getChallengeDate, premiumLabel } from './game-premium.js';
 import { OBSERVATION_LEVELS, createObservationChallenge, scoreObservation, readObservationRecords,
   saveObservationResult, observationRecordId, formatObservationScore } from './observation-engine.js';
 import { observationLabel } from './observation-labels.js';
-import { getCurrentLocale } from './locale.js?v=i18n-20261226-4';
+import { getCurrentLocale } from './locale.js?v=i18n-20261226-5';
 import { shareOrCopy } from './share-service.js';
 
 export function mountObservationGame({ app, game, nextGame, toSiteUrl }) {
