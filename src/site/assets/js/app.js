@@ -1,7 +1,7 @@
 import { shareOrCopy } from './share-service.js';
 import { getFirebaseServices } from './firebase-client.js';
 import { hasScheduledDailyContent, normalizeDailyContent, selectDailyContentItem } from './daily-content-engine.js';
-import { getCurrentLocale, getMessage, localizeContentData } from './locale.js?v=i18n-20261226-6';
+import { getCurrentLocale, getMessage, localizeContentData } from './locale.js?v=i18n-20261226-7';
 
 const buildStep = 'REF-DAILYFUN-STEP7-ADMIN-DAILY-01';
 const appUrl = new URL(import.meta.url);
@@ -106,10 +106,12 @@ async function shareDailyItem(item, statusTarget) {
     url: new URL(toSiteUrl(item.route), location.origin).href
   };
   const outcome = await shareOrCopy(shareData);
-  if (outcome.method === 'shared') statusTarget.textContent = '공유 완료';
-  if (outcome.method === 'copied') statusTarget.textContent = '내용·주소 복사됨';
-  if (outcome.method === 'cancelled') statusTarget.textContent = '공유 취소';
-  if (outcome.method === 'manual') statusTarget.textContent = '직접 복사';
+  const key = {shared:'shareShared',copied:'shareCopied',cancelled:'shareCancelled',manual:'shareManual'}[outcome.method];
+  if(key) {
+    statusTarget.dataset.i18n=key;
+    statusTarget.textContent=getMessage(getCurrentLocale(),key);
+    statusTarget.setAttribute('aria-label',getMessage(getCurrentLocale(),key));
+  }
 }
 
 function renderDailyFeature(item) {
@@ -143,8 +145,11 @@ function renderDailyFeature(item) {
   const share = document.createElement('button');
   share.className = 'share-button';
   share.type = 'button';
-  share.textContent = '공유';
-  share.setAttribute('aria-label', `${item.title} 공유`);
+  const shareLabel=getMessage(getCurrentLocale(),'share');
+  share.dataset.i18n='share';
+  share.dataset.localizedAria='true';
+  share.textContent=shareLabel;
+  share.setAttribute('aria-label', `${item.title} · ${shareLabel}`);
   share.addEventListener('click', () => shareDailyItem(item, share));
 
   actions.append(start, share);

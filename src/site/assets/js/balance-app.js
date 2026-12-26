@@ -3,7 +3,7 @@ import { hasPremiumLocale } from './premium-editorial.js?v=20261226-5';
 import { shareOrCopy } from './share-service.js';
 import { getFirebaseServices } from './firebase-client.js';
 import { loadPublishedBalanceGames } from './content-repository.js?v=content-20261226-5';
-import { getCurrentLocale } from './locale.js?v=i18n-20261226-6';
+import { getCurrentLocale } from './locale.js?v=i18n-20261226-7';
 import {
   applyVote,
   calculateVotePercentages,

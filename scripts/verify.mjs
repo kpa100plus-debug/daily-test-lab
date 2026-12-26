@@ -258,7 +258,7 @@ if (
   localeJavaScript.includes('countries.dev/ip') ||
   !localeJavaScript.includes('resolveInitialLocale') ||
   !localeJavaScript.includes('site-language-selector') ||
-  !localeJavaScript.includes('data/locales/${locale}.json?v=20261010-1') ||
+  !localeJavaScript.includes('data/locales/${locale}.json?v=20261226-7') ||
   !contentRepositoryJavaScript.includes('localizeContentData') ||
   !contentRepositoryJavaScript.includes('sourceCategory')
 ) {
@@ -273,7 +273,7 @@ for (const relativePath of ['index.html', 'test/index.html', 'vote/index.html', 
 }
 for (const relativePath of ['about/index.html', 'legal/privacy/index.html']) {
   const html = await readFile(path.join(outputDirectory, relativePath), 'utf8');
-  if (!html.includes('src="/assets/js/locale.js?v=i18n-20261226-6"')) {
+  if (!html.includes('src="/assets/js/locale.js?v=i18n-20261226-7"')) {
     throw new Error(`Static policy page is missing locale support: ${relativePath}`);
   }
 }
@@ -677,10 +677,10 @@ if (
   !testAppJavaScript.includes("from './share-service.js'") ||
   !balanceAppJavaScript.includes("from './share-service.js'") ||
   !gameAppJavaScript.includes("from './share-service.js'") ||
-  !indexHtml.includes('app.js?v=i18n-20261226-6') ||
-  !balanceListShareHtml.includes('balance-app.js?v=i18n-20261226-6') ||
-  !buildJavaScript.includes('test-app.js?v=i18n-20261226-6') ||
-  !buildJavaScript.includes('game-app.js?v=i18n-20261226-6')
+  !indexHtml.includes('app.js?v=i18n-20261226-7') ||
+  !balanceListShareHtml.includes('balance-app.js?v=i18n-20261226-7') ||
+  !buildJavaScript.includes('test-app.js?v=i18n-20261226-7') ||
+  !buildJavaScript.includes('game-app.js?v=i18n-20261226-7')
 ) {
   throw new Error('Reliable share and copy fallback is incomplete.');
 }

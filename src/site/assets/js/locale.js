@@ -10,7 +10,7 @@ const localeNames = {
 
 const en = {
   languageLabel: 'Language', records: 'My records', home: 'Home', tests: 'Tests', balance: 'Balance', games: 'Games',
-  about: 'About', privacy: 'Privacy', terms: 'Terms', ads: 'Ads', contact: 'Contact', reading: 'Guides',
+  about: 'About', privacy: 'Privacy Policy', terms: 'Terms of Use', ads: 'Advertising', contact: 'Contact', reading: 'Guides',
   heroEyebrow: 'A light challenge for today', heroTitle: 'What should<br><span>we try today?</span>',
   heroCopy: 'From personality tests to 10-second games.<br>Start easily and keep today’s record.',
   recommendation: 'See today’s pick', free: 'Free · No installation', todayPick: 'Today’s pick', changesDaily: 'Updated daily',
@@ -35,7 +35,7 @@ const messages = {
   en,
   ja: {
     languageLabel: '言語', records: 'マイ記録', home: 'ホーム', tests: 'テスト', balance: '二択', games: 'ゲーム',
-    about: '紹介', privacy: 'プライバシー', terms: '利用規約', ads: '広告案内', contact: 'お問い合わせ', reading: 'ガイド',
+    about: '紹介', privacy: 'プライバシーポリシー', terms: '利用規約', ads: '広告案内', contact: 'お問い合わせ', reading: 'ガイド',
     heroEyebrow: '今日も気軽にチャレンジ', heroTitle: '今日は何を<br><span>やってみる？</span>', heroCopy: '性格テストから10秒ゲームまで。<br>気軽に始めて今日の記録を残しましょう。',
     recommendation: '今日のおすすめ', free: '無料・インストール不要', todayPick: '今日のおすすめ', changesDaily: '毎日更新', trending: '今日のおすすめをもっと', viewAll: 'すべて見る', dailyQuiz: '今日のクイズ', todayMe: '今日の私',
     todayVisitors: '今日の訪問', publicTests: '公開テスト', balanceQuestions: '二択質問', miniGames: 'ミニゲーム', statsHeading: '数字で見る DAILY TEST LAB', statsNote: '訪問数は匿名の推定値、コンテンツ数は公開データから自動更新されます。',
@@ -160,6 +160,26 @@ const visitorPeriodMessages = {
 for (const locale of supportedLocales) {
   Object.assign(messages[locale], visitorPeriodMessages[locale]);
 }
+
+const navigationExtras = {
+  ko:['운영 정책','모바일 빠른 메뉴','테스트 보기','게임하기','내 기록','공유 완료','내용·주소 복사됨','공유 취소','직접 복사'],
+  en:['Site policies','Mobile quick menu','Explore tests','Play games','Records','Shared','Text and link copied','Sharing cancelled','Copy manually'],
+  ja:['運営ポリシー','モバイルメニュー','テストを見る','ゲームをする','記録','共有完了','内容とリンクをコピーしました','共有をキャンセルしました','手動でコピー'],
+  'zh-CN':['网站政策','移动快捷菜单','查看测试','玩游戏','我的记录','分享完成','内容和链接已复制','分享已取消','手动复制'],
+  'zh-TW':['網站政策','手機快捷選單','查看測驗','玩遊戲','我的紀錄','分享完成','內容與連結已複製','分享已取消','手動複製'],
+  es:['Políticas del sitio','Menú rápido móvil','Ver tests','Jugar','Registros','Compartido','Texto y enlace copiados','Se canceló el envío','Copiar manualmente'],
+  fr:['Politiques du site','Menu rapide mobile','Voir les tests','Jouer','Résultats','Partagé','Texte et lien copiés','Partage annulé','Copier manuellement'],
+  de:['Website-Richtlinien','Mobiles Schnellmenü','Tests ansehen','Spielen','Ergebnisse','Geteilt','Text und Link kopiert','Teilen abgebrochen','Manuell kopieren'],
+  pt:['Políticas do site','Menu rápido móvel','Ver testes','Jogar','Registros','Compartilhado','Texto e link copiados','Compartilhamento cancelado','Copiar manualmente'],
+  id:['Kebijakan situs','Menu cepat seluler','Lihat tes','Main gim','Catatan','Berhasil dibagikan','Teks dan tautan disalin','Berbagi dibatalkan','Salin manual'],
+  th:['นโยบายเว็บไซต์','เมนูด่วนบนมือถือ','ดูแบบทดสอบ','เล่นเกม','บันทึก','แชร์แล้ว','คัดลอกข้อความและลิงก์แล้ว','ยกเลิกการแชร์','คัดลอกด้วยตนเอง'],
+  vi:['Chính sách trang','Menu nhanh trên di động','Xem trắc nghiệm','Chơi trò chơi','Kết quả','Đã chia sẻ','Đã sao chép nội dung và liên kết','Đã hủy chia sẻ','Sao chép thủ công'],
+  hi:['साइट की नीतियाँ','मोबाइल त्वरित मेनू','टेस्ट देखें','गेम खेलें','रिकॉर्ड','शेयर किया गया','टेक्स्ट और लिंक कॉपी हो गए','शेयर रद्द हुआ','खुद कॉपी करें'],
+  ar:['سياسات الموقع','قائمة الجوال السريعة','عرض الاختبارات','العب الألعاب','سجلاتي','تمت المشاركة','تم نسخ النص والرابط','ألغيت المشاركة','نسخ يدوي'],
+  ru:['Правила сайта','Быстрое мобильное меню','Смотреть тесты','Играть','Итоги','Отправлено','Текст и ссылка скопированы','Отправка отменена','Копировать вручную']
+};
+const extraKeys=['policyNav','quickNav','viewTests','playGames','myNav','shareShared','shareCopied','shareCancelled','shareManual'];
+for(const locale of supportedLocales) Object.assign(messages[locale], Object.fromEntries(extraKeys.map((key,i)=>[key,navigationExtras[locale][i]])));
 
 const countryLocales = {
   KR: 'ko', JP: 'ja', CN: 'zh-CN', TW: 'zh-TW', HK: 'zh-TW', MO: 'zh-TW',
@@ -376,7 +396,7 @@ export const getCurrentLocale = () => normalizeLocale(
 async function loadPhraseDictionary(locale) {
   if (locale === 'ko') return {};
   if (!phraseDictionaryCache.has(locale)) {
-    const dictionaryUrl = new URL(`../../data/locales/${locale}.json?v=20261010-1`, import.meta.url);
+    const dictionaryUrl = new URL(`../../data/locales/${locale}.json?v=20261226-7`, import.meta.url);
     phraseDictionaryCache.set(locale, fetch(dictionaryUrl, { cache: 'force-cache' })
       .then(async (response) => {
         if (!response.ok) throw new Error(`locale ${locale} ${response.status}`);
@@ -450,6 +470,7 @@ function applyDictionaryToDocument(locale, dictionary) {
     if (!originalAttributeValues.has(element)) originalAttributeValues.set(element, new Map());
     const originals = originalAttributeValues.get(element);
     for (const name of attributes) {
+      if (name === 'aria-label' && (element.hasAttribute('data-i18n-aria-label') || element.hasAttribute('data-localized-aria'))) continue;
       const current = element.getAttribute(name);
       if (current === null) continue;
       if (!originals.has(name)) originals.set(name, current);
@@ -479,7 +500,36 @@ function applyDictionaryToDocument(locale, dictionary) {
   if (openGraphLocale) openGraphLocale.content = locale.replace('-', '_');
 }
 
+function bindGlobalNavigation() {
+  const footerKeys = {'/about/':'about','/legal/privacy/':'privacy','/legal/terms/':'terms','/legal/ads/':'ads','/contact/':'contact','https://dailytestlabkr.blogspot.com/':'reading'};
+  for (const a of document.querySelectorAll('.site-footer nav a')) {
+    const key=footerKeys[a.getAttribute('href')];
+    if(key && !a.dataset.i18n) a.dataset.i18n=key;
+  }
+  const headerKeys = {'내 기록':'records','MY 기록':'records','테스트 목록':'testList','밸런스 목록':'balanceList','게임 목록':'gameList','홈':'home','테스트 보기':'viewTests','게임하기':'playGames'};
+  for (const a of document.querySelectorAll('.site-header .header-action')) {
+    const key=a.hasAttribute('data-member-link')?'records':headerKeys[a.textContent.trim()];
+    if(key && !a.dataset.i18n) a.dataset.i18n=key;
+  }
+  const bottomKeys={'/':'home','/test/':'tests','/vote/':'balance','/game/':'games','/my/':'myNav'};
+  for (const a of document.querySelectorAll('.bottom-nav a')) {
+    const key=bottomKeys[a.getAttribute('href')];
+    if(!key || a.querySelector('[data-i18n]')) continue;
+    const label=[...a.childNodes].find(n=>n.nodeType===3&&n.textContent.trim());
+    if(!label)continue;
+    const span=document.createElement('span');
+    span.className='nav-label';
+    span.dataset.i18n=key;
+    span.textContent=label.textContent.trim();
+    label.replaceWith(span);
+  }
+  for(const nav of document.querySelectorAll('.site-footer nav'))nav.dataset.i18nAriaLabel='policyNav';
+  for(const nav of document.querySelectorAll('.bottom-nav'))nav.dataset.i18nAriaLabel='quickNav';
+  for(const a of document.querySelectorAll('.site-header a.brand'))a.dataset.i18nAriaLabel='brandHome';
+}
+
 function applyBaseTranslations(locale) {
+  bindGlobalNavigation();
   document.querySelectorAll('[data-i18n]').forEach((element) => {
     const value = getMessage(locale, element.dataset.i18n);
     if (value && element.textContent !== value) element.textContent = value;
@@ -489,6 +539,11 @@ function applyBaseTranslations(locale) {
     if (value && element.innerHTML !== value) element.innerHTML = value;
   });
 
+  document.querySelectorAll('[data-i18n-aria-label]').forEach(el => {
+    const key=el.dataset.i18nAriaLabel;
+    const value=key==='brandHome' ? 'DAILY TEST LAB · '+getMessage(locale,'home') : getMessage(locale,key);
+    if(el.getAttribute('aria-label')!==value) el.setAttribute('aria-label',value);
+  });
   const selector = document.querySelector('#site-language-selector');
   if (selector) {
     selector.value = locale;

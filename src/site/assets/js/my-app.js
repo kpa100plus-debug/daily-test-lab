@@ -1,8 +1,8 @@
 import { formatGameScore } from './mini-game-engine.js';
 import { readObservationRecords, formatObservationScore } from './observation-engine.js';
-import { getCurrentLocale } from './locale.js?v=i18n-20261226-6';
+import { getCurrentLocale } from './locale.js?v=i18n-20261226-7';
 import { premiumLabel } from './game-premium.js';
-import { localizeContentData } from './locale.js?v=i18n-20261226-6';
+import { localizeContentData } from './locale.js?v=i18n-20261226-7';
 import {
   getMemberDashboard,
   signInWithGoogle,

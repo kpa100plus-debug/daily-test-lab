@@ -2,7 +2,7 @@ import { premiumUi } from './premium-ui.js?v=20261226-5';
 import { shareOrCopy } from './share-service.js';
 import { calculateTestOutcome } from './test-engine.js?v=20261226-2';
 import { orderedOptions, hasPremiumLocale } from './premium-editorial.js?v=20261226-5';
-import { getCurrentLocale } from './locale.js?v=i18n-20261226-6';
+import { getCurrentLocale } from './locale.js?v=i18n-20261226-7';
 import { loadPublishedTests, loadTestBundle } from './content-repository.js?v=content-20261226-5';
 
 const buildStep = 'REF-DAILYFUN-STEP8-CONTENT-CRUD-01';

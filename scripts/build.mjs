@@ -167,7 +167,7 @@ function injectGlobalEnhancements(html) {
   ) return html;
   return html.replace(
     '</body>',
-    '    <script type="module" src="/assets/js/locale.js?v=i18n-20261226-6"></script>\n  </body>'
+    '    <script type="module" src="/assets/js/locale.js?v=i18n-20261226-7"></script>\n  </body>'
   );
 }
 
@@ -303,7 +303,7 @@ function createTestPageHtml(test, view) {
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#6d4aff">
     ${createSeoHead({ route, title, description, indexable, integrations: test.status === 'published', ads: !isResultPage, schemas })}
-    <link rel="stylesheet" href="/assets/css/app.css?v=i18n-20261226-6">
+    <link rel="stylesheet" href="/assets/css/app.css?v=i18n-20261226-7">
   </head>
   <body class="test-detail-page" data-test-slug="${escapeHtml(test.slug)}" data-test-view="${view}">
     <header class="site-header">
@@ -351,7 +351,7 @@ function createTestPageHtml(test, view) {
     <nav class="bottom-nav" aria-label="모바일 빠른 메뉴">
       <a href="/"><span>⌂</span>홈</a><a href="/test/" aria-current="page"><span>🧠</span>테스트</a><a href="/vote/"><span>⚖️</span>밸런스</a><a href="/game/"><span>⚡</span>게임</a><a href="/my/"><span>●</span>MY</a>
     </nav>
-    <script type="module" src="/assets/js/test-app.js?v=i18n-20261226-6"></script>
+    <script type="module" src="/assets/js/test-app.js?v=i18n-20261226-7"></script>
   </body>
 </html>
 `;
@@ -383,7 +383,7 @@ function createBalancePageHtml(game) {
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#ff5f8f">
     ${createSeoHead({ route, title: pageTitle, description: game.seo.description, indexable, schemas })}
-    <link rel="stylesheet" href="/assets/css/app.css?v=i18n-20261226-6">
+    <link rel="stylesheet" href="/assets/css/app.css?v=i18n-20261226-7">
   </head>
   <body class="balance-detail-page" data-balance-page="detail" data-balance-slug="${escapeHtml(game.slug)}">
     <header class="site-header">
@@ -447,7 +447,7 @@ function createBalancePageHtml(game) {
     <nav class="bottom-nav" aria-label="모바일 빠른 메뉴">
       <a href="/"><span>⌂</span>홈</a><a href="/test/"><span>🧠</span>테스트</a><a href="/vote/" aria-current="page"><span>⚖️</span>밸런스</a><a href="/game/"><span>⚡</span>게임</a><a href="/my/"><span>●</span>MY</a>
     </nav>
-    <script type="module" src="/assets/js/balance-app.js?v=i18n-20261226-6"></script>
+    <script type="module" src="/assets/js/balance-app.js?v=i18n-20261226-7"></script>
   </body>
 </html>
 `;
@@ -488,7 +488,7 @@ function createMiniGamePageHtml(game, allGames) {
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#f4a100">
     ${createSeoHead({ route, title: pageTitle, description: game.seo.description, indexable, schemas })}
-    <link rel="stylesheet" href="/assets/css/app.css?v=i18n-20261226-6">
+    <link rel="stylesheet" href="/assets/css/app.css?v=i18n-20261226-7">
   </head>
   <body class="mini-game-detail-page" data-game-slug="${escapeHtml(game.slug)}">
     <header class="site-header">
@@ -545,7 +545,7 @@ function createMiniGamePageHtml(game, allGames) {
     <nav class="bottom-nav" aria-label="모바일 빠른 메뉴">
       <a href="/"><span>⌂</span>홈</a><a href="/test/"><span>🧠</span>테스트</a><a href="/vote/"><span>⚖️</span>밸런스</a><a href="/game/" aria-current="page"><span>⚡</span>게임</a><a href="/my/"><span>●</span>MY</a>
     </nav>
-    <script type="module" src="/assets/js/game-app.js?v=i18n-20261226-6"></script>
+    <script type="module" src="/assets/js/game-app.js?v=i18n-20261226-7"></script>
   </body>
 </html>
 `;

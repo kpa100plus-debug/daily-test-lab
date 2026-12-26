@@ -1,6 +1,6 @@
 import { shareOrCopy } from './share-service.js';
 import { mountObservationGame } from './observation-ui.js';
-import { getCurrentLocale, localizeContentData } from './locale.js?v=i18n-20261226-6';
+import { getCurrentLocale, localizeContentData } from './locale.js?v=i18n-20261226-7';
 import {
   createNumberBoard,
   createReactionDelay,
