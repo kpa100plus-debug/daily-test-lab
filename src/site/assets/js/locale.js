@@ -201,6 +201,22 @@ export function supportedLocale(value = '') {
   return supportedLocales.includes(short) ? short : null;
 }
 const normalizeLocale = value => supportedLocale(value) || 'en';
+// Carry a supported display language without changing path, result type, game mode,
+// other query parameters, or hash. Never decorate a third-party link or a local fragment.
+export function withLocaleUrl(target, locale, baseUrl = typeof location === 'undefined' ? undefined : location.href) {
+  const language = supportedLocale(locale);
+  if (!language || typeof target !== 'string' || !target || target.startsWith('#')) return target;
+  try {
+    const base = new URL(baseUrl);
+    const url = new URL(target, base);
+    if (!['http:', 'https:'].includes(url.protocol) || url.origin !== base.origin) return target;
+    if (url.searchParams.get('lang') !== language || url.searchParams.getAll('lang').length !== 1) {
+      url.searchParams.set('lang', language);
+    }
+    return url.href;
+  } catch { return target; }
+}
+
 export function resolveInitialLocale({ explicit, manual, browserLanguages = [], platformLocale, platformCountry, fallback = 'en' } = {}) {
   return supportedLocale(explicit) || supportedLocale(manual) ||
     browserLanguages.map(supportedLocale).find(Boolean) || supportedLocale(platformLocale) ||
@@ -453,6 +469,7 @@ function shouldSkipTextNode(node) {
 
 function applyDictionaryToDocument(locale, dictionary) {
   if (document.body.classList.contains('admin-page')) return;
+  carryExplicitLanguageLinks(locale);
   const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   const nodes = [];
   while (walker.nextNode()) nodes.push(walker.currentNode);
@@ -528,8 +545,22 @@ function bindGlobalNavigation() {
   for(const a of document.querySelectorAll('.site-header a.brand'))a.dataset.i18nAriaLabel='brandHome';
 }
 
+function carryExplicitLanguageLinks(locale) {
+  if (!supportedLocale(explicitLocale())) return;
+  for (const a of document.querySelectorAll('a[href]:not([download])')) {
+    const href = a.getAttribute('href');
+    const next = withLocaleUrl(href, locale);
+    if (next === href) continue;
+    // Keep anchor paths same-origin and relative to the origin, independent of base path.
+    const url = new URL(next);
+    const relative = url.pathname + url.search + url.hash;
+    if (relative !== href) a.setAttribute('href', relative);
+  }
+}
+
 function applyBaseTranslations(locale) {
   bindGlobalNavigation();
+  carryExplicitLanguageLinks(locale);
   document.querySelectorAll('[data-i18n]').forEach((element) => {
     const value = getMessage(locale, element.dataset.i18n);
     if (value && element.textContent !== value) element.textContent = value;
@@ -617,6 +648,7 @@ if (browserDocument && !isAdminPage) {
 
   let translationTimer;
   new MutationObserver(() => {
+    carryExplicitLanguageLinks(getCurrentLocale());
     clearTimeout(translationTimer);
     translationTimer = setTimeout(async () => {
       const locale = getCurrentLocale();

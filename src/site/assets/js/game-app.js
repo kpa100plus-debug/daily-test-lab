@@ -1,6 +1,6 @@
-import { shareOrCopy } from './share-service.js';
-import { mountObservationGame } from './observation-ui.js';
-import { getCurrentLocale, localizeContentData } from './locale.js?v=i18n-20261226-7';
+import { shareOrCopy, buildScoreShareText, shareStatusMessage } from './share-service.js?v=i18n-20261226-8';
+import { mountObservationGame } from './observation-ui.js?v=i18n-20261226-8';
+import { getCurrentLocale, localizeContentData } from './locale.js?v=i18n-20261226-8';
 import {
   createNumberBoard,
   createReactionDelay,
@@ -134,16 +134,12 @@ async function shareResult(score, status) {
   }
   const shareData = {
     title: `${game.title} | DAILY TEST LAB`,
-    text: selectedMode === 'classic'
-      ? `${game.shareText} 내 기록은 ${formatGameScore(game.slug, score)}!`
-      : `${game.title} · ${label(selectedMode)}${selectedMode === 'daily' ? ' · ' + challengeDate : ''} · ${formatGameScore(game.slug, score)}`,
+    text: buildScoreShareText({shareText:game.shareText, title:game.title, mode:selectedMode,
+      modeLabel:label(selectedMode), date:challengeDate, score:formatGameScore(game.slug, score)},getCurrentLocale()),
     url: shareUrl
   };
   const outcome = await shareOrCopy(shareData);
-  if (outcome.method === 'shared') status.textContent = '친구에게 공유했어요.';
-  if (outcome.method === 'copied') status.textContent = '기록과 링크를 복사했어요. 원하는 곳에 붙여넣으세요.';
-  if (outcome.method === 'cancelled') status.textContent = '공유를 취소했어요.';
-  if (outcome.method === 'manual') status.textContent = '공유 내용을 직접 복사해 주세요.';
+  status.textContent = shareStatusMessage(outcome.method);
 }
 
 function createDifficultyPicker() {

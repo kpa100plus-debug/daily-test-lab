@@ -1,3 +1,25 @@
+import { getCurrentLocale, getMessage, translatePhraseWithDictionary, withLocaleUrl } from './locale.js?v=i18n-20261226-8';
+
+// The content text is already localized by the content repository. Use the
+// same existing locale phrase and score-unit translations for the dynamic portion.
+export function buildChoiceShareText(text, choice, locale) {
+  if (!choice) return text;
+  if (locale === 'ko') return `${text} 나는 “${choice}” 선택!`;
+  return `${text} · ${translatePhraseWithDictionary('나의 선택', locale)}: ${choice}`;
+}
+
+export function buildScoreShareText({shareText, title, mode, modeLabel, date, score}, locale) {
+  const localizedScore = translatePhraseWithDictionary(score, locale);
+  if (mode !== 'classic') return `${title} · ${modeLabel}${mode === 'daily' ? ' · ' + date : ''} · ${localizedScore}`;
+  if (locale === 'ko') return `${shareText} 내 기록은 ${localizedScore}!`;
+  return `${shareText} · ${translatePhraseWithDictionary('내 결과', locale)}: ${localizedScore}`;
+}
+
+export function shareStatusMessage(method, locale = getCurrentLocale()) {
+  const key = {shared:'shareShared', copied:'shareCopied', cancelled:'shareCancelled', manual:'shareManual'}[method];
+  return key ? getMessage(locale,key) : '';
+}
+
 export function buildShareText({ text = '', url = '' } = {}) {
   return [String(text).trim(), String(url).trim()].filter(Boolean).join('\n\n');
 }
@@ -46,7 +68,7 @@ export async function shareOrCopy(shareData) {
   const normalizedData = {
     title: String(shareData?.title || '').trim(),
     text: String(shareData?.text || '').trim(),
-    url: String(shareData?.url || location.href).trim()
+    url: withLocaleUrl(String(shareData?.url || location.href).trim(), getCurrentLocale())
   };
 
   if (canUseNativeShare(normalizedData)) {
@@ -63,6 +85,6 @@ export async function shareOrCopy(shareData) {
     return { ok: true, method: 'copied' };
   }
 
-  window.prompt('아래 내용을 복사해 원하는 곳에 붙여넣으세요.', copyText);
+  window.prompt(getMessage(getCurrentLocale(),'shareManual'), copyText);
   return { ok: false, method: 'manual' };
 }

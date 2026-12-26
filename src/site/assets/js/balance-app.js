@@ -1,9 +1,9 @@
 import { premiumUi } from './premium-ui.js?v=20261226-5';
 import { hasPremiumLocale } from './premium-editorial.js?v=20261226-5';
-import { shareOrCopy } from './share-service.js';
+import { shareOrCopy, buildChoiceShareText, shareStatusMessage } from './share-service.js?v=i18n-20261226-8';
 import { getFirebaseServices } from './firebase-client.js';
-import { loadPublishedBalanceGames } from './content-repository.js?v=content-20261226-5';
-import { getCurrentLocale } from './locale.js?v=i18n-20261226-7';
+import { loadPublishedBalanceGames } from './content-repository.js?v=content-20261226-6';
+import { getCurrentLocale } from './locale.js?v=i18n-20261226-8';
 import {
   applyVote,
   calculateVotePercentages,
@@ -190,14 +190,11 @@ async function shareGame(game, choice, status) {
   const shareUrl = new URL(toSiteUrl(`/vote/${game.slug}/`), location.origin).href;
   const shareData = {
     title: `${game.title} | DAILY TEST LAB`,
-    text: option ? `${game.shareText} 나는 “${option.shortLabel}” 선택!` : game.shareText,
+    text: buildChoiceShareText(game.shareText, option?.shortLabel, getCurrentLocale()),
     url: shareUrl
   };
   const outcome = await shareOrCopy(shareData);
-  if (outcome.method === 'shared') status.textContent = '친구에게 공유했어요.';
-  if (outcome.method === 'copied') status.textContent = '선택과 링크를 복사했어요.';
-  if (outcome.method === 'cancelled') status.textContent = '공유를 취소했어요.';
-  if (outcome.method === 'manual') status.textContent = '공유 내용을 직접 복사해 주세요.';
+  status.textContent = shareStatusMessage(outcome.method);
 
   if (outcome.ok) {
     const shareCountKey = 'daily-test-lab.share-count.v1';

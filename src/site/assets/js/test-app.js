@@ -1,9 +1,9 @@
 import { premiumUi } from './premium-ui.js?v=20261226-5';
-import { shareOrCopy } from './share-service.js';
+import { shareOrCopy, shareStatusMessage } from './share-service.js?v=i18n-20261226-8';
 import { calculateTestOutcome } from './test-engine.js?v=20261226-2';
 import { orderedOptions, hasPremiumLocale } from './premium-editorial.js?v=20261226-5';
-import { getCurrentLocale } from './locale.js?v=i18n-20261226-7';
-import { loadPublishedTests, loadTestBundle } from './content-repository.js?v=content-20261226-5';
+import { getCurrentLocale, withLocaleUrl } from './locale.js?v=i18n-20261226-8';
+import { loadPublishedTests, loadTestBundle } from './content-repository.js?v=content-20261226-6';
 
 const buildStep = 'REF-DAILYFUN-STEP8-CONTENT-CRUD-01';
 const appUrl = new URL(import.meta.url);
@@ -186,7 +186,7 @@ function completeTest() {
   })); } catch { /* Result link and sharing still work. */ }
   const countKey = 'daily-test-lab.play-count.v1';
   safeStorage.set(countKey, (Number(safeStorage.get(countKey, 0)) || 0) + 1);
-  const resultUrl = toSiteUrl(`/test/${state.test.slug}/result/?type=${encodeURIComponent(result.id)}`);
+  const resultUrl = withLocaleUrl(toSiteUrl(`/test/${state.test.slug}/result/?type=${encodeURIComponent(result.id)}`), getCurrentLocale());
   location.assign(resultUrl);
 }
 
@@ -201,10 +201,7 @@ async function shareResult(result, status) {
     url: shareUrl
   };
   const outcome = await shareOrCopy(shareData);
-  if (outcome.method === 'shared') status.textContent = '결과를 공유했어요.';
-  if (outcome.method === 'copied') status.textContent = '결과와 링크를 복사했어요.';
-  if (outcome.method === 'cancelled') status.textContent = '공유를 취소했어요.';
-  if (outcome.method === 'manual') status.textContent = '공유 내용을 직접 복사해 주세요.';
+  status.textContent = shareStatusMessage(outcome.method);
 
   if (outcome.ok) {
     const shareCountKey = 'daily-test-lab.share-count.v1';

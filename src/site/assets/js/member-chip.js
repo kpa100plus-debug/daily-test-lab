@@ -1,4 +1,4 @@
-import {getCurrentLocale, getMessage} from './locale.js?v=i18n-20261226-7';
+import {getCurrentLocale, getMessage} from './locale.js?v=i18n-20261226-8';
 const cacheKey = 'daily-test-lab.member.v1';
 function updateMemberChip() {
   try {
