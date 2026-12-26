@@ -294,7 +294,7 @@ function createTestPageHtml(test, view) {
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#6d4aff">
     ${createSeoHead({ route, title, description, indexable, integrations: test.status === 'published', schemas })}
-    <link rel="stylesheet" href="/assets/css/app.css?v=editorial-20261226-1">
+    <link rel="stylesheet" href="/assets/css/app.css?v=editorial-20261226-2">
   </head>
   <body class="test-detail-page" data-test-slug="${escapeHtml(test.slug)}" data-test-view="${view}">
     <header class="site-header">
@@ -374,7 +374,7 @@ function createBalancePageHtml(game) {
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#ff5f8f">
     ${createSeoHead({ route, title: pageTitle, description: game.seo.description, indexable, schemas })}
-    <link rel="stylesheet" href="/assets/css/app.css?v=editorial-20261226-1">
+    <link rel="stylesheet" href="/assets/css/app.css?v=editorial-20261226-2">
   </head>
   <body class="balance-detail-page" data-balance-page="detail" data-balance-slug="${escapeHtml(game.slug)}">
     <header class="site-header">
@@ -478,7 +478,7 @@ function createMiniGamePageHtml(game, allGames) {
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#f4a100">
     ${createSeoHead({ route, title: pageTitle, description: game.seo.description, indexable, schemas })}
-    <link rel="stylesheet" href="/assets/css/app.css?v=editorial-20261226-1">
+    <link rel="stylesheet" href="/assets/css/app.css?v=editorial-20261226-2">
   </head>
   <body class="mini-game-detail-page" data-game-slug="${escapeHtml(game.slug)}">
     <header class="site-header">

@@ -1952,3 +1952,23 @@ html[dir='rtl'] .global-stats-copy > p { text-align: left; }
 @media (max-width: 600px) { .editorial-type-grid { grid-template-columns: minmax(0,1fr); } }
 /* New Korean editorial text is shown only for Korean readers until translated. */
 html[lang]:not([lang="ko"]):not([lang="ko-KR"]) .editorial-guide { display: none; }
+
+/* Keep the reading column aligned with the interactive card and balance
+   Korean heading lines instead of leaving a lone syllable on narrow phones. */
+.test-detail-page .editorial-guide,
+.test-detail-page .test-list-note { width: min(100%, 840px); margin-inline: auto; }
+.balance-detail-page .editorial-guide,
+.balance-detail-page .balance-list-note { width: min(100%, 900px); margin-inline: auto; }
+.mini-game-detail-page .editorial-guide,
+.mini-game-detail-page .mini-game-list-note { width: min(100%, 880px); margin-inline: auto; }
+html[lang="ko"] .section-heading h2,
+html[lang="ko"] .test-list-note h2,
+html[lang="ko"] .balance-list-note h2,
+html[lang="ko"] .mini-game-list-note h2 { word-break: keep-all; overflow-wrap: anywhere; text-wrap: balance; }
+@media (max-width: 430px) {
+  .section-heading { gap: 10px; }
+  .section-heading > div { min-width: 0; }
+  .section-heading .text-link { flex: 0 0 auto; white-space: nowrap; }
+  .section-heading h2 { font-size: clamp(1.17rem, 5.5vw, 1.45rem); line-height: 1.3; }
+  .test-list-note, .balance-list-note, .mini-game-list-note { gap: 12px; }
+}
