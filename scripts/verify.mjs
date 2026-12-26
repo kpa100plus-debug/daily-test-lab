@@ -998,11 +998,11 @@ const monetizableRoutes = [
   '/vote/',
   '/game/',
   ...publishedTests.map((test) => `/test/${test.slug}/`),
-  ...publishedTests.map((test) => `/test/${test.slug}/result/`),
   ...publishedBalanceGames.map((game) => `/vote/${game.slug}/`),
   ...publishedMiniGames.map((game) => `/game/${game.slug}/`)
 ];
-const nonMonetizableRoutes = ['/about/', '/legal/privacy/', '/legal/terms/', '/legal/ads/', '/contact/'];
+const nonMonetizableRoutes = ['/about/', '/legal/privacy/', '/legal/terms/', '/legal/ads/', '/contact/',
+  ...publishedTests.map((test) => `/test/${test.slug}/result/`)];
 
 for (const route of [...monetizableRoutes, ...nonMonetizableRoutes]) {
   const html = await readFile(path.join(outputDirectory, routeToHtmlPath(route)), 'utf8');
@@ -1040,8 +1040,8 @@ if (buildMeta.integrations.adsense) {
 
   for (const route of nonMonetizableRoutes) {
     const html = await readFile(path.join(outputDirectory, routeToHtmlPath(route)), 'utf8');
-    if (html.includes('pagead2.googlesyndication.com') || html.includes('class="adsbygoogle"')) {
-      throw new Error(`Policy or contact page must remain ad-free: ${route}`);
+    if (html.includes('pagead2.googlesyndication.com') || html.includes('google-adsense-account') || html.includes('class="adsbygoogle"')) {
+      throw new Error(`Non-monetizable page must remain ad-free: ${route}`);
     }
   }
 

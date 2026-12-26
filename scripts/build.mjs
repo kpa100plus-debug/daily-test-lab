@@ -116,7 +116,7 @@ function createPageSchema({ type = 'WebPage', route, title, description }) {
   };
 }
 
-function createIntegrationTags() {
+function createIntegrationTags({ ads = true } = {}) {
   const tags = [];
   if (googleSiteVerification) {
     tags.push(`<meta name="google-site-verification" content="${escapeHtml(googleSiteVerification)}">`);
@@ -125,7 +125,7 @@ function createIntegrationTags() {
     tags.push(`<script async src="https://www.googletagmanager.com/gtag/js?id=${escapeHtml(googleAnalyticsId)}"></script>`);
     tags.push(`<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${escapeHtml(googleAnalyticsId)}',{'anonymize_ip':true});</script>`);
   }
-  if (adsenseClientId) {
+  if (ads && adsenseClientId) {
     tags.push(`<meta name="google-adsense-account" content="${escapeHtml(adsenseClientId)}">`);
     tags.push(`<script async crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${escapeHtml(adsenseClientId)}"></script>`);
   }
@@ -170,7 +170,7 @@ function injectGlobalEnhancements(html) {
   );
 }
 
-function createSeoHead({ route, title, description, indexable = true, integrations = indexable, schemas = [] }) {
+function createSeoHead({ route, title, description, indexable = true, integrations = indexable, ads = true, schemas = [] }) {
   const canonicalUrl = toPublicUrl(route);
   const robots = indexable
     ? 'index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1'
@@ -202,7 +202,7 @@ function createSeoHead({ route, title, description, indexable = true, integratio
   }
 
   if (integrations) {
-    const integrationTags = createIntegrationTags();
+    const integrationTags = createIntegrationTags({ ads });
     if (integrationTags) tags.push(integrationTags);
   }
 
@@ -293,7 +293,7 @@ function createTestPageHtml(test, view) {
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#6d4aff">
-    ${createSeoHead({ route, title, description, indexable, integrations: test.status === 'published', schemas })}
+    ${createSeoHead({ route, title, description, indexable, integrations: test.status === 'published', ads: !isResultPage, schemas })}
     <link rel="stylesheet" href="/assets/css/app.css?v=editorial-20261226-2">
   </head>
   <body class="test-detail-page" data-test-slug="${escapeHtml(test.slug)}" data-test-view="${view}">
@@ -320,7 +320,7 @@ function createTestPageHtml(test, view) {
       </section>` : ''}
 
       ${!isResultPage ? renderEditorialGuide('test', test) : ''}
-      ${test.status === 'published' ? (isResultPage ? '<!-- ADSENSE_SLOT:result -->' : '<!-- ADSENSE_SLOT:content -->') : ''}
+      ${test.status === 'published' && !isResultPage ? '<!-- ADSENSE_SLOT:content -->' : ''}
 
       <section class="recommend-section" aria-labelledby="recommend-title">
         <div class="section-heading">
@@ -331,7 +331,7 @@ function createTestPageHtml(test, view) {
       </section>
     </main>
 
-    ${test.status === 'published' ? '<!-- ADSENSE_SLOT:footer -->' : ''}
+    ${test.status === 'published' && !isResultPage ? '<!-- ADSENSE_SLOT:footer -->' : ''}
     <footer class="site-footer">
       <div class="footer-brand"><strong>DAILY TEST LAB</strong><span>© 2026 ISEA GROUP. All rights reserved.</span></div>
       <nav aria-label="운영 정책">
