@@ -37,7 +37,7 @@ test('all Korean premium tests contain four new scenarios and six unique explana
       const answers=upgraded.questions.map(q=>q.options.reduce((best,opt)=>(opt.scores[r.id]||0)>(best.scores[r.id]||0)?opt:best,q.options[0]));
       assert.equal(calculateTestResult(upgraded,answers).id,r.id);
     }
-    assert.strictEqual(enrichKoreanTest(base,'ja'),base,'untranslated existing locale remains intact');
+    assert.strictEqual(enrichKoreanTest(base,'ru'),base,'untranslated existing locale remains intact');
     assert.ok(matchesStaticTestBundle(base,base));
     assert.equal(matchesStaticTestBundle({...base,title:'Admin change'},base),false);
   }

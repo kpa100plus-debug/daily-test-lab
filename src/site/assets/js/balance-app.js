@@ -1,7 +1,9 @@
+import { premiumUi } from './premium-ui.js?v=20261226-4';
+import { hasPremiumLocale } from './premium-editorial.js?v=20261226-4';
 import { shareOrCopy } from './share-service.js';
 import { getFirebaseServices } from './firebase-client.js';
-import { loadPublishedBalanceGames } from './content-repository.js?v=content-20261226-2';
-import { getCurrentLocale } from './locale.js?v=i18n-20261226-3';
+import { loadPublishedBalanceGames } from './content-repository.js?v=content-20261226-4';
+import { getCurrentLocale } from './locale.js?v=i18n-20261226-4';
 import {
   applyVote,
   calculateVotePercentages,
@@ -239,10 +241,10 @@ function renderQuestion(game) {
   status.setAttribute('aria-live', 'polite');
   screen.append(top, icon, kicker, title, description);
   const lang = getCurrentLocale();
-  if (['ko','en'].includes(lang) && game.editorialEdition?.endsWith('-' + lang) && game.editorial?.scenario) {
+  if (hasPremiumLocale(lang) && game.editorialEdition?.endsWith('-' + lang) && game.editorial?.scenario) {
     const scenario = createElement('aside', 'premium-scenario premium-localized');
     scenario.lang = lang;
-    scenario.append(createElement('strong', '', lang === 'en' ? 'Imagine this situation' : '이런 상황이라면?'), createElement('p', '', game.editorial.scenario));
+    scenario.append(createElement('strong', '', premiumUi(lang).scenario), createElement('p', '', game.editorial.scenario));
     screen.append(scenario);
   }
   screen.append(versus, status);
@@ -250,12 +252,12 @@ function renderQuestion(game) {
 }
 
 function premiumDiscussion(game, choice) {
-  const lang = getCurrentLocale(), en = lang === 'en';
-  if (!['ko','en'].includes(lang) || !game.editorial || !game.editorialEdition?.endsWith('-'+lang)) return null;
+  const lang = getCurrentLocale(), ui = premiumUi(lang);
+  if (!hasPremiumLocale(lang) || !game.editorial || !game.editorialEdition?.endsWith('-'+lang)) return null;
   const e = game.editorial;
   const section = createElement('section', 'premium-balance premium-localized');
   section.lang = lang;
-  section.append(createElement('h2', '', en ? 'Why might you choose this?' : '왜 이런 선택을 했을까요?'));
+  section.append(createElement('h2', '', ui.why));
   const cases = createElement('div', 'premium-balance-cases');
   for (const option of game.options) {
     const card = createElement('article', 'premium-result-card');
@@ -266,12 +268,12 @@ function premiumDiscussion(game, choice) {
   }
   section.append(cases);
   const dialogue = createElement('article', 'premium-result-card');
-  dialogue.append(createElement('h3', '', en ? 'Same choice under different conditions?' : '조건이 달라져도 같은 선택?'),
+  dialogue.append(createElement('h3', '', ui.followup),
     createElement('p', '', e.followup));
   const response = createElement('div', 'premium-followup-actions');
   const status = createElement('p', 'premium-reflection-status');
   status.setAttribute('aria-live', 'polite');
-  for (const [id, text] of (en ? [['stay', 'Keep my choice'], ['change', 'Reconsider']] : [['stay', '그대로 선택할래요'], ['change', '다시 생각할래요']])) {
+  for (const [id, text] of [['stay',ui.stay],['change',ui.change]]) {
     const button = createElement('button', 'premium-followup', text);
     button.type = 'button';
     button.setAttribute('aria-pressed','false');
@@ -280,7 +282,7 @@ function premiumDiscussion(game, choice) {
       const own = safeStorage.get('dtl.balance-reflection.v1', {});
       own[game.slug] = id;
       safeStorage.set('dtl.balance-reflection.v1', own);
-      status.textContent = en ? (id === 'stay' ? 'What makes this preference worth keeping?' : 'Which new condition changes your mind?') : (id === 'stay' ? '내 기준이 확실하네요. 왜 그 기준을 지키는지 이야기해 보세요.' : '조건에 따라 판단이 달라질 수 있어요. 어떤 조건이 중요한지 이야기해 보세요.');
+      status.textContent = id === 'stay' ? ui.stayReason : ui.changeReason;
     });
     response.append(button);
   }
@@ -288,11 +290,11 @@ function premiumDiscussion(game, choice) {
   if (own) {
     const index = own === 'stay' ? 0 : 1;
     response.children[index]?.setAttribute('aria-pressed','true');
-    status.textContent = en ? 'Your follow-up choice is saved on this device.' : '이 기기에 저장한 나의 후속 선택입니다.';
+    status.textContent = ui.saved;
   }
-  dialogue.append(response, status, createElement('small', '', en ? 'This follow-up stays on your device and does not change the public vote.' : '후속 선택은 이 기기에만 저장되며 공식 투표 집계에 영향을 주지 않아요.'));
+  dialogue.append(response, status, createElement('small', '', ui.localOnly));
   const friends = createElement('article', 'premium-result-card');
-  friends.append(createElement('h3', '', en ? 'A question to discuss with friends' : '친구와 이야기할 질문'), createElement('p', '', e.discussion));
+  friends.append(createElement('h3', '', ui.friends), createElement('p', '', e.discussion));
   section.append(dialogue, friends);
   return section;
 }

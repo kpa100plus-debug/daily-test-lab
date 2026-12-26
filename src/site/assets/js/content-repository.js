@@ -1,6 +1,6 @@
 import { getFirebaseServices } from './firebase-client.js';
-import { localizeContentData, getCurrentLocale } from './locale.js?v=i18n-20261226-3';
-import { enrichKoreanTest, enrichKoreanBalance, matchesStaticTestBundle } from './premium-editorial.js?v=20261226-2';
+import { localizeContentData, getCurrentLocale } from './locale.js?v=i18n-20261226-4';
+import { enrichKoreanTest, enrichKoreanBalance, matchesStaticTestBundle, preparePremiumLocale } from './premium-editorial.js?v=20261226-4';
 import { premiumEnglishTitles } from './premium-en-titles.js?v=20261226-3';
 
 const staticUrls = {
@@ -77,7 +77,14 @@ async function loadRemoteOrEmpty(collectionName) {
 async function localizeTestData(value) {
   const localized = await localizeContentData(value);
   const adjust = item => {
-    if (!item?.editorialEdition?.endsWith('-en')) return item;
+    if (!item?.editorialEdition) return item;
+    const locale = item.editorialEdition.split('2026-12-26-')[1];
+    if (!['ko','en'].includes(locale)) {
+      const patterns = {'ja':/6(?=\s*(?:問|つの質問))/g,'zh-CN':/6(?=\s*(?:道|个|项)?\s*(?:题|问题))/g,'zh-TW':/6(?=\s*(?:道|個|項)?\s*(?:題|問題))/g,'id':/\b(?:6|enam)(?=\s+pertanyaan)/gi,'es':/\b(?:6|seis)(?=\s+preguntas)/gi};
+      const fix=text=>typeof text==='string'&&patterns[locale]?text.replace(patterns[locale],String(item.questionCount)):text;
+      return {...item,description:fix(item.description),seo:item.seo?{...item.seo,description:fix(item.seo.description)}:item.seo};
+    }
+    if (locale !== 'en') return item;
     const adjustCount = text => typeof text === 'string'
       ? text.replace(/\b(?:6|six)(?=\s+(?:(?:different|short|scenario-based)\s+)?questions?\b)/gi, String(item.questionCount))
       : text;
@@ -92,6 +99,7 @@ async function localizeTestData(value) {
 }
 
 export async function loadPublishedTests() {
+  await preparePremiumLocale(getCurrentLocale());
   const [staticItems, remoteItems] = await Promise.all([
     loadStatic('tests'),
     loadRemoteOrEmpty('tests')
@@ -102,6 +110,7 @@ export async function loadPublishedTests() {
 }
 
 export async function loadTestBundle(testSlug) {
+  await preparePremiumLocale(getCurrentLocale());
   const [staticItems, remoteItems] = await Promise.all([
     loadStatic('tests'),
     loadRemoteOrEmpty('tests')
@@ -140,6 +149,7 @@ export async function loadTestBundle(testSlug) {
 }
 
 export async function loadPublishedBalanceGames() {
+  await preparePremiumLocale(getCurrentLocale());
   const [staticItems, remoteItems] = await Promise.all([
     loadStatic('balance'),
     loadRemoteOrEmpty('balance_content')

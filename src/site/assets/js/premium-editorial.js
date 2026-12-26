@@ -1,5 +1,13 @@
 import { testPremium, balancePremium, testPremiumEn, balancePremiumEn } from './premium-editorial-data.js?v=20261226-3';
 
+import { premiumUi } from './premium-ui.js?v=20261226-4';
+const localized = new Map();
+const loaders = {'ja':()=>import('./premium-ja.js?v=20261226-4'),'zh-TW':()=>import('./premium-zh-TW.js?v=20261226-4'),'zh-CN':()=>import('./premium-zh-CN.js?v=20261226-4'),'es':()=>import('./premium-es.js?v=20261226-4')};
+export async function preparePremiumLocale(locale) {
+  if (!loaders[locale] || localized.has(locale)) return;
+  try { localized.set(locale,await loaders[locale]()); } catch (error) { console.warn('Premium locale unavailable',locale,error); }
+}
+export function hasPremiumLocale(locale) { return ['ko','en'].includes(locale)||localized.has(locale); }
 const validKey = (item) => item && typeof item.slug === 'string';
 
 function optionSignature(option) {
@@ -25,8 +33,8 @@ export function matchesStaticTestBundle(remote, original) {
 }
 
 export function enrichKoreanTest(test, locale = 'ko') {
-  if (!['ko','en'].includes(locale) || !validKey(test) || test.editorialEdition) return test;
-  const edition = (locale === 'en' ? testPremiumEn : testPremium)[test.slug];
+  if (!hasPremiumLocale(locale) || !validKey(test) || test.editorialEdition) return test;
+  const edition = (locale === 'en' ? testPremiumEn : locale === 'ko' ? testPremium : localized.get(locale).tests)[test.slug];
   if (!edition || !Array.isArray(test.questions) || !Array.isArray(test.results) ||
       test.questions.length !== 6 || test.results.length !== 4 ||
       test.results.some(result => !edition.results[result.id])) return test;
@@ -47,7 +55,7 @@ export function enrichKoreanTest(test, locale = 'ko') {
     questionCount: questions.length,
     description: reviseCount(test.description),
     seo: test.seo ? {...test.seo, description: reviseCount(test.seo.description)} : test.seo,
-    duration: locale === 'en' ? 'About 3 minutes' : '약 3분',
+    duration: premiumUi(locale).duration,
     editorialEdition: '2026-12-26-' + locale,
     questions,
     results: test.results.map((result) => ({...result, editorial: edition.results[result.id]}))
@@ -55,8 +63,8 @@ export function enrichKoreanTest(test, locale = 'ko') {
 }
 
 export function enrichKoreanBalance(game, locale = 'ko') {
-  if (!['ko','en'].includes(locale) || !validKey(game)) return game;
-  const edition = (locale === 'en' ? balancePremiumEn : balancePremium)[game.slug];
+  if (!hasPremiumLocale(locale) || !validKey(game)) return game;
+  const edition = (locale === 'en' ? balancePremiumEn : locale === 'ko' ? balancePremium : localized.get(locale).balance)[game.slug];
   if (!edition) return game;
   return { ...game, editorialEdition: '2026-12-26-' + locale, editorial: edition };
 }

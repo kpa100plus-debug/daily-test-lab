@@ -1,7 +1,7 @@
 import { formatGameScore } from './mini-game-engine.js';
 import { readObservationRecords, formatObservationScore } from './observation-engine.js';
 import { MODE_STORAGE_KEY } from './game-premium.js';
-import { getCurrentLocale, localizeContentData } from './locale.js?v=i18n-20261226-3';
+import { getCurrentLocale, localizeContentData } from './locale.js?v=i18n-20261226-4';
 import {
   hasRecordSession,
   readLocalGameRecords,

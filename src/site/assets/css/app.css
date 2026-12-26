@@ -2094,3 +2094,5 @@ html[data-locale]:not([data-locale="ko"]) .premium-localized[lang="ko"],html[dat
 @media(min-width:641px){.mini-game-catalog,.member-record-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
 .mini-game-app-card:has(.observation-game-screen),.mini-game-app-card:has(.observation-score){scroll-margin-block-start:12px;}
 .observation-game-screen .mini-game-exit { background:#f4fbfb;color:#153f45;border:1px solid #9bb4b7; }
+
+html[data-locale]:not([data-locale="ja"]) .premium-localized[lang="ja"],html[data-locale]:not([data-locale="zh-TW"]) .premium-localized[lang="zh-TW"],html[data-locale]:not([data-locale="zh-CN"]) .premium-localized[lang="zh-CN"],html[data-locale]:not([data-locale="es"]) .premium-localized[lang="es"]{display:none;}

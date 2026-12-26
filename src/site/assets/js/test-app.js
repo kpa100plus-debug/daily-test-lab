@@ -1,8 +1,9 @@
+import { premiumUi } from './premium-ui.js?v=20261226-4';
 import { shareOrCopy } from './share-service.js';
 import { calculateTestOutcome } from './test-engine.js?v=20261226-2';
-import { orderedOptions } from './premium-editorial.js?v=20261226-2';
-import { getCurrentLocale } from './locale.js?v=i18n-20261226-3';
-import { loadPublishedTests, loadTestBundle } from './content-repository.js?v=content-20261226-2';
+import { orderedOptions, hasPremiumLocale } from './premium-editorial.js?v=20261226-4';
+import { getCurrentLocale } from './locale.js?v=i18n-20261226-4';
+import { loadPublishedTests, loadTestBundle } from './content-repository.js?v=content-20261226-4';
 
 const buildStep = 'REF-DAILYFUN-STEP8-CONTENT-CRUD-01';
 const appUrl = new URL(import.meta.url);
@@ -206,20 +207,12 @@ async function shareResult(result, status) {
 }
 
 function premiumResultSection(result) {
-  const lang = getCurrentLocale(), en = lang === 'en';
-  if (!['ko','en'].includes(lang) || !result.editorial || !state.test.editorialEdition?.endsWith('-' + lang)) return null;
+  const lang = getCurrentLocale(), ui = premiumUi(lang);
+  if (!hasPremiumLocale(lang) || !result.editorial || !state.test.editorialEdition?.endsWith('-' + lang)) return null;
   const section = createElement('section', 'premium-result-grid premium-localized');
   section.lang = lang;
-  section.append(createElement('h2', 'premium-heading', en ? 'A closer look at your result' : '결과를 더 깊이 읽어보세요'));
-  const fields = en ? [
-    ['What this tendency means','interpretation'], ['Where this strength shines','strength'],
-    ['What you might overlook','blindspot'], ['In everyday life and relationships','everyday'],
-    ['A small experiment to try today','action'], ['Working with other types','contrast']
-  ] : [
-    ['성향 해석', 'interpretation'], ['강점이 살아나는 순간', 'strength'],
-    ['놓치기 쉬운 점', 'blindspot'], ['일상과 관계에서', 'everyday'],
-    ['오늘 바로 해볼 작은 실험', 'action'], ['다른 유형과 함께할 때', 'contrast']
-  ];
+  section.append(createElement('h2','premium-heading',ui.heading));
+  const fields = ['interpretation','strength','blindspot','everyday','action','contrast'].map(key=>[ui[key],key]);
   for (const [label, key] of fields) {
     if (!result.editorial[key]) continue;
     const card = createElement('article', 'premium-result-card');
@@ -232,8 +225,7 @@ function premiumResultSection(result) {
       const second = state.test.results.find(entry => entry.id === local.secondaryId);
       if (second) {
         const note = createElement('aside', 'premium-mixed');
-        note.append(createElement('strong', '', en ? (local.tied?.length > 1 ? 'Two tendencies received equal scores' : 'Two tendencies were close') : (local.tied?.length > 1 ? '두 성향의 응답 점수가 같았어요' : '두 성향이 가까웠어요')),
-          createElement('p', '', en ? 'Your answers showed aspects of both ' + result.title + ' and ' + second.title + '. No single label determines your personality; compare the two descriptions and decide what feels closer to you.' : '이번 답변에서는 ' + result.title + '과 ' + second.title + '의 특징이 함께 나타났어요. 결과가 한 가지 성격을 확정하는 것은 아니에요. 두 설명을 비교해 직접 더 가까운 부분을 골라보세요.'));
+        note.append(createElement('strong','',local.tied?.length>1?ui.tied:ui.close),createElement('p','',ui.mixed.replace('{a}',result.title).replace('{b}',second.title)));
         section.prepend(note);
       }
     }
