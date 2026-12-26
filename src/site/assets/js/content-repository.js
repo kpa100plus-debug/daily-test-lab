@@ -1,6 +1,6 @@
 import { premiumLocalizedTitles } from './premium-localized-titles.js?v=20261226-5';
 import { getFirebaseServices } from './firebase-client.js';
-import { localizeContentData, getCurrentLocale } from './locale.js?v=i18n-20261226-5';
+import { localizeContentData, getCurrentLocale } from './locale.js?v=i18n-20261226-6';
 import { enrichKoreanTest, enrichKoreanBalance, matchesStaticTestBundle, preparePremiumLocale } from './premium-editorial.js?v=20261226-5';
 import { premiumEnglishTitles } from './premium-en-titles.js?v=20261226-3';
 

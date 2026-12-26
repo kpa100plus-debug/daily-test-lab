@@ -169,13 +169,26 @@ const countryLocales = {
   SA: 'ar', AE: 'ar', QA: 'ar', KW: 'ar', BH: 'ar', OM: 'ar', EG: 'ar', JO: 'ar', LB: 'ar', IQ: 'ar', MA: 'ar', DZ: 'ar', TN: 'ar'
 };
 
-const normalizeLocale = (value = '') => {
-  const locale = value.replace('_', '-');
-  if (/^zh-(tw|hk|mo|hant)/i.test(locale)) return 'zh-TW';
-  if (/^zh/i.test(locale)) return 'zh-CN';
-  const short = locale.split('-')[0].toLowerCase();
-  return supportedLocales.includes(short) ? short : 'en';
-};
+export function supportedLocale(value = '') {
+  if (typeof value !== 'string') return null;
+  const parts = value.trim().replaceAll('_', '-').toLowerCase().split('-');
+  if (parts[0] === 'zh') {
+    if (parts.includes('hant')) return 'zh-TW';
+    if (parts.includes('hans')) return 'zh-CN';
+    return parts.some(part => ['tw', 'hk', 'mo'].includes(part)) ? 'zh-TW' : 'zh-CN';
+  }
+  const short = parts[0] === 'in' ? 'id' : parts[0];
+  return supportedLocales.includes(short) ? short : null;
+}
+const normalizeLocale = value => supportedLocale(value) || 'en';
+export function resolveInitialLocale({ explicit, manual, browserLanguages = [], platformLocale, platformCountry, fallback = 'en' } = {}) {
+  return supportedLocale(explicit) || supportedLocale(manual) ||
+    browserLanguages.map(supportedLocale).find(Boolean) || supportedLocale(platformLocale) ||
+    countryLocales[String(platformCountry || '').toUpperCase()] || supportedLocale(fallback) || 'en';
+}
+const LOCALE_STORAGE_KEY = 'daily-test-lab.locale-choice.v1';
+function savedLocale() { try { return localStorage.getItem(LOCALE_STORAGE_KEY); } catch { return null; } }
+function explicitLocale() { try { return new URL(location.href).searchParams.get('lang'); } catch { return null; } }
 
 export const getMessage = (locale, key) => messages[locale]?.[key] ?? en[key] ?? key;
 
@@ -523,7 +536,14 @@ function installLanguageSelector() {
     selector.append(option);
   }
   selector.addEventListener('change', () => {
-    localStorage.setItem('daily-test-lab.locale-choice.v1', selector.value);
+    try { localStorage.setItem(LOCALE_STORAGE_KEY, selector.value); } catch { /* storage denied */ }
+    if (supportedLocale(explicitLocale())) {
+      try {
+        const url = new URL(location.href);
+        url.searchParams.set('lang', selector.value);
+        history.replaceState(history.state, '', url);
+      } catch { /* keep page usable */ }
+    }
     applyTranslations(selector.value);
   });
   wrap.append(visual, selector);
@@ -531,41 +551,14 @@ function installLanguageSelector() {
   action ? action.before(wrap) : header.append(wrap);
 }
 
-async function detectCountryLocale() {
-  const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 1800);
-  try {
-    const response = await fetch('https://countries.dev/ip', {
-      signal: controller.signal,
-      credentials: 'omit',
-      referrerPolicy: 'no-referrer',
-      cache: 'no-store'
-    });
-    if (!response.ok) return null;
-    const data = await response.json();
-    return countryLocales[String(data.countryCode || data.country?.alpha2Code || '').toUpperCase()] || null;
-  } catch {
-    return null;
-  } finally {
-    clearTimeout(timeout);
-  }
-}
-
 const isAdminPage = browserDocument?.body.classList.contains('admin-page');
-const manualLocale = browserDocument ? localStorage.getItem('daily-test-lab.locale-choice.v1') : null;
-const browserLocale = normalizeLocale(
-  typeof navigator === 'undefined' ? 'ko' : navigator.languages?.[0] || navigator.language || 'en'
-);
-
 if (browserDocument && !isAdminPage) {
   installLanguageSelector();
-  applyTranslations(manualLocale && supportedLocales.includes(manualLocale) ? manualLocale : browserLocale);
-
-  if (!manualLocale) {
-    detectCountryLocale().then((countryLocale) => {
-      if (countryLocale) applyTranslations(countryLocale);
-    });
-  }
+  applyTranslations(resolveInitialLocale({
+    explicit: explicitLocale(), manual: savedLocale(),
+    browserLanguages: typeof navigator === 'undefined' ? [] : [...(navigator.languages || []), navigator.language],
+    fallback: 'en'
+  }));
 
   let translationTimer;
   new MutationObserver(() => {
@@ -573,7 +566,7 @@ if (browserDocument && !isAdminPage) {
     translationTimer = setTimeout(async () => {
       const locale = getCurrentLocale();
       const dictionary = await loadPhraseDictionary(locale);
-      applyDictionaryToDocument(locale, dictionary);
+      if (getCurrentLocale() === locale) applyDictionaryToDocument(locale, dictionary);
     }, 80);
   }).observe(document.body, { childList: true, subtree: true });
 }
