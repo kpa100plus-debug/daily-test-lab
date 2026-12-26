@@ -1,5 +1,8 @@
 import { formatGameScore } from './mini-game-engine.js';
-import { localizeContentData } from './locale.js?v=i18n-20261226-1';
+import { readObservationRecords, formatObservationScore } from './observation-engine.js';
+import { getCurrentLocale } from './locale.js?v=i18n-20261226-3';
+import { premiumLabel } from './game-premium.js';
+import { localizeContentData } from './locale.js?v=i18n-20261226-3';
 import {
   getMemberDashboard,
   signInWithGoogle,
@@ -30,6 +33,7 @@ function getInitial(user) {
 }
 
 function createRecordCard(game, record) {
+  if (game.localOnly) record = readObservationRecords().classic;
   const link = createElement('a', 'member-record-card');
   link.href = toSiteUrl(`/game/${game.slug}/`);
   link.dataset.accent = game.accent;
@@ -43,11 +47,12 @@ function createRecordCard(game, record) {
     createElement('h3', '', game.title),
     createElement('span', 'member-record-label', game.recordLabel),
     createElement('strong', 'member-record-value', record
-      ? formatGameScore(game.slug, record.best)
+      ? (game.localOnly ? formatObservationScore(record.best,getCurrentLocale()) : formatGameScore(game.slug, record.best))
       : '첫 기록 도전'),
     createElement('small', '', record ? `${record.attempts || 0}회 도전` : '게임을 시작해 보세요'),
     createElement('b', '', '플레이 →')
   );
+  if (game.localOnly) link.append(createElement('small','',premiumLabel(getCurrentLocale(),'local')));
   return link;
 }
 
@@ -90,7 +95,7 @@ function renderDashboard(user, records) {
       accountAction.disabled = true;
       actionStatus.textContent = 'Google 로그인 창을 여는 중…';
       try {
-        await signInWithGoogle(games);
+        await signInWithGoogle(games.filter(item => !item.localOnly));
         location.reload();
       } catch (error) {
         accountAction.disabled = false;
@@ -142,7 +147,7 @@ async function initialize() {
     if (!response.ok) throw new Error('게임 데이터를 불러오지 못했습니다.');
     const data = await localizeContentData(await response.json());
     games = (data.items || []).filter((game) => game.status === 'published');
-    const { user, records } = await getMemberDashboard(games);
+    const { user, records } = await getMemberDashboard(games.filter(item => !item.localOnly));
     renderDashboard(user, records);
   } catch (error) {
     console.warn('회원 기록 연결 지연:', error.message);

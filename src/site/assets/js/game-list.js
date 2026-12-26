@@ -1,5 +1,7 @@
 import { formatGameScore } from './mini-game-engine.js';
-import { getCurrentLocale, localizeContentData } from './locale.js?v=i18n-20261226-1';
+import { readObservationRecords, formatObservationScore } from './observation-engine.js';
+import { MODE_STORAGE_KEY } from './game-premium.js';
+import { getCurrentLocale, localizeContentData } from './locale.js?v=i18n-20261226-3';
 import {
   hasRecordSession,
   readLocalGameRecords,
@@ -26,7 +28,7 @@ function createElement(tagName, className, text) {
 }
 
 function createGameCard(game) {
-  const record = records[game.slug];
+  const record = game.localOnly ? readObservationRecords().classic : records[game.slug];
   const link = createElement('a', 'mini-game-card');
   link.href = toSiteUrl(`/game/${game.slug}/`);
   link.dataset.accent = game.accent;
@@ -41,7 +43,7 @@ function createGameCard(game) {
   recordBox.append(
     createElement('span', '', game.recordLabel),
     createElement('strong', '', record?.best !== undefined
-      ? formatGameScore(game.slug, record.best)
+      ? (game.localOnly ? formatObservationScore(record.best,getCurrentLocale()) : formatGameScore(game.slug, record.best))
       : '첫 기록 도전')
   );
 
@@ -56,6 +58,13 @@ function createGameCard(game) {
   return link;
 }
 
+function countAttempts() {
+  let otherModes = {};
+  try { otherModes = JSON.parse(localStorage.getItem(MODE_STORAGE_KEY) || '{}') || {}; } catch {}
+  return [...Object.values(records), ...Object.values(otherModes), ...Object.values(readObservationRecords())]
+    .reduce((sum, record) => sum + (Number(record?.attempts) || 0), 0);
+}
+
 async function initialize() {
   try {
     const response = await fetch(gamesUrl);
@@ -63,19 +72,13 @@ async function initialize() {
     const data = await localizeContentData(await response.json());
     const games = (data.items || []).filter((game) => game.status === 'published');
     catalog?.replaceChildren(...games.map(createGameCard));
-    const attempts = Object.values(records).reduce(
-      (sum, record) => sum + (Number(record?.attempts) || 0),
-      0
-    );
+    const attempts = countAttempts();
     if (totalAttempts) totalAttempts.textContent = attempts.toLocaleString(getCurrentLocale());
-    if (hasRecordSession()) synchronizeLocalGameRecords(games)
+    if (hasRecordSession()) synchronizeLocalGameRecords(games.filter(item => !item.localOnly))
       .then((result) => {
         records = result.records;
         catalog?.replaceChildren(...games.map(createGameCard));
-        const synchronizedAttempts = Object.values(records).reduce(
-          (sum, record) => sum + (Number(record?.attempts) || 0),
-          0
-        );
+        const synchronizedAttempts = countAttempts();
         if (totalAttempts) totalAttempts.textContent = synchronizedAttempts.toLocaleString(getCurrentLocale());
       })
       .catch(() => {});

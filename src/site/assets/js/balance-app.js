@@ -1,6 +1,7 @@
 import { shareOrCopy } from './share-service.js';
 import { getFirebaseServices } from './firebase-client.js';
-import { loadPublishedBalanceGames } from './content-repository.js?v=content-20261010-1';
+import { loadPublishedBalanceGames } from './content-repository.js?v=content-20261226-2';
+import { getCurrentLocale } from './locale.js?v=i18n-20261226-3';
 import {
   applyVote,
   calculateVotePercentages,
@@ -150,6 +151,27 @@ function getNextGame() {
   return state.games[(currentIndex + 1 + state.games.length) % state.games.length];
 }
 
+const balanceStatusText = {
+  ko: ['나의 선택을 기록했어요.', '아직 참여 결과가 충분하지 않아요.', '선택하면 내 기록과 이용 가능한 전체 집계를 확인할 수 있어요.'],
+  en: ['Your choice is saved.', 'There are not enough votes to compare yet.', 'Choose to see your result and any available public vote totals.'],
+  ja: ['あなたの選択を記録しました。','比較できるだけの投票がまだありません。','選択すると、自分の結果と利用できる全体集計を確認できます。'],
+  'zh-CN': ['你的选择已记录。','暂时没有足够的投票供比较。','选择后即可查看你的结果和可用的公众投票统计。'],
+  'zh-TW': ['你的選擇已記錄。','目前還沒有足夠的投票可供比較。','選擇後即可查看你的結果和可用的公開投票統計。'],
+  es: ['Tu elección se ha guardado.','Aún no hay suficientes votos para comparar.','Elige para ver tu resultado y los totales públicos disponibles.'],
+  fr: ['Votre choix est enregistré.','Il n’y a pas encore assez de votes pour comparer.','Choisissez pour voir votre résultat et les totaux publics disponibles.'],
+  de: ['Deine Wahl wurde gespeichert.','Es gibt noch nicht genug Stimmen für einen Vergleich.','Wähle, um dein Ergebnis und verfügbare öffentliche Stimmen zu sehen.'],
+  pt: ['A sua escolha foi registrada.','Ainda não há votos suficientes para comparar.','Escolha para ver seu resultado e os totais públicos disponíveis.'],
+  id: ['Pilihanmu tersimpan.','Belum cukup suara untuk dibandingkan.','Pilih untuk melihat hasilmu dan jumlah suara publik yang tersedia.'],
+  th: ['บันทึกตัวเลือกของคุณแล้ว','ยังมีคะแนนโหวตไม่เพียงพอที่จะเปรียบเทียบ','เลือกเพื่อดูผลของคุณและยอดโหวตสาธารณะที่มีอยู่'],
+  vi: ['Lựa chọn của bạn đã được lưu.','Chưa đủ lượt bình chọn để so sánh.','Chọn để xem kết quả của bạn và tổng số phiếu công khai hiện có.'],
+  hi: ['आपकी पसंद दर्ज हो गई है।','तुलना के लिए अभी पर्याप्त वोट नहीं हैं।','अपना परिणाम और उपलब्ध सार्वजनिक वोटों का कुल देखें।'],
+  ar: ['تم حفظ اختيارك.','لا توجد أصوات كافية للمقارنة بعد.','اختر لتشاهد نتيجتك وإجمالي الأصوات العامة المتاحة.'],
+  ru: ['Ваш выбор сохранён.','Пока недостаточно голосов для сравнения.','Выберите, чтобы увидеть свой результат и доступные общие итоги.']
+};
+function balanceStatus(index) {
+  return (balanceStatusText[getCurrentLocale()] || balanceStatusText.ko)[index];
+}
+
 function getResultMessage(choice, percentages) {
   const chosenPercent = percentages[choice];
   if (Math.abs(percentages.a - percentages.b) <= 4) {
@@ -213,10 +235,66 @@ function renderQuestion(game) {
     if (index === 0) versus.append(createElement('span', 'balance-vs', 'VS'));
   });
 
-  const status = createElement('p', 'balance-vote-status', '선택하면 바로 결과 비율을 볼 수 있어요.');
+  const status = createElement('p', 'balance-vote-status', balanceStatus(2));
   status.setAttribute('aria-live', 'polite');
-  screen.append(top, icon, kicker, title, description, versus, status);
+  screen.append(top, icon, kicker, title, description);
+  const lang = getCurrentLocale();
+  if (['ko','en'].includes(lang) && game.editorialEdition?.endsWith('-' + lang) && game.editorial?.scenario) {
+    const scenario = createElement('aside', 'premium-scenario premium-localized');
+    scenario.lang = lang;
+    scenario.append(createElement('strong', '', lang === 'en' ? 'Imagine this situation' : '이런 상황이라면?'), createElement('p', '', game.editorial.scenario));
+    screen.append(scenario);
+  }
+  screen.append(versus, status);
   app?.replaceChildren(screen);
+}
+
+function premiumDiscussion(game, choice) {
+  const lang = getCurrentLocale(), en = lang === 'en';
+  if (!['ko','en'].includes(lang) || !game.editorial || !game.editorialEdition?.endsWith('-'+lang)) return null;
+  const e = game.editorial;
+  const section = createElement('section', 'premium-balance premium-localized');
+  section.lang = lang;
+  section.append(createElement('h2', '', en ? 'Why might you choose this?' : '왜 이런 선택을 했을까요?'));
+  const cases = createElement('div', 'premium-balance-cases');
+  for (const option of game.options) {
+    const card = createElement('article', 'premium-result-card');
+    if (option.id === choice) card.classList.add('is-my-choice');
+    card.append(createElement('h3', '', option.emoji + ' ' + option.label),
+      createElement('p', '', option.id === 'a' ? e.reasonA : e.reasonB));
+    cases.append(card);
+  }
+  section.append(cases);
+  const dialogue = createElement('article', 'premium-result-card');
+  dialogue.append(createElement('h3', '', en ? 'Same choice under different conditions?' : '조건이 달라져도 같은 선택?'),
+    createElement('p', '', e.followup));
+  const response = createElement('div', 'premium-followup-actions');
+  const status = createElement('p', 'premium-reflection-status');
+  status.setAttribute('aria-live', 'polite');
+  for (const [id, text] of (en ? [['stay', 'Keep my choice'], ['change', 'Reconsider']] : [['stay', '그대로 선택할래요'], ['change', '다시 생각할래요']])) {
+    const button = createElement('button', 'premium-followup', text);
+    button.type = 'button';
+    button.setAttribute('aria-pressed','false');
+    button.addEventListener('click', () => {
+      response.querySelectorAll('button').forEach(el => el.setAttribute('aria-pressed', String(el === button)));
+      const own = safeStorage.get('dtl.balance-reflection.v1', {});
+      own[game.slug] = id;
+      safeStorage.set('dtl.balance-reflection.v1', own);
+      status.textContent = en ? (id === 'stay' ? 'What makes this preference worth keeping?' : 'Which new condition changes your mind?') : (id === 'stay' ? '내 기준이 확실하네요. 왜 그 기준을 지키는지 이야기해 보세요.' : '조건에 따라 판단이 달라질 수 있어요. 어떤 조건이 중요한지 이야기해 보세요.');
+    });
+    response.append(button);
+  }
+  const own = safeStorage.get('dtl.balance-reflection.v1', {})[game.slug];
+  if (own) {
+    const index = own === 'stay' ? 0 : 1;
+    response.children[index]?.setAttribute('aria-pressed','true');
+    status.textContent = en ? 'Your follow-up choice is saved on this device.' : '이 기기에 저장한 나의 후속 선택입니다.';
+  }
+  dialogue.append(response, status, createElement('small', '', en ? 'This follow-up stays on your device and does not change the public vote.' : '후속 선택은 이 기기에만 저장되며 공식 투표 집계에 영향을 주지 않아요.'));
+  const friends = createElement('article', 'premium-result-card');
+  friends.append(createElement('h3', '', en ? 'A question to discuss with friends' : '친구와 이야기할 질문'), createElement('p', '', e.discussion));
+  section.append(dialogue, friends);
+  return section;
 }
 
 function renderResult(game, choice, stats, source = 'local') {
@@ -232,7 +310,7 @@ function renderResult(game, choice, stats, source = 'local') {
     createElement('span', 'balance-result-emoji', chosenOption.emoji),
     createElement('span', 'balance-result-label', '나의 선택'),
     createElement('h1', '', chosenOption.label),
-    createElement('p', 'balance-result-message', getResultMessage(choice, percentages))
+    createElement('p', 'balance-result-message', source === 'remote' && normalizedStats.total > 1 ? getResultMessage(choice, percentages) : source === 'remote' && normalizedStats.total === 1 ? balanceStatus(1) : balanceStatus(0))
   );
 
   const detail = createElement('div', 'balance-result-detail');
@@ -279,7 +357,11 @@ function renderResult(game, choice, stats, source = 'local') {
   share.addEventListener('click', () => shareGame(game, choice, shareStatus));
   actions.append(share, next);
 
-  detail.append(resultTop, bars, sourceNote, actions, shareStatus);
+  if (source === 'remote' && normalizedStats.total > 0) detail.append(resultTop, bars);
+  detail.append(sourceNote);
+  const discussion = premiumDiscussion(game, choice);
+  if (discussion) detail.append(discussion);
+  detail.append(actions, shareStatus);
   screen.append(hero, detail);
   app?.replaceChildren(screen);
 }

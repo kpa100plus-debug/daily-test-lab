@@ -830,6 +830,18 @@
       "icon": "⏳",
       "accent": "coral",
       "route": "/vote/ordinary-200-years-vs-healthy-80-years/"
+    },
+    {
+      "id": "game-observation",
+      "category": "미니게임",
+      "title": "다른 모양 찾기",
+      "description": "같은 모양 사이에서 하나만 다른 기호를 찾아보세요.",
+      "duration": "약 30초",
+      "actionLabel": "기록 도전",
+      "note": "정답 수 우선 · 시간 비교",
+      "icon": "🔎",
+      "accent": "mint",
+      "route": "/game/observation/"
     }
   ]
 }

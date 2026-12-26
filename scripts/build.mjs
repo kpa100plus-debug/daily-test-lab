@@ -1,6 +1,7 @@
 import { cp, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { getPremiumTest, getPremiumBalance, enrichKoreanTest } from '../src/site/assets/js/premium-editorial.js';
 import {
   createBalanceSlotSlugs,
   createBlankBalanceGame,
@@ -166,7 +167,7 @@ function injectGlobalEnhancements(html) {
   ) return html;
   return html.replace(
     '</body>',
-    '    <script type="module" src="/assets/js/locale.js?v=i18n-20261226-1"></script>\n  </body>'
+    '    <script type="module" src="/assets/js/locale.js?v=i18n-20261226-3"></script>\n  </body>'
   );
 }
 
@@ -237,15 +238,23 @@ function ensureSecurityMeta(html) {
 function renderEditorialGuide(kind, item) {
   const text = editorialGuides[kind]?.[item.slug];
   if (!text || item.status !== 'published') return '';
+  const edition = kind === 'test' ? getPremiumTest(item.slug) : null;
   const details = kind === 'test'
     ? `<details class="editorial-types"><summary>결과 유형과 활용 팁 미리 보기</summary>
-       <div class="editorial-type-grid">${item.results.map(result => `<article><h3>${escapeHtml(result.title)}</h3><p>${escapeHtml(result.description)}</p><ul>${result.tips.map(tip => `<li>${escapeHtml(tip)}</li>`).join('')}</ul></article>`).join('')}</div></details>`
+       <div class="editorial-type-grid">${item.results.map(result => {
+         const deep = edition?.results[result.id];
+         return `<article><h3>${escapeHtml(result.title)}</h3><p>${escapeHtml(result.description)}</p><ul>${result.tips.map(tip => `<li>${escapeHtml(tip)}</li>`).join('')}</ul>
+         ${deep ? `<div class="premium-static-note premium-ko-only"><p><strong>강점:</strong> ${escapeHtml(deep.strength)}</p><p><strong>주의할 점:</strong> ${escapeHtml(deep.blindspot)}</p><p><strong>실천:</strong> ${escapeHtml(deep.action)}</p></div>` : ''}</article>`;
+       }).join('')}</div></details>`
     : '';
+  const deepBalance = kind === 'balance' ? getPremiumBalance(item.slug) : null;
+  const balanceNotes = deepBalance ? `<details class="premium-static-note premium-ko-only"><summary>다른 관점에서 생각해 보기</summary><p>${escapeHtml(deepBalance.scenario)}</p><p>${escapeHtml(deepBalance.reasonA)}</p><p>${escapeHtml(deepBalance.reasonB)}</p><p><strong>친구와 나눌 질문:</strong> ${escapeHtml(deepBalance.discussion)}</p></details>` : '';
   const heading = { test: '결과를 생활 속에서 활용하는 방법', balance: '함께 나눠볼 이야기', game: '기록을 비교하는 방법' }[kind];
-  return `<section class="editorial-guide" lang="ko"><h2>${heading}</h2><p>${escapeHtml(text)}</p>${details}</section>`;
+  return `<section class="editorial-guide" lang="ko"><h2>${heading}</h2><p>${escapeHtml(text)}</p>${details}${balanceNotes}</section>`;
 }
 
 function createTestPageHtml(test, view) {
+  if (test.status === 'published') test = enrichKoreanTest(test, 'ko');
   const isResultPage = view === 'result';
   const indexable = test.status === 'published' && !isResultPage;
   const route = isResultPage ? `/test/${test.slug}/result/` : `/test/${test.slug}/`;
@@ -294,7 +303,7 @@ function createTestPageHtml(test, view) {
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#6d4aff">
     ${createSeoHead({ route, title, description, indexable, integrations: test.status === 'published', ads: !isResultPage, schemas })}
-    <link rel="stylesheet" href="/assets/css/app.css?v=editorial-20261226-2">
+    <link rel="stylesheet" href="/assets/css/app.css?v=i18n-20261226-3">
   </head>
   <body class="test-detail-page" data-test-slug="${escapeHtml(test.slug)}" data-test-view="${view}">
     <header class="site-header">
@@ -342,7 +351,7 @@ function createTestPageHtml(test, view) {
     <nav class="bottom-nav" aria-label="모바일 빠른 메뉴">
       <a href="/"><span>⌂</span>홈</a><a href="/test/" aria-current="page"><span>🧠</span>테스트</a><a href="/vote/"><span>⚖️</span>밸런스</a><a href="/game/"><span>⚡</span>게임</a><a href="/my/"><span>●</span>MY</a>
     </nav>
-    <script type="module" src="/assets/js/test-app.js?v=i18n-20261226-1"></script>
+    <script type="module" src="/assets/js/test-app.js?v=i18n-20261226-3"></script>
   </body>
 </html>
 `;
@@ -374,7 +383,7 @@ function createBalancePageHtml(game) {
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#ff5f8f">
     ${createSeoHead({ route, title: pageTitle, description: game.seo.description, indexable, schemas })}
-    <link rel="stylesheet" href="/assets/css/app.css?v=editorial-20261226-2">
+    <link rel="stylesheet" href="/assets/css/app.css?v=i18n-20261226-3">
   </head>
   <body class="balance-detail-page" data-balance-page="detail" data-balance-slug="${escapeHtml(game.slug)}">
     <header class="site-header">
@@ -438,7 +447,7 @@ function createBalancePageHtml(game) {
     <nav class="bottom-nav" aria-label="모바일 빠른 메뉴">
       <a href="/"><span>⌂</span>홈</a><a href="/test/"><span>🧠</span>테스트</a><a href="/vote/" aria-current="page"><span>⚖️</span>밸런스</a><a href="/game/"><span>⚡</span>게임</a><a href="/my/"><span>●</span>MY</a>
     </nav>
-    <script type="module" src="/assets/js/balance-app.js?v=i18n-20261226-1"></script>
+    <script type="module" src="/assets/js/balance-app.js?v=i18n-20261226-3"></script>
   </body>
 </html>
 `;
@@ -462,6 +471,7 @@ function createMiniGamePageHtml(game, allGames) {
   ] : [];
   const recommendations = allGames
     .filter((item) => item.status === 'published' && item.slug !== game.slug)
+    .sort((a,b) => Number(b.slug === 'observation') - Number(a.slug === 'observation'))
     .slice(0, 2)
     .map((item) => `
           <a class="mini-game-related-card" href="/game/${escapeHtml(item.slug)}/">
@@ -478,7 +488,7 @@ function createMiniGamePageHtml(game, allGames) {
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#f4a100">
     ${createSeoHead({ route, title: pageTitle, description: game.seo.description, indexable, schemas })}
-    <link rel="stylesheet" href="/assets/css/app.css?v=editorial-20261226-2">
+    <link rel="stylesheet" href="/assets/css/app.css?v=i18n-20261226-3">
   </head>
   <body class="mini-game-detail-page" data-game-slug="${escapeHtml(game.slug)}">
     <header class="site-header">
@@ -509,7 +519,7 @@ function createMiniGamePageHtml(game, allGames) {
 
       <section class="mini-game-list-note" aria-labelledby="game-guide-${escapeHtml(game.slug)}">
         <span aria-hidden="true">🏁</span>
-        <div><h2 id="game-guide-${escapeHtml(game.slug)}">${escapeHtml(game.shortTitle)} 기록 도전 방법</h2><p>${escapeHtml(game.instruction)} 설치 없이 무료로 플레이할 수 있고, 최고 기록은 현재 브라우저와 로그인 계정에 이어서 저장할 수 있습니다.</p></div>
+        <div><h2 id="game-guide-${escapeHtml(game.slug)}">${escapeHtml(game.shortTitle)} 기록 도전 방법</h2><p>${escapeHtml(game.instruction)} ${game.localOnly ? ' 모든 모드는 이 기기에만 기록합니다.' : ' 설치 없이 무료로 플레이할 수 있고, 기본 모드 기록은 현재 브라우저와 로그인 계정에 이어서 저장할 수 있습니다.'}</p></div>
       </section>
 
       ${renderEditorialGuide('game', game)}
@@ -535,7 +545,7 @@ function createMiniGamePageHtml(game, allGames) {
     <nav class="bottom-nav" aria-label="모바일 빠른 메뉴">
       <a href="/"><span>⌂</span>홈</a><a href="/test/"><span>🧠</span>테스트</a><a href="/vote/"><span>⚖️</span>밸런스</a><a href="/game/" aria-current="page"><span>⚡</span>게임</a><a href="/my/"><span>●</span>MY</a>
     </nav>
-    <script type="module" src="/assets/js/game-app.js?v=i18n-20261226-1"></script>
+    <script type="module" src="/assets/js/game-app.js?v=i18n-20261226-3"></script>
   </body>
 </html>
 `;
@@ -575,7 +585,7 @@ await cp(
 const tests = parsedContent.get('tests.json')?.items ?? [];
 const balanceGames = parsedContent.get('balance-games.json')?.items ?? [];
 const miniGames = parsedContent.get('mini-games.json')?.items ?? [];
-const publishedTests = tests.filter((item) => item.status === 'published');
+const publishedTests = tests.filter((item) => item.status === 'published').map(item => enrichKoreanTest(item, 'ko'));
 const publishedBalanceGames = balanceGames.filter((item) => item.status === 'published');
 const publishedMiniGames = miniGames.filter((item) => item.status === 'published');
 
@@ -629,8 +639,8 @@ const staticSeoPages = [
     description: `둘 중 하나를 고르고 다른 사람들의 선택 비율을 확인하는 무료 밸런스게임 ${publishedBalanceGames.length}개를 즐겨보세요.`, type: 'CollectionPage', breadcrumbName: '밸런스게임', monetizable: true
   },
   {
-    path: 'game/index.html', route: '/game/', title: '무료 미니게임 3종 | DAILY TEST LAB',
-    description: '반응속도, 기억력, 숫자 순서 게임을 설치 없이 무료로 플레이하고 오늘의 최고 기록에 도전하세요.', type: 'CollectionPage', breadcrumbName: '10초 게임', monetizable: true
+    path: 'game/index.html', route: '/game/', title: `무료 미니게임 ${publishedMiniGames.length}종 | DAILY TEST LAB`,
+    description: '반응속도, 기억력, 숫자 순서, 관찰력 게임을 설치 없이 무료로 플레이하고 오늘의 최고 기록에 도전하세요.', type: 'CollectionPage', breadcrumbName: '10초 게임', monetizable: true
   },
   {
     path: 'about/index.html', route: '/about/', title: '서비스 소개·콘텐츠 운영 원칙 | DAILY TEST LAB',

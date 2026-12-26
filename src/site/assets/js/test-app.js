@@ -1,6 +1,8 @@
 import { shareOrCopy } from './share-service.js';
-import { calculateTestResult } from './test-engine.js';
-import { loadPublishedTests, loadTestBundle } from './content-repository.js?v=content-20261010-1';
+import { calculateTestOutcome } from './test-engine.js?v=20261226-2';
+import { orderedOptions } from './premium-editorial.js?v=20261226-2';
+import { getCurrentLocale } from './locale.js?v=i18n-20261226-3';
+import { loadPublishedTests, loadTestBundle } from './content-repository.js?v=content-20261226-2';
 
 const buildStep = 'REF-DAILYFUN-STEP8-CONTENT-CRUD-01';
 const appUrl = new URL(import.meta.url);
@@ -15,7 +17,8 @@ const state = {
   test: null,
   allTests: [],
   questionIndex: 0,
-  answers: []
+  answers: [],
+  optionSeed: 0
 };
 
 const toSiteUrl = (route) => `${siteBasePath}${route.startsWith('/') ? route : `/${route}`}`;
@@ -72,6 +75,7 @@ function renderIntro() {
   start.addEventListener('click', () => {
     state.questionIndex = 0;
     state.answers = [];
+    state.optionSeed = new Date().getUTCDate() % 4;
     renderQuestion();
   });
   const disclaimer = createElement('p', 'test-disclaimer', test.disclaimer);
@@ -125,7 +129,7 @@ function renderQuestion() {
   const options = createElement('div', 'answer-list');
   const optionLetters = ['A', 'B', 'C', 'D', 'E'];
 
-  question.options.forEach((option, index) => {
+  orderedOptions(question, state.questionIndex, state.optionSeed).forEach((option, index) => {
     const button = createElement('button', 'answer-button');
     button.type = 'button';
     const letter = createElement('span', 'answer-letter', optionLetters[index] || String(index + 1));
@@ -165,8 +169,13 @@ function saveResult(result) {
 }
 
 function completeTest() {
-  const result = calculateTestResult(state.test, state.answers);
+  const outcome = calculateTestOutcome(state.test, state.answers);
+  const result = outcome.result;
   saveResult(result);
+  try { sessionStorage.setItem('dtl.current-result-detail.v1', JSON.stringify({
+    slug: state.test.slug, resultId: result.id, mixed: outcome.mixed,
+    tied: outcome.tied, secondaryId: outcome.secondaryId, at: Date.now()
+  })); } catch { /* Result link and sharing still work. */ }
   const countKey = 'daily-test-lab.play-count.v1';
   safeStorage.set(countKey, (Number(safeStorage.get(countKey, 0)) || 0) + 1);
   const resultUrl = toSiteUrl(`/test/${state.test.slug}/result/?type=${encodeURIComponent(result.id)}`);
@@ -196,6 +205,42 @@ async function shareResult(result, status) {
   }
 }
 
+function premiumResultSection(result) {
+  const lang = getCurrentLocale(), en = lang === 'en';
+  if (!['ko','en'].includes(lang) || !result.editorial || !state.test.editorialEdition?.endsWith('-' + lang)) return null;
+  const section = createElement('section', 'premium-result-grid premium-localized');
+  section.lang = lang;
+  section.append(createElement('h2', 'premium-heading', en ? 'A closer look at your result' : '결과를 더 깊이 읽어보세요'));
+  const fields = en ? [
+    ['What this tendency means','interpretation'], ['Where this strength shines','strength'],
+    ['What you might overlook','blindspot'], ['In everyday life and relationships','everyday'],
+    ['A small experiment to try today','action'], ['Working with other types','contrast']
+  ] : [
+    ['성향 해석', 'interpretation'], ['강점이 살아나는 순간', 'strength'],
+    ['놓치기 쉬운 점', 'blindspot'], ['일상과 관계에서', 'everyday'],
+    ['오늘 바로 해볼 작은 실험', 'action'], ['다른 유형과 함께할 때', 'contrast']
+  ];
+  for (const [label, key] of fields) {
+    if (!result.editorial[key]) continue;
+    const card = createElement('article', 'premium-result-card');
+    card.append(createElement('h3', '', label), createElement('p', '', result.editorial[key]));
+    section.append(card);
+  }
+  try {
+    const local = JSON.parse(sessionStorage.getItem('dtl.current-result-detail.v1') || 'null');
+    if (local?.slug === state.test.slug && local.resultId === result.id && Date.now() - local.at < 300000 && local.mixed) {
+      const second = state.test.results.find(entry => entry.id === local.secondaryId);
+      if (second) {
+        const note = createElement('aside', 'premium-mixed');
+        note.append(createElement('strong', '', en ? (local.tied?.length > 1 ? 'Two tendencies received equal scores' : 'Two tendencies were close') : (local.tied?.length > 1 ? '두 성향의 응답 점수가 같았어요' : '두 성향이 가까웠어요')),
+          createElement('p', '', en ? 'Your answers showed aspects of both ' + result.title + ' and ' + second.title + '. No single label determines your personality; compare the two descriptions and decide what feels closer to you.' : '이번 답변에서는 ' + result.title + '과 ' + second.title + '의 특징이 함께 나타났어요. 결과가 한 가지 성격을 확정하는 것은 아니에요. 두 설명을 비교해 직접 더 가까운 부분을 골라보세요.'));
+        section.prepend(note);
+      }
+    }
+  } catch { /* No personal response data is attached to shared links. */ }
+  return section;
+}
+
 function renderResult(result) {
   const screen = createElement('div', 'test-result-screen');
   screen.dataset.screen = 'result';
@@ -210,7 +255,7 @@ function renderResult(result) {
   resultTop.append(kicker, emoji, label, title, summary);
 
   const detail = createElement('div', 'result-detail');
-  detail.append(createElement('p', 'result-description', result.description));
+  if (!(getCurrentLocale()==='en' && result.editorial)) detail.append(createElement('p', 'result-description', result.description));
 
   const traitsTitle = createElement('h2', '', '나를 설명하는 3가지');
   const traits = createElement('div', 'result-traits');
@@ -231,7 +276,10 @@ function renderResult(result) {
   actions.append(share, retry);
 
   const disclaimer = createElement('p', 'test-disclaimer', state.test.disclaimer);
-  detail.append(traitsTitle, traits, tipsTitle, tips, actions, shareStatus, disclaimer);
+  detail.append(traitsTitle, traits, tipsTitle, tips);
+  const premium = premiumResultSection(result);
+  if (premium) detail.append(premium);
+  detail.append(actions, shareStatus, disclaimer);
   screen.append(resultTop, detail);
   replaceApp(screen);
   document.title = `${result.title} · ${state.test.shortTitle} | DAILY TEST LAB`;

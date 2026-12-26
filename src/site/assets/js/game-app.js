@@ -1,5 +1,6 @@
 import { shareOrCopy } from './share-service.js';
-import { localizeContentData } from './locale.js?v=i18n-20261226-1';
+import { mountObservationGame } from './observation-ui.js';
+import { getCurrentLocale, localizeContentData } from './locale.js?v=i18n-20261226-3';
 import {
   createNumberBoard,
   createReactionDelay,
@@ -8,6 +9,10 @@ import {
   getGameRating,
   isBetterScore
 } from './mini-game-engine.js';
+import {
+  GAME_MODES, MODE_STORAGE_KEY, createDailyRandom, getChallengeDate, getModeProfile,
+  medianScore, modeDescription, modeInstructions, modeRecordId, premiumLabel, updateModeRecords
+} from './game-premium.js';
 import {
   hasRecordSession,
   saveGameAttempt,
@@ -28,6 +33,12 @@ let games = [];
 let game = null;
 let runtimeToken = 0;
 let reactionTimer = null;
+let selectedMode = GAME_MODES.includes(new URLSearchParams(location.search).get('mode'))
+  ? new URLSearchParams(location.search).get('mode') : 'classic';
+let challengeDate = getChallengeDate();
+const label = (key) => premiumLabel(getCurrentLocale(), key);
+const getProfile = () => getModeProfile(game.slug, selectedMode);
+const getRandom = () => selectedMode === 'daily' ? createDailyRandom(game.slug, challengeDate) : Math.random;
 
 const safeStorage = {
   get(key, fallback) {
@@ -41,8 +52,10 @@ const safeStorage = {
   set(key, value) {
     try {
       localStorage.setItem(key, JSON.stringify(value));
+      return true;
     } catch {
       // 저장이 제한된 환경에서도 현재 게임은 계속 동작합니다.
+      return false;
     }
   }
 };
@@ -62,7 +75,9 @@ function getRecords() {
 }
 
 function getRecord() {
-  return getRecords()[game.slug] || null;
+  if (selectedMode === 'classic') return getRecords()[game.slug] || null;
+  const records = safeStorage.get(MODE_STORAGE_KEY, {}) || {};
+  return records[modeRecordId(game.slug, selectedMode, challengeDate)] || null;
 }
 
 function stopRuntime() {
@@ -78,6 +93,13 @@ function incrementPlayCount() {
 }
 
 function saveAttempt(score) {
+  if (selectedMode !== 'classic') {
+    const result = updateModeRecords(safeStorage.get(MODE_STORAGE_KEY, {}) || {},
+      game.slug, selectedMode, challengeDate, score, game.scoreDirection);
+    const stored = safeStorage.set(MODE_STORAGE_KEY, result.records);
+    incrementPlayCount();
+    return { ...result, stored };
+  }
   const records = getRecords();
   const previous = records[game.slug] || {};
   const bestWasBroken = isBetterScore(game.scoreDirection, score, Number(previous.best));
@@ -104,10 +126,17 @@ function focusApp() {
 }
 
 async function shareResult(score, status) {
-  const shareUrl = new URL(toSiteUrl(`/game/${game.slug}/`), location.origin).href;
+  let shareUrl = new URL(toSiteUrl(`/game/${game.slug}/`), location.origin).href;
+  if (selectedMode !== 'classic') {
+    const modeUrl = new URL(shareUrl);
+    modeUrl.searchParams.set('mode', selectedMode);
+    shareUrl = modeUrl.href;
+  }
   const shareData = {
     title: `${game.title} | DAILY TEST LAB`,
-    text: `${game.shareText} 내 기록은 ${formatGameScore(game.slug, score)}!`,
+    text: selectedMode === 'classic'
+      ? `${game.shareText} 내 기록은 ${formatGameScore(game.slug, score)}!`
+      : `${game.title} · ${label(selectedMode)}${selectedMode === 'daily' ? ' · ' + challengeDate : ''} · ${formatGameScore(game.slug, score)}`,
     url: shareUrl
   };
   const outcome = await shareOrCopy(shareData);
@@ -117,8 +146,46 @@ async function shareResult(score, status) {
   if (outcome.method === 'manual') status.textContent = '공유 내용을 직접 복사해 주세요.';
 }
 
+function createDifficultyPicker() {
+  const section = createElement('div', 'mini-game-difficulty');
+  const heading = createElement('h2', '', label('choose'));
+  heading.id = 'mini-game-difficulty-title';
+  section.append(heading);
+  const buttons = createElement('div', 'mini-game-mode-grid');
+  buttons.setAttribute('role', 'group');
+  buttons.setAttribute('aria-labelledby', heading.id);
+  for (const mode of GAME_MODES) {
+    const option = createElement('button', 'mini-game-mode-option');
+    option.type = 'button';
+    option.dataset.mode = mode;
+    option.setAttribute('aria-pressed', String(selectedMode === mode));
+    option.append(createElement('strong', '', label(mode)),
+      createElement('small', '', modeDescription(game.slug, mode, getCurrentLocale())));
+    option.addEventListener('click', () => {
+      selectedMode = mode;
+      renderIntro();
+      app?.querySelector(`[data-mode="${mode}"]`)?.focus({ preventScroll: true });
+    });
+    buttons.append(option);
+  }
+  const explanation = createElement('p', 'mini-game-mode-note',
+    selectedMode === 'daily'
+      ? `${challengeDate} · ${label('zone')} · ${label('local')}`
+      : selectedMode === 'classic' ? label('sync') : label('local'));
+  section.append(buttons, explanation);
+  return section;
+}
+
+function addPlayControls(top) {
+  const exit = createElement('button', 'mini-game-exit', label('exit'));
+  exit.type = 'button';
+  exit.addEventListener('click', renderIntro);
+  top.append(exit);
+}
+
 function renderIntro() {
   stopRuntime();
+  challengeDate = getChallengeDate();
   const record = getRecord();
   const screen = createElement('div', 'mini-game-intro');
   screen.dataset.screen = 'intro';
@@ -133,7 +200,8 @@ function renderIntro() {
 
   const recordBox = createElement('div', 'mini-game-intro-record');
   recordBox.append(
-    createElement('span', '', game.recordLabel),
+    createElement('span', '', selectedMode === 'classic' ? game.recordLabel
+      : selectedMode === 'daily' ? label('todayBest') : label('best')),
     createElement('strong', '', record?.best !== undefined
       ? formatGameScore(game.slug, record.best)
       : '아직 기록 없음'),
@@ -149,10 +217,11 @@ function renderIntro() {
     meta,
     createElement('p', 'section-kicker', '10 SECOND GAME LAB'),
     createElement('h1', '', game.title),
-    createElement('p', 'mini-game-lead', game.description),
+    createElement('p', 'mini-game-lead', selectedMode === 'classic' ? game.description : modeDescription(game.slug, selectedMode, getCurrentLocale())),
+    createDifficultyPicker(),
     recordBox,
     start,
-    createElement('p', 'mini-game-instruction', game.instruction)
+    createElement('p', 'mini-game-instruction', selectedMode === 'classic' ? game.instruction : modeInstructions(game.slug, getCurrentLocale()))
   );
   app?.replaceChildren(screen);
   focusApp();
@@ -160,8 +229,12 @@ function renderIntro() {
 
 function renderResult(score, extraMessage = '') {
   stopRuntime();
-  const { record, bestWasBroken } = saveAttempt(score);
-  const rating = getGameRating(game.slug, score);
+  const { record, bestWasBroken, stored } = saveAttempt(score);
+  const rating = selectedMode === 'classic' ? getGameRating(game.slug, score) : {
+    emoji: bestWasBroken ? '🏅' : '🎯',
+    title: label(selectedMode),
+    description: modeDescription(game.slug, selectedMode, getCurrentLocale())
+  };
   const nextGame = getNextGame();
   const screen = createElement('div', 'mini-game-result');
   screen.dataset.screen = 'result';
@@ -169,7 +242,9 @@ function renderResult(score, extraMessage = '') {
 
   const hero = createElement('div', 'mini-game-result-hero');
   hero.append(
-    createElement('p', 'mini-game-result-kicker', 'TODAY RECORD'),
+    createElement('p', 'mini-game-result-kicker',
+      selectedMode === 'classic' ? 'TODAY RECORD'
+        : `${label(selectedMode)}${selectedMode === 'daily' ? ' · ' + challengeDate : ''}`),
     createElement('span', 'mini-game-result-emoji', rating.emoji),
     createElement('span', 'mini-game-result-label', bestWasBroken ? 'NEW BEST' : '이번 기록'),
     createElement('h1', '', formatGameScore(game.slug, score)),
@@ -182,7 +257,8 @@ function renderResult(score, extraMessage = '') {
   const bestCard = createElement('div', 'mini-game-result-stat');
   const bestValue = createElement('strong', '', formatGameScore(game.slug, record.best));
   bestCard.append(
-    createElement('span', '', game.recordLabel),
+    createElement('span', '', selectedMode === 'classic' ? game.recordLabel
+      : selectedMode === 'daily' ? label('todayBest') : label('best')),
     bestValue
   );
   const attemptsCard = createElement('div', 'mini-game-result-stat');
@@ -201,12 +277,17 @@ function renderResult(score, extraMessage = '') {
   share.type = 'button';
   const shareStatus = createElement('p', 'share-status');
   shareStatus.setAttribute('aria-live', 'polite');
-  const syncStatus = createElement('p', 'mini-game-sync-status', 'Firebase에 기록을 저장하는 중…');
+  const syncStatus = createElement('p', 'mini-game-sync-status',
+    selectedMode === 'classic' ? 'Firebase에 기록을 저장하는 중…'
+      : stored ? label('local') : label('unavailable'));
   syncStatus.setAttribute('aria-live', 'polite');
   share.addEventListener('click', () => shareResult(score, shareStatus));
   const next = createElement('a', 'mini-game-next-button', `${nextGame.shortTitle} 도전 →`);
   next.href = toSiteUrl(`/game/${nextGame.slug}/`);
-  actions.append(replay, share, next);
+  const change = createElement('button', 'mini-game-change-mode', label('change'));
+  change.type = 'button';
+  change.addEventListener('click', renderIntro);
+  actions.append(replay, share, next, change);
 
   detail.append(stats);
   if (extraMessage) detail.append(createElement('p', 'mini-game-extra-message', extraMessage));
@@ -215,6 +296,7 @@ function renderResult(score, extraMessage = '') {
   app?.replaceChildren(screen);
   focusApp();
 
+  if (selectedMode !== 'classic') return;
   saveGameAttempt(game, record)
     .then(({ user, record: savedRecord }) => {
       bestValue.textContent = formatGameScore(game.slug, savedRecord.best);
@@ -240,7 +322,7 @@ function renderFalseStart() {
   );
   const retry = createElement('button', 'mini-game-start-button', '다시 준비');
   retry.type = 'button';
-  retry.addEventListener('click', startReactionGame);
+  retry.addEventListener('click', startGame);
   screen.append(retry);
   app?.replaceChildren(screen);
   focusApp();
@@ -249,23 +331,18 @@ function renderFalseStart() {
 function startReactionGame() {
   stopRuntime();
   const token = runtimeToken;
+  const profile = getProfile();
+  const samples = [];
   let phase = 'waiting';
   let readyAt = 0;
   const screen = createElement('div', 'reaction-game-screen');
   const top = createElement('div', 'mini-game-play-top');
-  top.append(
-    createElement('span', '', '반응속도 테스트'),
-    createElement('span', '', '초록색을 기다리세요')
-  );
+  const round = createElement('span', '', game.title);
+  top.append(round, createElement('span', '', '초록색을 기다리세요'));
+  addPlayControls(top);
   const target = createElement('button', 'reaction-target is-waiting');
   target.type = 'button';
   target.setAttribute('aria-label', '반응속도 측정 영역');
-  target.append(
-    createElement('span', 'reaction-target-icon', '⏳'),
-    createElement('strong', '', '기다리세요…'),
-    createElement('small', '', '아직 누르지 마세요')
-  );
-
   target.addEventListener('click', () => {
     if (phase === 'waiting') {
       renderFalseStart();
@@ -273,38 +350,53 @@ function startReactionGame() {
     }
     if (phase !== 'ready') return;
     phase = 'done';
-    const score = Math.max(1, Math.round(performance.now() - readyAt));
-    renderResult(score);
+    samples.push(Math.max(1, Math.round(performance.now() - readyAt)));
+    if (samples.length >= profile.rounds) {
+      const score = medianScore(samples);
+      renderResult(score, profile.rounds > 1
+        ? `${label('median')}: ${formatGameScore(game.slug, score)} · ${samples.map((v) => formatGameScore(game.slug, v)).join(' / ')}` : '');
+    } else {
+      prepareRound();
+    }
   });
-
+  function prepareRound() {
+    if (token !== runtimeToken) return;
+    phase = 'waiting';
+    round.textContent = profile.rounds > 1
+      ? `${label('round')} ${samples.length + 1} / ${profile.rounds}`
+      : game.title;
+    target.className = 'reaction-target is-waiting';
+    target.replaceChildren(createElement('span', 'reaction-target-icon', '⏳'),
+      createElement('strong', '', '기다리세요…'), createElement('small', '', '아직 누르지 마세요'));
+    // The daily test uses its date and shared settings but unpredictable random waits:
+    // memorizing a delay must not inflate a reaction-time score.
+    reactionTimer = setTimeout(() => {
+      if (token !== runtimeToken || phase !== 'waiting') return;
+      phase = 'ready';
+      readyAt = performance.now();
+      target.className = 'reaction-target is-ready';
+      target.replaceChildren(createElement('span', 'reaction-target-icon', '⚡'),
+        createElement('strong', '', '지금!'), createElement('small', '', '최대한 빠르게 터치하세요'));
+    }, createReactionDelay(Math.random, profile.min, profile.max));
+  }
   screen.append(top, target);
   app?.replaceChildren(screen);
   focusApp();
-
-  reactionTimer = setTimeout(() => {
-    if (token !== runtimeToken || phase !== 'waiting') return;
-    phase = 'ready';
-    readyAt = performance.now();
-    target.className = 'reaction-target is-ready';
-    target.replaceChildren(
-      createElement('span', 'reaction-target-icon', '⚡'),
-      createElement('strong', '', '지금!'),
-      createElement('small', '', '최대한 빠르게 터치하세요')
-    );
-  }, createReactionDelay());
+  prepareRound();
 }
 
 function startMemoryGame() {
   stopRuntime();
   const token = runtimeToken;
-  const tileCount = 6;
-  const goal = 8;
+  const profile = getProfile();
+  const { tiles: tileCount, goal } = profile;
+  const random = getRandom();
   let sequence = [];
   let completedRounds = 0;
   let inputIndex = 0;
   let acceptingInput = false;
-  for (let index = 0; index < 3; index += 1) {
-    sequence = extendMemorySequence(sequence, tileCount);
+  for (let index = 0; index < profile.initial; index += 1) {
+    sequence = extendMemorySequence(sequence, tileCount, random);
   }
 
   const screen = createElement('div', 'memory-game-screen');
@@ -312,10 +404,14 @@ function startMemoryGame() {
   const level = createElement('span', '', '1단계');
   const status = createElement('span', '', '순서를 기억하세요');
   top.append(level, status);
+  addPlayControls(top);
   const board = createElement('div', 'memory-board');
+  board.dataset.tiles = String(tileCount);
   const tiles = Array.from({ length: tileCount }, (_, index) => {
     const tile = createElement('button', `memory-tile memory-tile-${index + 1}`);
     tile.type = 'button';
+    // Visible numerals provide a secondary cue for users with color differences.
+    tile.textContent = String(index + 1);
     tile.setAttribute('aria-label', `${index + 1}번 기억 타일`);
     tile.addEventListener('click', () => handleTile(index));
     board.append(tile);
@@ -337,9 +433,9 @@ function startMemoryGame() {
     for (const tileIndex of sequence) {
       if (token !== runtimeToken) return;
       tiles[tileIndex].classList.add('active');
-      await wait(430);
+      await wait(profile.flash);
       tiles[tileIndex].classList.remove('active');
-      await wait(170);
+      await wait(profile.gap);
     }
     if (token !== runtimeToken) return;
     acceptingInput = true;
@@ -354,6 +450,7 @@ function startMemoryGame() {
     setTimeout(() => tiles[tileIndex]?.classList.remove('pressed'), 150);
     if (sequence[inputIndex] !== tileIndex) {
       acceptingInput = false;
+      board.classList.remove('is-input');
       tiles[tileIndex].classList.add('wrong');
       status.textContent = '순서가 달라요';
       await wait(300);
@@ -368,17 +465,20 @@ function startMemoryGame() {
     }
 
     acceptingInput = false;
+    board.classList.remove('is-input');
     completedRounds += 1;
     if (completedRounds >= goal) {
       status.textContent = '모든 단계 성공!';
       await wait(350);
-      if (token === runtimeToken) renderResult(completedRounds, '8단계 완주! 오늘의 기억력 미션을 모두 통과했어요.');
+      if (token === runtimeToken) renderResult(completedRounds,
+        selectedMode === 'classic' ? '8단계 완주! 오늘의 기억력 미션을 모두 통과했어요.'
+          : `${label('goal')} ${goal} · ${label('complete')}`);
       return;
     }
 
     status.textContent = '정답! 다음 단계';
     helper.textContent = '순서가 하나 더 늘어납니다.';
-    sequence = extendMemorySequence(sequence, tileCount);
+    sequence = extendMemorySequence(sequence, tileCount, random);
     await wait(700);
     if (token === runtimeToken) previewSequence();
   }
@@ -389,7 +489,8 @@ function startMemoryGame() {
 function startNumberGame() {
   stopRuntime();
   const token = runtimeToken;
-  const numbers = createNumberBoard(12);
+  const profile = getProfile();
+  const numbers = createNumberBoard(profile.count, getRandom());
   let expected = 1;
   let mistakes = 0;
   let startedAt = performance.now();
@@ -398,8 +499,11 @@ function startNumberGame() {
   const progress = createElement('span', '', '다음 숫자: 1');
   const timerLabel = createElement('span', '', '기록 측정 중');
   top.append(progress, timerLabel);
+  addPlayControls(top);
   const board = createElement('div', 'number-board');
-  const status = createElement('p', 'number-helper', '1부터 12까지 순서대로 누르세요.');
+  board.dataset.columns = String(profile.columns);
+  const status = createElement('p', 'number-helper', selectedMode === 'classic'
+    ? '1부터 12까지 순서대로 누르세요.' : `1 → ${profile.count}`);
 
   numbers.forEach((number) => {
     const button = createElement('button', 'number-tile', String(number));
@@ -419,9 +523,9 @@ function startNumberGame() {
       button.disabled = true;
       button.classList.add('done');
       expected += 1;
-      if (expected <= 12) {
+      if (expected <= profile.count) {
         progress.textContent = `다음 숫자: ${expected}`;
-        status.textContent = `${expected - 1} / 12 완료`;
+        status.textContent = `${expected - 1} / ${profile.count} 완료`;
         return;
       }
 
@@ -440,6 +544,7 @@ function startNumberGame() {
 }
 
 function startGame() {
+  challengeDate = getChallengeDate();
   if (game.slug === 'reaction-speed') startReactionGame();
   else if (game.slug === 'memory') startMemoryGame();
   else startNumberGame();
@@ -466,9 +571,13 @@ async function initialize() {
     games = (data.items || []).filter((item) => item.status === 'published');
     game = games.find((item) => item.slug === requestedSlug);
     if (!game) throw new Error('게임을 찾을 수 없습니다.');
+    if (game.slug === 'observation') {
+      mountObservationGame({ app, game, nextGame: getNextGame(), toSiteUrl });
+      return;
+    }
     renderIntro();
     if (hasRecordSession()) {
-      synchronizeLocalGameRecords(games)
+      synchronizeLocalGameRecords(games.filter(item => !item.localOnly))
         .then(() => {
           if (app?.querySelector('[data-screen="intro"]')) renderIntro();
         })

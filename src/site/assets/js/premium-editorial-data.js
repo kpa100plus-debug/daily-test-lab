@@ -1,0 +1,10 @@
+import koA from './premium-tests-ko-a.js?v=20261226-3';
+import koB from './premium-tests-ko-b.js?v=20261226-3';
+import enA from './premium-tests-en-a.js?v=20261226-3';
+import enB from './premium-tests-en-b.js?v=20261226-3';
+import koBalance from './premium-balance-ko.js?v=20261226-3';
+import enBalance from './premium-balance-en.js?v=20261226-3';
+export const testPremium = { ...koA, ...koB };
+export const testPremiumEn = { ...enA, ...enB };
+export const balancePremium = koBalance;
+export const balancePremiumEn = enBalance;

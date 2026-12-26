@@ -272,7 +272,7 @@ for (const relativePath of ['index.html', 'test/index.html', 'vote/index.html', 
 }
 for (const relativePath of ['about/index.html', 'legal/privacy/index.html']) {
   const html = await readFile(path.join(outputDirectory, relativePath), 'utf8');
-  if (!html.includes('src="/assets/js/locale.js?v=i18n-20261226-1"')) {
+  if (!html.includes('src="/assets/js/locale.js?v=i18n-20261226-3"')) {
     throw new Error(`Static policy page is missing locale support: ${relativePath}`);
   }
 }
@@ -627,13 +627,13 @@ const miniGameData = JSON.parse(
   await readFile(path.join(outputDirectory, 'data/mini-games.json'), 'utf8')
 );
 const publishedMiniGames = (miniGameData.items || []).filter((game) => game.status === 'published');
-const requiredMiniGameSlugs = ['reaction-speed', 'memory', 'number-order'];
+const requiredMiniGameSlugs = ['reaction-speed', 'memory', 'number-order', 'observation'];
 const publishedMiniGameSlugs = publishedMiniGames.map((game) => game.slug);
 if (
-  publishedMiniGames.length !== 3 ||
+  publishedMiniGames.length !== 4 ||
   requiredMiniGameSlugs.some((slug) => !publishedMiniGameSlugs.includes(slug))
 ) {
-  throw new Error('The three required mini games are missing.');
+  throw new Error('The four required mini games are missing.');
 }
 
 for (const game of publishedMiniGames) {
@@ -653,7 +653,7 @@ for (const game of publishedMiniGames) {
 }
 
 const gameListHtml = await readFile(path.join(outputDirectory, 'game/index.html'), 'utf8');
-if (!gameListHtml.includes('game-list.js') || !gameListHtml.includes('오늘의 3가지 도전')) {
+if (!gameListHtml.includes('game-list.js') || !gameListHtml.includes('오늘의 4가지 도전')) {
   throw new Error('Mini game list page is incomplete.');
 }
 
@@ -676,10 +676,10 @@ if (
   !testAppJavaScript.includes("from './share-service.js'") ||
   !balanceAppJavaScript.includes("from './share-service.js'") ||
   !gameAppJavaScript.includes("from './share-service.js'") ||
-  !indexHtml.includes('app.js?v=i18n-20261226-1') ||
-  !balanceListShareHtml.includes('balance-app.js?v=i18n-20261226-1') ||
-  !buildJavaScript.includes('test-app.js?v=i18n-20261226-1') ||
-  !buildJavaScript.includes('game-app.js?v=i18n-20261226-1')
+  !indexHtml.includes('app.js?v=i18n-20261226-3') ||
+  !balanceListShareHtml.includes('balance-app.js?v=i18n-20261226-3') ||
+  !buildJavaScript.includes('test-app.js?v=i18n-20261226-3') ||
+  !buildJavaScript.includes('game-app.js?v=i18n-20261226-3')
 ) {
   throw new Error('Reliable share and copy fallback is incomplete.');
 }

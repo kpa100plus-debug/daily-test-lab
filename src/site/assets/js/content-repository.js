@@ -1,5 +1,7 @@
 import { getFirebaseServices } from './firebase-client.js';
-import { localizeContentData } from './locale.js?v=i18n-20261226-1';
+import { localizeContentData, getCurrentLocale } from './locale.js?v=i18n-20261226-3';
+import { enrichKoreanTest, enrichKoreanBalance, matchesStaticTestBundle } from './premium-editorial.js?v=20261226-2';
+import { premiumEnglishTitles } from './premium-en-titles.js?v=20261226-3';
 
 const staticUrls = {
   tests: new URL('../../data/tests.json', import.meta.url),
@@ -72,13 +74,30 @@ async function loadRemoteOrEmpty(collectionName) {
   return pendingRemoteRequests.get(collectionName);
 }
 
+async function localizeTestData(value) {
+  const localized = await localizeContentData(value);
+  const adjust = item => {
+    if (!item?.editorialEdition?.endsWith('-en')) return item;
+    const adjustCount = text => typeof text === 'string'
+      ? text.replace(/\b(?:6|six)(?=\s+(?:(?:different|short|scenario-based)\s+)?questions?\b)/gi, String(item.questionCount))
+      : text;
+    return {...item, description: adjustCount(item.description),
+      seo: item.seo ? {...item.seo,description:adjustCount(item.seo.description)} : item.seo,
+      results: item.results?.map(result => {
+        const entry = premiumEnglishTitles[item.slug]?.[result.id];
+        return entry ? {...result,title:entry[0],summary:entry[1],shareText:'My result: '+entry[0]+'. Which type are you?'} : result;
+      })};
+  };
+  return Array.isArray(localized) ? localized.map(adjust) : adjust(localized);
+}
+
 export async function loadPublishedTests() {
   const [staticItems, remoteItems] = await Promise.all([
     loadStatic('tests'),
     loadRemoteOrEmpty('tests')
   ]);
-  return localizeContentData(preserveSourceCategories(
-    mergePublishedContent(staticItems, remoteItems)
+  return localizeTestData(preserveSourceCategories(
+    mergePublishedContent(staticItems.map(item => enrichKoreanTest(item, getCurrentLocale())), remoteItems)
   ));
 }
 
@@ -90,8 +109,8 @@ export async function loadTestBundle(testSlug) {
   const staticTest = staticItems.find((item) => item.slug === testSlug && item.status === 'published');
   const remoteTest = remoteItems.find((item) => item.slug === testSlug);
   if (remoteTest?.status === 'archived') return null;
-  if (!remoteTest) return localizeContentData(
-    staticTest ? preserveSourceCategories([staticTest])[0] : null
+  if (!remoteTest) return localizeTestData(
+    staticTest ? preserveSourceCategories([enrichKoreanTest(staticTest, getCurrentLocale())])[0] : null
   );
 
   try {
@@ -104,16 +123,18 @@ export async function loadTestBundle(testSlug) {
     if (!questionSnapshot.exists() || !resultSnapshot.exists()) {
       throw new Error('질문 또는 결과 문서가 없습니다.');
     }
-    return localizeContentData({
+    const remoteBundle = {
       ...remoteTest,
       sourceCategory: remoteTest.sourceCategory || remoteTest.category,
       questions: questionSnapshot.data().items || [],
       results: resultSnapshot.data().items || []
-    });
+    };
+    return localizeTestData(matchesStaticTestBundle(remoteBundle, staticTest)
+      ? enrichKoreanTest(remoteBundle, getCurrentLocale()) : remoteBundle);
   } catch (error) {
     console.warn(`심리테스트 ${testSlug} 세부 콘텐츠 연결 지연:`, error?.message || error);
-    return localizeContentData(
-      staticTest ? preserveSourceCategories([staticTest])[0] : null
+    return localizeTestData(
+      staticTest ? preserveSourceCategories([enrichKoreanTest(staticTest, getCurrentLocale())])[0] : null
     );
   }
 }
@@ -124,6 +145,10 @@ export async function loadPublishedBalanceGames() {
     loadRemoteOrEmpty('balance_content')
   ]);
   return localizeContentData(preserveSourceCategories(
-    mergePublishedContent(staticItems, remoteItems)
+    mergePublishedContent(staticItems.map(item => enrichKoreanBalance(item, getCurrentLocale())), remoteItems).map(item => {
+      const original = staticItems.find(x => x.slug === item.slug);
+      return original && original.question === item.question && JSON.stringify(original.options) === JSON.stringify(item.options)
+        ? enrichKoreanBalance(item, getCurrentLocale()) : item;
+    })
   ));
 }

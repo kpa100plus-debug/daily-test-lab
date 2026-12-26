@@ -1,4 +1,5 @@
 import { translateGameLabel } from './game-labels.js';
+import { observationLocaleEntries } from './observation-locale-entries.js?v=20261226-3';
 export const supportedLocales = ['ko', 'en', 'ja', 'zh-CN', 'zh-TW', 'es', 'fr', 'de', 'pt', 'id', 'th', 'vi', 'hi', 'ar', 'ru'];
 
 const localeNames = {
@@ -382,7 +383,7 @@ export function translatePhraseWithDictionary(value, locale, dictionary = {}) {
   if (locale === 'ko' || typeof value !== 'string') return value;
   const key = normalizePhrase(value);
   if (!key) return value;
-  const translated = criticalPhraseOverrides[locale]?.[key] || dictionary[key];
+  const translated = criticalPhraseOverrides[locale]?.[key] || dictionary[key] || observationLocaleEntries[locale]?.[key];
   if (!translated || translated === key) return translateDynamicPhrase(value, locale);
   const leading = value.match(/^\s*/)?.[0] || '';
   const trailing = value.match(/\s*$/)?.[0] || '';

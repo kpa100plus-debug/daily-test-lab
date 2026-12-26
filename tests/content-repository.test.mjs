@@ -2,6 +2,8 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { runInNewContext } from 'node:vm';
 import test from 'node:test';
+import { enrichKoreanTest, enrichKoreanBalance, matchesStaticTestBundle } from '../src/site/assets/js/premium-editorial.js';
+import { premiumEnglishTitles } from '../src/site/assets/js/premium-en-titles.js';
 
 const sourceUrl = new URL('../src/site/assets/js/content-repository.js', import.meta.url);
 const source = (await readFile(sourceUrl, 'utf8'))
@@ -15,6 +17,8 @@ function repository({ fetch = async () => response(), getDocs = async () => ({ d
   return runInNewContext(`${source}\n({ loadPublishedTests, loadPublishedBalanceGames, loadTestBundle })`, {
     URL, Map, Promise, console: { warn() {} }, fetch,
     localizeContentData: async (value) => value,
+    getCurrentLocale: () => 'ko',
+    enrichKoreanTest, enrichKoreanBalance, matchesStaticTestBundle, premiumEnglishTitles,
     getFirebaseServices: async () => ({
       db: {}, firestoreSdk: {
         collection: (_db, name) => name,
