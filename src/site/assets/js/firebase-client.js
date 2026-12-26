@@ -5,10 +5,16 @@ import {
   isFirebaseConfigured
 } from './firebase-config.js';
 
+import { isLiveServiceHost } from './runtime-host.js';
+
 const sdkVersion = '12.18.0';
 let servicesPromise;
 
 export function getFirebaseServices() {
+  if (!isLiveServiceHost()) {
+    throw new Error('Live Firebase services are disabled outside approved public hosts.');
+  }
+
   if (!isFirebaseConfigured()) {
     throw new Error('Firebase web configuration is not connected yet.');
   }

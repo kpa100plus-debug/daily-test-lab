@@ -1,4 +1,4 @@
-import { getFirebaseServices } from './firebase-client.js';
+import { getFirebaseServices } from './firebase-client.js?v=qa-host-20261227-1';
 import { signInWithGoogle, signOutMember } from './member-service.js';
 import {
   DAILY_CONTENT_ACCENTS,

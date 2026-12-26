@@ -1,5 +1,6 @@
 import { shareOrCopy } from './share-service.js?v=i18n-20261226-8';
-import { getFirebaseServices } from './firebase-client.js';
+import { isLiveServiceHost } from './runtime-host.js';
+import { getFirebaseServices } from './firebase-client.js?v=qa-host-20261227-1';
 import { hasScheduledDailyContent, normalizeDailyContent, selectDailyContentItem } from './daily-content-engine.js';
 import { getCurrentLocale, getMessage, localizeContentData } from './locale.js?v=i18n-20261226-8';
 
@@ -313,8 +314,7 @@ function renderVisitorCount(targetId, result) {
 }
 
 async function updateVisitorCounts() {
-  const allowedHost = /^(dtlabkr\.dpdns\.org|kpa100plus-debug\.github\.io)$/.test(location.hostname);
-  if (!allowedHost || !document.querySelector('#global-visitor-count')) return;
+  if (!isLiveServiceHost() || !document.querySelector('#global-visitor-count')) return;
 
   const todayResult = await Promise.allSettled([fetchVisitorCount('1d')]);
   renderVisitorCount('global-visitor-count', todayResult[0]);

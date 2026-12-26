@@ -1,4 +1,4 @@
-import { getFirebaseServices } from './firebase-client.js';
+import { getFirebaseServices } from './firebase-client.js?v=qa-host-20261227-1';
 import { mergeScoreCollections, mergeScoreRecords } from './score-engine.js';
 
 export const GAME_RECORD_KEY = 'daily-test-lab.game-records.v1';

@@ -9,6 +9,10 @@ import {
   createTestSlotSlugs
 } from '../src/site/assets/js/content-admin-engine.js';
 
+import { LIVE_SERVICE_HOSTS } from '../src/site/assets/js/runtime-host.js';
+
+const liveHostCondition = `${JSON.stringify(LIVE_SERVICE_HOSTS)}.includes(window.location.hostname)`;
+
 const scriptDirectory = path.dirname(fileURLToPath(import.meta.url));
 const projectRoot = path.resolve(scriptDirectory, '..');
 const sourceDirectory = path.join(projectRoot, 'src', 'site');
@@ -123,8 +127,7 @@ function createIntegrationTags({ ads = true } = {}) {
     tags.push(`<meta name="google-site-verification" content="${escapeHtml(googleSiteVerification)}">`);
   }
   if (googleAnalyticsId) {
-    tags.push(`<script async src="https://www.googletagmanager.com/gtag/js?id=${escapeHtml(googleAnalyticsId)}"></script>`);
-    tags.push(`<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${escapeHtml(googleAnalyticsId)}',{'anonymize_ip':true});</script>`);
+    tags.push(`<script>if(${liveHostCondition}){const tag=document.createElement('script');tag.async=true;tag.src='https://www.googletagmanager.com/gtag/js?id=${escapeHtml(googleAnalyticsId)}';document.head.append(tag);window.dataLayer=window.dataLayer||[];window.gtag=function(){window.dataLayer.push(arguments)};window.gtag('js',new Date());window.gtag('config','${escapeHtml(googleAnalyticsId)}',{'anonymize_ip':true});}</script>`);
   }
   if (ads && adsenseClientId) {
     tags.push(`<meta name="google-adsense-account" content="${escapeHtml(adsenseClientId)}">`);
