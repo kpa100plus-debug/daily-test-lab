@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-26",
+  "updatedAt": "2026-12-27",
   "items": [
     {
       "id": "mini-001",
@@ -81,6 +81,27 @@
       "seo": {
         "title": "무료 다른 모양 찾기 — 관찰력 게임",
         "description": "다른 기호 하나를 찾는 무료 관찰력 게임. 연습·기본·고급·오늘 도전에서 정답 수와 시간을 기록하세요."
+      }
+    },
+    {
+      "id": "mini-005",
+      "slug": "logic-path",
+      "title": "길찾기 퍼즐",
+      "shortTitle": "길찾기",
+      "category": "논리력",
+      "icon": "🧭",
+      "accent": "violet",
+      "duration": "약 30초",
+      "description": "벽을 피해서 출발점부터 도착점까지 가장 짧은 길을 찾아보세요.",
+      "instruction": "가로·세로로 한 칸씩 이동하세요. 최단 경로보다 더 움직인 횟수가 적을수록 높은 기록입니다.",
+      "recordLabel": "최고 길찾기 기록",
+      "scoreDirection": "lower",
+      "localOnly": true,
+      "shareText": "내 길찾기 기록에 도전해 보세요!",
+      "status": "published",
+      "seo": {
+        "title": "무료 길찾기 퍼즐 — 최단 경로에 도전",
+        "description": "길찾기 논리 게임에서 매일 다른 미로를 풀고 이동 횟수와 풀이 시간을 비교하세요."
       }
     }
   ]

@@ -1,11 +1,15 @@
+import {playEffect} from './fun-sound.js';
 import { GAME_MODES, getChallengeDate, premiumLabel } from './game-premium.js';
 import { OBSERVATION_LEVELS, createObservationChallenge, scoreObservation, readObservationRecords,
   saveObservationResult, observationRecordId, formatObservationScore } from './observation-engine.js';
 import { observationLabel } from './observation-labels.js';
 import { getCurrentLocale } from './locale.js?v=i18n-20261226-8';
-import { shareOrCopy } from './share-service.js?v=i18n-20261226-8';
+import {gameArtNode,gameProgress,ensureGameStyle} from './game-visual.js';
+import {awardReward,rewardFeedback} from './reward-service.js';
+import { shareOrCopy,shareStatusMessage,createResultShareTools } from './share-service.js?v=i18n-20261226-8';
 
 export function mountObservationGame({ app, game, nextGame, toSiteUrl }) {
+  ensureGameStyle();
   const locale = getCurrentLocale();
   const l = key => observationLabel(locale,key);
   const p = key => premiumLabel(locale,key);
@@ -53,7 +57,7 @@ export function mountObservationGame({ app, game, nextGame, toSiteUrl }) {
     const best=el('div','mini-game-intro-record');
     best.append(el('span','',mode==='daily'?p('todayBest'):l('best')),el('strong','',current?format(current.best):l('noRecord')),
       el('small','',current?`${l('attempts')}: ${current.attempts}`:l('first')));
-    const icon=el('span','mini-game-main-icon',game.icon); icon.setAttribute('aria-hidden','true');
+    const icon=gameArtNode(game);
     screen.append(icon,meta,el('p','section-kicker','OBSERVATION LAB'),el('h1','',game.title),el('p','mini-game-lead',game.description),
       difficulty(),best,btn('mini-game-start-button',l('start'),start),el('p','mini-game-instruction',game.instruction));
     display(screen);
@@ -62,21 +66,23 @@ export function mountObservationGame({ app, game, nextGame, toSiteUrl }) {
     date=getChallengeDate();
     const boards=createObservationChallenge(mode,date);
     const selections=[]; let elapsed=0; let turn=0;
+    let finalized=false;
     const screen=el('div','observation-game-screen'); screen.dataset.screen='play'; 
     const top=el('div','mini-game-play-top');
     const progress=el('span','');
     const counter=el('span','observation-correct','0/0');
     top.append(progress,counter,btn('mini-game-exit',p('exit'),intro));
+    const bar=gameProgress(boards.length,0,p("round"));
     const prompt=el('h2','observation-prompt',l('find'));
     const board=el('div','observation-board'); board.setAttribute('role','group'); board.setAttribute('aria-label',l('grid'));
     const status=el('p','observation-feedback',l('aim')); status.setAttribute('role','status');
     const next=btn('observation-next',l('next'),()=>{
-      if(next.disabled) return;
-      if(turn===boards.length-1) result(scoreObservation(boards,selections,elapsed));
+      if(next.disabled||finalized||!screen.isConnected) return;
+      if(turn===boards.length-1){finalized=true;next.disabled=true;result(scoreObservation(boards,selections,elapsed));}
       else { turn++; renderRound(); }
     }); 
     const lower=el('div','observation-controls'); lower.append(status,next);
-    screen.append(top,prompt,board,lower); display(screen,true);
+    screen.append(top,bar,prompt,board,lower); display(screen,true);
     function renderRound(){
       const puzzle=boards[turn]; let locked=false;
       // Time accumulates only while a puzzle is visible and awaiting a selection.
@@ -88,7 +94,7 @@ export function mountObservationGame({ app, game, nextGame, toSiteUrl }) {
       const tiles=puzzle.tiles.map((symbol,index)=>{
         const tile=btn('observation-tile',symbol,()=>{
           if(locked || !screen.isConnected) return;
-          locked=true; elapsed+=Math.max(0,performance.now()-startedAt); selections.push(index);
+          locked=true; elapsed+=Math.max(0,performance.now()-startedAt); selections.push(index);bar.value=selections.length;
           const correct=index===puzzle.target;
           for(const button of tiles) button.disabled=true;
           tiles[puzzle.target].classList.add('is-correct');
@@ -111,26 +117,32 @@ export function mountObservationGame({ app, game, nextGame, toSiteUrl }) {
   }
   function result(score){
     if(!score) return intro();
+    playEffect('success');
     const { record: saved, newBest, stored }=saveObservationResult(mode,date,score);
+    const reward=awardReward({type:'game',slug:game.slug,mode,score:score.correct,scoreDirection:'higher'});
     const screen=el('div','mini-game-result'); screen.dataset.screen='result'; screen.dataset.accent=game.accent;
     const hero=el('div','mini-game-result-hero');
-    hero.append(el('p','mini-game-result-kicker',`${p(mode)}${mode==='daily'?' · '+date:''}`),el('span','mini-game-result-emoji',score.perfect?'🏆':'🎯'),
+    hero.append(el('p','mini-game-result-kicker',`${p(mode)}${mode==='daily'?' · '+date:''}`),gameArtNode(game,'result'),
       el('span','mini-game-result-label',l(newBest?'newBest':'result')),el('h1','observation-score',format(score)),el('strong','',l('aim')));
     const detail=el('div','mini-game-result-detail');
     const stats=el('div','mini-game-result-stats');
     const stat=(title,value)=>{const card=el('div','mini-game-result-stat');card.append(el('span','',title),el('strong','',value));return card;};
     stats.append(stat(l('best'),format(saved.best)),stat(l('attempts'),String(saved.attempts)));
     const shareStatus=el('p','share-status'); shareStatus.setAttribute('aria-live','polite');
+    const link=new URL(toSiteUrl('/game/observation/'),location.origin);
+    if(mode!=='classic') link.searchParams.set('mode',mode);
+    const shareData={title:`${game.title} | DAILY TEST LAB`,text:`${game.title} · ${p(mode)}${mode==='daily'?' · '+date:''} · ${format(score)}`,url:link.href};
     const share=btn('mini-game-share-button',l('share'),async()=>{
-      const link=new URL(toSiteUrl('/game/observation/'),location.origin);
-      if(mode!=='classic') link.searchParams.set('mode',mode);
-      const output=await shareOrCopy({title:`${game.title} | DAILY TEST LAB`,text:`${game.title} · ${p(mode)}${mode==='daily'?' · '+date:''} · ${format(score)}`,url:link.href});
-      shareStatus.textContent=l({shared:'shared',copied:'copy',cancelled:'cancel',manual:'manual'}[output.method] || 'manual');
+      const output=await shareOrCopy(shareData);
+      shareStatus.textContent=shareStatusMessage(output.method,locale);
+      if(output.ok)awardReward({type:'share',slug:'game:'+game.slug,success:true});
     });
     const actions=el('div','mini-game-result-actions');
     const next=el('a','mini-game-next-button',nextGame.shortTitle+' →'); next.href=toSiteUrl('/game/'+nextGame.slug+'/');
     actions.append(btn('mini-game-replay-button',l('retry'),start),share,next,btn('mini-game-change-mode',p('change'),intro));
-    detail.append(stats,el('p','mini-game-sync-status',stored?p('local'):p('unavailable')),actions,shareStatus);
+    const feedback=el('p','mini-game-extra-message',rewardFeedback(reward,locale));feedback.setAttribute('aria-live','polite');
+    const shareTools=createResultShareTools({data:shareData,image:{title:game.title,result:format(score),summary:l('aim'),artMarkup:gameArtNode(game).innerHTML,url:link.href,locale},status:shareStatus,onAction:out=>{if(out.ok&&['copied','shared'].includes(out.method))awardReward({type:'share',slug:'game:'+game.slug,success:true});}});
+    detail.append(stats,feedback,el('p','mini-game-sync-status',stored?p('local'):p('unavailable')),actions,shareTools,shareStatus);
     screen.append(hero,detail); display(screen,true);
   }
   intro();

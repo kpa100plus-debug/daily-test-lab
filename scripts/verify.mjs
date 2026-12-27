@@ -631,7 +631,7 @@ const publishedMiniGames = (miniGameData.items || []).filter((game) => game.stat
 const requiredMiniGameSlugs = ['reaction-speed', 'memory', 'number-order', 'observation'];
 const publishedMiniGameSlugs = publishedMiniGames.map((game) => game.slug);
 if (
-  publishedMiniGames.length !== 4 ||
+  publishedMiniGames.length !== 5 ||
   requiredMiniGameSlugs.some((slug) => !publishedMiniGameSlugs.includes(slug))
 ) {
   throw new Error('The four required mini games are missing.');
@@ -654,7 +654,7 @@ for (const game of publishedMiniGames) {
 }
 
 const gameListHtml = await readFile(path.join(outputDirectory, 'game/index.html'), 'utf8');
-if (!gameListHtml.includes('game-list.js') || !gameListHtml.includes('오늘의 4가지 도전')) {
+if (!gameListHtml.includes('game-list.js') || !gameListHtml.includes(`오늘의 ${publishedMiniGames.length}가지 도전`)) {
   throw new Error('Mini game list page is incomplete.');
 }
 
@@ -752,15 +752,15 @@ const aboutHtml = await readFile(path.join(outputDirectory, 'about/index.html'),
 const adsPolicyHtml = await readFile(path.join(outputDirectory, 'legal/ads/index.html'), 'utf8');
 if (
   !myPageHtml.includes('my-app.js') ||
-  !myAppJavaScript.includes('Google로 기록 보관') ||
+  !myAppJavaScript.includes('renderRewardPanel') || myAppJavaScript.includes('signInWithGoogle') ||
   privacyHtml.includes('㈜ISEA GROUP') ||
   !privacyHtml.includes('Firebase 사용자 식별값') ||
   !privacyHtml.includes('서비스 운영자가 개인정보 관련 요청을 처리·관리합니다') ||
   !termsHtml.includes('서비스 운영 문의는 문의 페이지에서 접수합니다') ||
   !contactHtml.includes('운영·개인정보 문의:') ||
   !contactHtml.includes('daily-test-lab/issues/new') ||
-  !aboutHtml.includes('운영팀이 테스트 질문') ||
-  !adsPolicyHtml.includes('<h2>광고·제휴 문의</h2>') ||
+  !aboutHtml.includes('로그인 없이 즐기세요') ||
+  !adsPolicyHtml.includes('광고 클릭이나 노출로 보상을 지급하지 않습니다') ||
   [privacyHtml, termsHtml, contactHtml, aboutHtml, adsPolicyHtml].some((html) =>
     html.includes('김주영') || html.includes('kpa100plus@gmail.com')
   )
@@ -936,7 +936,7 @@ if (
 }
 
 if (
-  !privacyHtml.includes('운영자가 측정 ID 또는 광고 게시자 ID를 설정한 경우에만') ||
+  !privacyHtml.includes('운영자가 측정 ID 또는 광고 게시자 ID를 설정한 경우에만') || !privacyHtml.includes('policies.google.com/technologies/partner-sites') || !privacyHtml.includes('adssettings.google.com') ||
   !privacyHtml.includes('쿠키·로컬 저장소와 광고') ||
   !termsHtml.includes('광고 클릭 유도나 클릭 보상은 제공하지 않습니다.') ||
   !adsPolicyHtml.includes('승인 전에는 빈 광고 상자나 클릭 대상을 노출하지 않습니다.') ||

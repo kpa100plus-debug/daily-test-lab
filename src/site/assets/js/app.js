@@ -1,4 +1,9 @@
-import { shareOrCopy } from './share-service.js?v=i18n-20261226-8';
+import {dailyPuzzle,puzzleLabels} from './daily-puzzle.js';
+import {brandCharacterArt,testCharacterArt,balanceCharacterArt,gameCharacterArt} from './character-art.js';
+import {awardReward} from './reward-service.js';
+import {renderRewardPanel,funLabels} from './fun-ui.js';
+import {soundEnabled,setSoundEnabled,playEffect} from './fun-sound.js';
+import { shareOrCopy, shareStatusMessage } from './share-service.js?v=i18n-20261226-8';
 import { isLiveServiceHost } from './runtime-host.js';
 import { getFirebaseServices } from './firebase-client.js?v=qa-host-20261227-1';
 import { hasScheduledDailyContent, normalizeDailyContent, selectDailyContentItem } from './daily-content-engine.js';
@@ -107,14 +112,17 @@ async function shareDailyItem(item, statusTarget) {
     url: new URL(toSiteUrl(item.route), location.origin).href
   };
   const outcome = await shareOrCopy(shareData);
-  const key = {shared:'shareShared',copied:'shareCopied',cancelled:'shareCancelled',manual:'shareManual'}[outcome.method];
-  if(key) {
-    statusTarget.dataset.i18n=key;
-    statusTarget.textContent=getMessage(getCurrentLocale(),key);
-    statusTarget.setAttribute('aria-label',getMessage(getCurrentLocale(),key));
-  }
+  const message=shareStatusMessage(outcome.method,getCurrentLocale());
+  if(message){statusTarget.removeAttribute('data-i18n');statusTarget.textContent=message;statusTarget.setAttribute('aria-label',message);}
 }
 
+function artForItem(item,variant=0){
+ const route=String(item?.route||'');const slug=route.split('/').filter(Boolean).at(-1)||item?.id||'';
+ const data={...item,slug};
+ if(route.includes('/game/'))return gameCharacterArt(data,{});
+ if(route.includes('/vote/'))return balanceCharacterArt(data,{text:item?.title||''},variant,{});
+ return testCharacterArt(data,{variant});
+}
 function renderDailyFeature(item) {
   const feature = document.querySelector('#daily-feature');
   if (!feature || !item) return;
@@ -125,7 +133,7 @@ function renderDailyFeature(item) {
   const icon = document.createElement('div');
   icon.className = 'feature-icon';
   icon.setAttribute('aria-hidden', 'true');
-  icon.textContent = item.icon || '✨';
+  icon.innerHTML=artForItem(item);
 
   const body = document.createElement('div');
   body.className = 'feature-body';
@@ -176,7 +184,7 @@ function renderPopularItems(items, selectedItem) {
     const card = createContentLink(item, 'content-card');
     const icon = document.createElement('span');
     icon.className = 'content-card-icon';
-    icon.textContent = item.icon || '✨';
+    icon.innerHTML=artForItem(item,popularItems.indexOf(item));
     const tag = document.createElement('span');
     tag.className = 'content-tag';
     tag.textContent = `${item.category || '추천'} · ${item.duration || '짧게'}`;
@@ -218,39 +226,19 @@ async function loadDailyContent() {
   }
 }
 
+const puzzle = dailyPuzzle(new Date(`${todayKey}T00:00:00+09:00`));
+const answerKey = `daily-test-lab.pattern-quiz.v1.${todayKey}`;
 function showQuizResult(answer) {
-  const result = document.querySelector('#quiz-result');
-  const buttons = document.querySelectorAll('[data-quiz-answer]');
-  const correctAnswer = 'hippocampus';
-
-  buttons.forEach((button) => {
-    const isSelected = button.dataset.quizAnswer === answer;
-    const isCorrect = button.dataset.quizAnswer === correctAnswer;
-    button.setAttribute('aria-pressed', String(isSelected));
-    button.classList.toggle('correct', isCorrect);
-    button.classList.toggle('wrong', isSelected && !isCorrect);
-  });
-
-  if (!result) return;
-  result.textContent = answer === correctAnswer
-    ? '정답이에요! 해마는 새로운 기억의 형성과 학습에 중요한 역할을 해요.'
-    : '아쉬워요. 정답은 B. 해마예요. 새로운 기억을 만드는 데 중요한 역할을 합니다.';
+  const buttons=[...document.querySelectorAll('[data-quiz-answer]')], result=document.querySelector('#quiz-result'),[_,correctText,wrongText]=puzzleLabels(getCurrentLocale());
+  for(const button of buttons){const selected=button.dataset.quizAnswer===answer,correct=button.dataset.quizAnswer===puzzle.correct;button.setAttribute('aria-pressed',String(selected));button.classList.toggle('correct',correct);button.classList.toggle('wrong',selected&&!correct);}
+  if(result)result.textContent=answer===puzzle.correct?`${correctText} ${puzzle.rule}`:`${wrongText} ${puzzle.correct} · ${puzzle.rule}`;
 }
-
-function setupQuiz() {
-  const answerKey = `daily-test-lab.quiz.${todayKey}`;
-  const savedAnswer = safeStorage.get(answerKey, null);
-  if (savedAnswer) showQuizResult(savedAnswer);
-
-  document.querySelectorAll('[data-quiz-answer]').forEach((button) => {
-    button.addEventListener('click', () => {
-      const alreadyAnswered = Boolean(safeStorage.get(answerKey, null));
-      const answer = button.dataset.quizAnswer;
-      safeStorage.set(answerKey, answer);
-      showQuizResult(answer);
-      if (!alreadyAnswered) incrementPlayCount();
-    });
-  });
+function setupQuiz(){
+ const section=document.querySelector('#daily-quiz'),canvas=document.querySelector('#fun-quiz-art'),heading=document.querySelector('#quiz-title'),opts=section?.querySelector('.quiz-options');if(!section||!opts)return;
+ const [prompt,,,choice]=puzzleLabels(getCurrentLocale());heading.textContent=prompt;
+ if(canvas){canvas.replaceChildren();const pattern=document.createElement('div');pattern.className='fun-puzzle-pattern';for(const tile of puzzle.tiles){const t=document.createElement('span');t.className='fun-puzzle-tile';t.textContent=tile;pattern.append(t);}canvas.append(pattern);}
+ opts.replaceChildren();puzzle.options.forEach((answer,index)=>{const b=document.createElement('button');b.type='button';b.dataset.quizAnswer=answer;b.textContent=answer;b.setAttribute('aria-label',`${choice} ${index+1}: ${answer}`);b.addEventListener('click',()=>{const prior=safeStorage.get(answerKey,null);safeStorage.set(answerKey,answer);showQuizResult(answer);if(!prior){incrementPlayCount();awardReward({type:'test',slug:'daily-puzzle'});renderFunHome();}playEffect(answer===puzzle.correct?'success':'retry');});opts.append(b);});
+ const prior=safeStorage.get(answerKey,null);if(prior)showQuizResult(prior);
 }
 
 const serviceStatSources = {
@@ -342,11 +330,19 @@ document.addEventListener('daily-test-lab:locale', () => {
 
 document.addEventListener('daily-test-lab:locale-ready', () => {
   loadDailyContent();
-  const savedAnswer = safeStorage.get(`daily-test-lab.quiz.${todayKey}`, null);
-  if (savedAnswer) showQuizResult(savedAnswer);
+  setupQuiz();
 });
 
+function renderFunHome(){
+ const visual=document.querySelector('.hero-visual');if(visual&&!visual.querySelector('img'))visual.innerHTML=brandCharacterArt({variant:0});
+ const target=document.querySelector('#home-reward-panel');if(target)renderRewardPanel(target,{basePath:siteBasePath});
+ const snd=document.querySelector('#fun-sound-toggle');if(snd){const t=funLabels();snd.textContent=`${t.sound}: ${soundEnabled()?t.on:t.off}`;snd.setAttribute('aria-pressed',String(soundEnabled()));}
+}
+document.querySelector('#fun-sound-toggle')?.addEventListener('click',()=>{setSoundEnabled(!soundEnabled());playEffect();renderFunHome();});
+document.addEventListener('daily-test-lab:locale-ready',renderFunHome);
+window.addEventListener('pageshow',renderFunHome);
 setTodayLabel();
+renderFunHome();
 updateVisitStats();
 setupQuiz();
 loadDailyContent();

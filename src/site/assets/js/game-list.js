@@ -1,3 +1,5 @@
+import {readLogicPathRecords,formatLogicPathScore} from './logic-path-engine.js';
+import {ensureGameStyle,gameArtNode} from './game-visual.js';
 import { formatGameScore } from './mini-game-engine.js';
 import { readObservationRecords, formatObservationScore } from './observation-engine.js';
 import { MODE_STORAGE_KEY } from './game-premium.js';
@@ -28,14 +30,15 @@ function createElement(tagName, className, text) {
 }
 
 function createGameCard(game) {
-  const record = game.localOnly ? readObservationRecords().classic : records[game.slug];
+  const record = game.slug==='logic-path'?readLogicPathRecords().classic:game.slug==='observation'?readObservationRecords().classic:records[game.slug];
   const link = createElement('a', 'mini-game-card');
   link.href = toSiteUrl(`/game/${game.slug}/`);
   link.dataset.accent = game.accent;
+  link.dataset.gameArt='true';
 
   const top = createElement('div', 'mini-game-card-top');
   top.append(
-    createElement('span', 'mini-game-card-icon', game.icon),
+    gameArtNode(game,'card'),
     createElement('span', 'mini-game-card-duration', game.duration)
   );
 
@@ -43,7 +46,7 @@ function createGameCard(game) {
   recordBox.append(
     createElement('span', '', game.recordLabel),
     createElement('strong', '', record?.best !== undefined
-      ? (game.localOnly ? formatObservationScore(record.best,getCurrentLocale()) : formatGameScore(game.slug, record.best))
+      ? (game.slug==='logic-path' ? formatLogicPathScore(record.best,getCurrentLocale()) : game.slug==='observation'?formatObservationScore(record.best,getCurrentLocale()):formatGameScore(game.slug, record.best))
       : '첫 기록 도전')
   );
 
@@ -61,11 +64,12 @@ function createGameCard(game) {
 function countAttempts() {
   let otherModes = {};
   try { otherModes = JSON.parse(localStorage.getItem(MODE_STORAGE_KEY) || '{}') || {}; } catch {}
-  return [...Object.values(records), ...Object.values(otherModes), ...Object.values(readObservationRecords())]
+  return [...Object.values(records), ...Object.values(otherModes), ...Object.values(readObservationRecords()),...Object.values(readLogicPathRecords())]
     .reduce((sum, record) => sum + (Number(record?.attempts) || 0), 0);
 }
 
 async function initialize() {
+  ensureGameStyle();
   try {
     const response = await fetch(gamesUrl);
     if (!response.ok) throw new Error('게임 목록을 불러오지 못했습니다.');

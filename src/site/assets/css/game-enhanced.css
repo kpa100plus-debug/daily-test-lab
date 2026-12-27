@@ -1,0 +1,39 @@
+/* Per-game experience: artwork stays outside timed play, motion is optional. */
+.dtl-game-art { width:min(100%,230px);height:auto;margin-inline:auto; }
+.dtl-game-art svg { width:100%;height:auto;max-height:178px;display:block;object-fit:contain; }
+.dtl-game-art--result { width:116px; }
+.dtl-game-art--result svg { max-height:96px; }
+.dtl-game-art--card { width:145px;margin:0; }
+.dtl-game-art--card svg { max-height:106px; }
+.mini-game-card[data-game-art="true"] .mini-game-card-top { align-items:center; }
+.mini-game-card[data-game-art="true"] .mini-game-card-top>.mini-game-card-duration { max-width:46%;text-align:end; }
+.dtl-game-progress { display:block;width:100%;height:9px;appearance:none;border:0;background:#e1dbea; }
+.dtl-game-progress::-webkit-progress-bar { background:#e1dbea; }
+.dtl-game-progress::-webkit-progress-value { background:#9465ea; }
+.dtl-game-progress::-moz-progress-bar { background:#9465ea; }
+.reaction-game-screen .dtl-game-progress::-webkit-progress-value { background:#efcf6f; }
+.number-game-screen .dtl-game-progress::-webkit-progress-value,.observation-game-screen .dtl-game-progress::-webkit-progress-value { background:#16a599; }
+.reaction-target.is-decoy { background:#bd5d21;color:#fff; }
+.memory-tile:disabled { cursor:default; }
+.logic-path-screen { background:#f5f3fd;color:#201735;min-height:485px;display:flex;flex-direction:column;align-items:center;padding-bottom:20px; }
+.logic-path-screen .mini-game-play-top { width:100%;background:#292044;color:white;flex-wrap:wrap; }
+.logic-path-legend { width:min(100%,540px);display:flex;flex-wrap:wrap;justify-content:center;gap:7px 14px;padding:12px 10px;color:#51436e;font-size:.75rem;font-weight:800; }
+.logic-path-grid { --logic-size:7; width:min(100% - 24px,480px);display:grid;grid-template-columns:repeat(var(--logic-size),minmax(0,1fr));gap:4px;direction:ltr;padding:8px;background:#342655;border:1px solid #4f3a79;border-radius:15px; }
+.logic-path-cell { display:grid;place-items:center;aspect-ratio:1;border:0;border-radius:5px;background:#f6edff;color:#331b63;font:800 clamp(.8rem,3.5vw,1.25rem)/1 system-ui;cursor:pointer;min-width:0;min-height:0; }
+.logic-path-cell[data-open="false"] { background:#49376d;cursor:default; }
+.logic-path-cell[data-open="true"]:disabled { opacity:1;cursor:default; }
+.logic-path-cell[data-open="true"]:not(:disabled) { box-shadow:inset 0 0 0 2px #a776e7; }
+.logic-path-cell.is-visited:not(.is-current) { background:#cfb9f9; }
+.logic-path-cell.is-goal { background:#ffd36d;color:#3a2511; }
+.logic-path-cell.is-current { background:#5b3ac6;color:white;box-shadow:inset 0 0 0 2px #fff; }
+.logic-path-cell:focus-visible,.logic-direction:focus-visible { outline:3px solid #f6b84c;outline-offset:2px; }
+.logic-path-status { width:min(100% - 24px,480px);min-height:2.5em;margin:12px 0 5px;text-align:center;font-size:.82rem;line-height:1.5;color:#51436e; }
+.logic-direction-grid { display:grid;grid-template-columns:repeat(3,50px);gap:6px;direction:ltr; }
+.logic-direction { min-height:46px;border:2px solid #5b3ac6;color:#4c2c9c;border-radius:9px;background:#fff;font-size:1.4rem;font-weight:900;cursor:pointer; }
+.logic-direction[data-direction="up"] { grid-column:2;grid-row:1; }
+.logic-direction[data-direction="left"] { grid-column:1;grid-row:2; }
+.logic-direction[data-direction="down"] { grid-column:2;grid-row:2; }
+.logic-direction[data-direction="right"] { grid-column:3;grid-row:2; }
+.logic-direction:disabled { border-color:#beb5cc;background:#e7e0f1;color:#857699;cursor:default; }
+@media(max-width:360px){.logic-path-grid{gap:3px;padding:5px;width:calc(100% - 16px)}.dtl-game-art svg{max-height:140px}.dtl-game-art--result svg{max-height:84px}.dtl-game-art--card{width:114px}}
+@media(prefers-reduced-motion:reduce){.logic-path-cell,.logic-direction,.memory-tile,.number-tile,.reaction-target{transition:none!important;animation:none!important}}

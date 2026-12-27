@@ -1,0 +1,36 @@
+/* Original DTL art: responsive, whole illustration visible, no dependencies. */
+.dtl-art {
+  display:block;
+  width:100%;
+  max-width:100%;
+  height:auto;
+  aspect-ratio:3/2;
+  object-fit:contain;
+  overflow:visible;
+  flex-shrink:0;
+  isolation:isolate;
+  pointer-events:none;
+}
+.dtl-art--result{max-width:340px}
+.dtl-art--game{max-width:240px}
+.dtl-art--brand{max-width:420px}
+.dtl-scene-art,.dtl-result-art,.dtl-choice-art,.dtl-game-art {
+  display:grid;
+  place-items:center;
+  min-width:0;
+  max-width:100%;
+  overflow:visible;
+}
+.dtl-scene-art{width:min(100%,320px);margin-inline:auto}
+.dtl-result-art{width:min(100%,340px);margin-inline:auto}
+.dtl-choice-art{width:88px;max-width:100%;flex:0 0 auto}
+.dtl-game-art{width:min(100%,220px);margin-inline:auto}
+@media(max-width:480px){
+ .dtl-choice-art{width:52px}
+ .dtl-scene-art{width:min(100%,260px)}
+ .dtl-result-art{width:min(100%,290px)}
+ .dtl-game-art{width:min(100%,180px)}
+}
+@media(prefers-reduced-motion:reduce){.dtl-art{transition:none;animation:none}}
+.dtl-balance-choice-art{display:block;width:min(100%,180px);margin-inline:auto}
+@media(max-width:480px){.dtl-balance-choice-art{width:min(100%,120px)}}

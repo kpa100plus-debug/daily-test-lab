@@ -209,6 +209,21 @@ function createSeoHead({ route, title, description, indexable = true, integratio
     }
   }
 
+  // Result links remain noindex; their static preview is deliberately a generic brand card.
+  // Actual selected result is rendered from the allowlisted type parameter in the URL.
+  if (!isolatedQa && (indexable || /^\/test\/[^/]+\/result\/$/.test(route))) {
+    if (!indexable) tags.push(
+      '<meta property="og:type" content="website">',
+      '<meta property="og:site_name" content="DAILY TEST LAB">',
+      `<meta property="og:title" content="${escapeHtml(title)}">`,
+      `<meta property="og:description" content="${escapeHtml(description)}">`,
+      `<meta property="og:url" content="${escapeHtml(canonicalUrl)}">`
+    );
+    tags.push(
+      `<meta property="og:image" content="${escapeHtml(toPublicUrl('/assets/img/dtl-characters/hero-adventure.webp'))}">`,
+      '<meta property="og:image:alt" content="DAILY TEST LAB characters — generic share preview">'
+    );
+  }
   if (integrations) {
     const integrationTags = createIntegrationTags({ ads });
     if (integrationTags) tags.push(integrationTags);
@@ -311,6 +326,8 @@ function createTestPageHtml(test, view) {
     <meta name="theme-color" content="#6d4aff">
     ${createSeoHead({ route, title, description, indexable, integrations: test.status === 'published', ads: !isResultPage, schemas })}
     <link rel="stylesheet" href="/assets/css/app.css?v=i18n-20261226-8">
+    <link rel="stylesheet" href="/assets/css/character-art.css?v=fun-20261227-1">
+    <link rel="stylesheet" href="/assets/css/game-enhanced.css?v=fun-20261227-1">
   </head>
   <body class="test-detail-page" data-test-slug="${escapeHtml(test.slug)}" data-test-view="${view}">
     <header class="site-header">
@@ -349,9 +366,9 @@ function createTestPageHtml(test, view) {
 
     ${test.status === 'published' && !isResultPage ? '<!-- ADSENSE_SLOT:footer -->' : ''}
     <footer class="site-footer">
-      <div class="footer-brand"><strong>DAILY TEST LAB</strong><span>© 2026 ISEA GROUP. All rights reserved.</span></div>
+      <div class="footer-brand"><strong>DAILY TEST LAB</strong><span>© 2026 DAILY TEST LAB.</span></div>
       <nav aria-label="운영 정책">
-        <a href="/about/">소개</a><a href="/legal/privacy/">개인정보처리방침</a><a href="/legal/terms/">이용약관</a><a href="/legal/ads/">광고 안내</a><a href="/contact/">문의</a><a href="https://dailytestlabkr.blogspot.com/" target="_blank" rel="noopener">읽을거리</a>
+        <a href="/legal/privacy/">개인정보처리방침</a><a href="/contact/">문의</a><a href="https://dailytestlabkr.blogspot.com/" target="_blank" rel="noopener">읽을거리</a>
       </nav>
     </footer>
 
@@ -391,6 +408,8 @@ function createBalancePageHtml(game) {
     <meta name="theme-color" content="#ff5f8f">
     ${createSeoHead({ route, title: pageTitle, description: game.seo.description, indexable, schemas })}
     <link rel="stylesheet" href="/assets/css/app.css?v=i18n-20261226-8">
+    <link rel="stylesheet" href="/assets/css/character-art.css?v=fun-20261227-1">
+    <link rel="stylesheet" href="/assets/css/game-enhanced.css?v=fun-20261227-1">
   </head>
   <body class="balance-detail-page" data-balance-page="detail" data-balance-slug="${escapeHtml(game.slug)}">
     <header class="site-header">
@@ -445,9 +464,9 @@ function createBalancePageHtml(game) {
 
     ${indexable ? '<!-- ADSENSE_SLOT:footer -->' : ''}
     <footer class="site-footer">
-      <div class="footer-brand"><strong>DAILY TEST LAB</strong><span>© 2026 ISEA GROUP. All rights reserved.</span></div>
+      <div class="footer-brand"><strong>DAILY TEST LAB</strong><span>© 2026 DAILY TEST LAB.</span></div>
       <nav aria-label="운영 정책">
-        <a href="/about/">소개</a><a href="/legal/privacy/">개인정보처리방침</a><a href="/legal/terms/">이용약관</a><a href="/legal/ads/">광고 안내</a><a href="/contact/">문의</a><a href="https://dailytestlabkr.blogspot.com/" target="_blank" rel="noopener">읽을거리</a>
+        <a href="/legal/privacy/">개인정보처리방침</a><a href="/contact/">문의</a><a href="https://dailytestlabkr.blogspot.com/" target="_blank" rel="noopener">읽을거리</a>
       </nav>
     </footer>
 
@@ -496,6 +515,8 @@ function createMiniGamePageHtml(game, allGames) {
     <meta name="theme-color" content="#f4a100">
     ${createSeoHead({ route, title: pageTitle, description: game.seo.description, indexable, schemas })}
     <link rel="stylesheet" href="/assets/css/app.css?v=i18n-20261226-8">
+    <link rel="stylesheet" href="/assets/css/character-art.css?v=fun-20261227-1">
+    <link rel="stylesheet" href="/assets/css/game-enhanced.css?v=fun-20261227-1">
   </head>
   <body class="mini-game-detail-page" data-game-slug="${escapeHtml(game.slug)}">
     <header class="site-header">
@@ -543,9 +564,9 @@ function createMiniGamePageHtml(game, allGames) {
 
     <!-- ADSENSE_SLOT:footer -->
     <footer class="site-footer">
-      <div class="footer-brand"><strong>DAILY TEST LAB</strong><span>© 2026 ISEA GROUP. All rights reserved.</span></div>
+      <div class="footer-brand"><strong>DAILY TEST LAB</strong><span>© 2026 DAILY TEST LAB.</span></div>
       <nav aria-label="운영 정책">
-        <a href="/about/">소개</a><a href="/legal/privacy/">개인정보처리방침</a><a href="/legal/terms/">이용약관</a><a href="/legal/ads/">광고 안내</a><a href="/contact/">문의</a><a href="https://dailytestlabkr.blogspot.com/" target="_blank" rel="noopener">읽을거리</a>
+        <a href="/legal/privacy/">개인정보처리방침</a><a href="/contact/">문의</a><a href="https://dailytestlabkr.blogspot.com/" target="_blank" rel="noopener">읽을거리</a>
       </nav>
     </footer>
 
@@ -658,7 +679,7 @@ const staticSeoPages = [
   },
   {
     path: 'game/index.html', route: '/game/', title: `무료 미니게임 ${publishedMiniGames.length}종 | DAILY TEST LAB`,
-    description: '반응속도, 기억력, 숫자 순서, 관찰력 게임을 설치 없이 무료로 플레이하고 오늘의 최고 기록에 도전하세요.', type: 'CollectionPage', breadcrumbName: '10초 게임', monetizable: true
+    description: '반응속도, 기억력, 숫자 순서, 관찰력, 길찾기 퍼즐을 설치 없이 무료로 플레이하고 오늘의 최고 기록에 도전하세요.', type: 'CollectionPage', breadcrumbName: '10초 게임', monetizable: true
   },
   {
     path: 'about/index.html', route: '/about/', title: '서비스 소개·콘텐츠 운영 원칙 | DAILY TEST LAB',

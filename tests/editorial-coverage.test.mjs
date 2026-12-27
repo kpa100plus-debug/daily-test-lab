@@ -10,7 +10,7 @@ const catalog = [
  ['test','test','tests'], ['vote','balance','balance-games'], ['game','game','mini-games']
 ].flatMap(([route,kind,file]) => json(`../src/content/${file}.json`).items.filter(item => item.status==='published').map(item=>({route,kind,item})));
 test('every published detail has a unique substantial guide and daily entry',()=>{
- assert.equal(catalog.length,70);
+ assert.equal(catalog.length,71);
  assert.equal(daily.items.length,catalog.length);
  assert.equal(new Set(daily.items.map(item=>item.route)).size,catalog.length);
  const notes = new Set();
@@ -24,13 +24,13 @@ test('every published detail has a unique substantial guide and daily entry',()=
   assert.ok(source.includes('class="editorial-guide"'),item.slug);
  }
 });
-test('all 70 days rotate without duplicates (no admin override)',()=>{
+test('all published days rotate without duplicates (no admin override)',()=>{
  const routes=new Set();
- for (let i=0;i<70;i++){
+ for (let i=0;i<catalog.length;i++){
   const date=new Date(Date.UTC(2026,11,26+i)).toISOString().slice(0,10);
   routes.add(selectDailyContentItem({...daily,activeDate:'2000-01-01'},date).route);
  }
- assert.equal(routes.size,70);
+ assert.equal(routes.size,catalog.length);
 });
 for (const {item} of catalog.filter(x=>x.kind==='test')) test(`every outcome reachable: ${item.slug}`,()=>{
  const results=new Set();

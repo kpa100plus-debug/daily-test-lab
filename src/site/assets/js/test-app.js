@@ -1,5 +1,7 @@
 import { premiumUi } from './premium-ui.js?v=20261226-5';
-import { shareOrCopy, shareStatusMessage } from './share-service.js?v=i18n-20261226-8';
+import { shareOrCopy, shareStatusMessage, createResultShareTools } from './share-service.js?v=i18n-20261226-8';
+import { awardReward,rewardFeedback } from './reward-service.js';
+import { testCharacterArt, choiceCharacterArt, resultCharacterArt } from './character-art.js';
 import { calculateTestOutcome } from './test-engine.js?v=20261226-2';
 import { orderedOptions, hasPremiumLocale } from './premium-editorial.js?v=20261226-5';
 import { getCurrentLocale, withLocaleUrl } from './locale.js?v=i18n-20261226-8';
@@ -50,6 +52,9 @@ function createElement(tagName, className, text) {
   return element;
 }
 
+function characterArt(markup,className) {
+  const node=createElement('div',className);node.setAttribute('aria-hidden','true');node.innerHTML=markup;return node;
+}
 function replaceApp(screen) {
   app?.replaceChildren(screen);
   app?.focus({ preventScroll: true });
@@ -61,8 +66,7 @@ function renderIntro() {
   const screen = createElement('div', 'test-intro');
   screen.dataset.screen = 'intro';
 
-  const icon = createElement('span', 'test-main-icon', test.icon || '✨');
-  icon.setAttribute('aria-hidden', 'true');
+  const icon = characterArt(testCharacterArt(test), 'dtl-scene-art');
 
   const meta = createElement('div', 'test-meta-row');
   [test.category, test.duration, `${test.questionCount}문항`].forEach((value) => {
@@ -94,6 +98,7 @@ function chooseAnswer(option, button) {
   document.querySelectorAll('.answer-button').forEach((item) => {
     item.disabled = true;
     item.classList.toggle('selected', item === button);
+    item.setAttribute('aria-pressed',String(item===button));
   });
 
   window.setTimeout(() => {
@@ -104,7 +109,7 @@ function chooseAnswer(option, button) {
       return;
     }
     completeTest();
-  }, 180);
+  }, 420);
 }
 
 function renderQuestion() {
@@ -139,9 +144,11 @@ function renderQuestion() {
     const button = createElement('button', 'answer-button');
     button.type = 'button';
     button.disabled=state.transitioning;
+    button.setAttribute('aria-pressed',String(state.answers[state.questionIndex]?.id===option.id));
+    const art=characterArt(choiceCharacterArt(test,question,option,index),'dtl-choice-art');
     const letter = createElement('span', 'answer-letter', optionLetters[index] || String(index + 1));
     const text = createElement('span', 'answer-text', option.text);
-    button.append(letter, text);
+    button.append(letter, art, text);
     button.addEventListener('click', () => chooseAnswer(option, button));
     options.append(button);
   });
@@ -160,7 +167,7 @@ function renderQuestion() {
     footer.append(createElement('span', 'question-hint', '가장 마음에 가까운 답을 골라주세요'));
   }
 
-  screen.append(progressTop, progressTrack, title, options, footer);
+  screen.append(progressTop, progressTrack, characterArt(testCharacterArt(test,{variant:state.questionIndex}),'dtl-scene-art'), title, options, footer);
   replaceApp(screen);
 }
 
@@ -180,9 +187,10 @@ function completeTest() {
   const outcome = calculateTestOutcome(state.test, state.answers);
   const result = outcome.result;
   saveResult(result);
+  const reward=awardReward({type:'test',slug:state.test.slug});
   try { sessionStorage.setItem('dtl.current-result-detail.v1', JSON.stringify({
     slug: state.test.slug, resultId: result.id, mixed: outcome.mixed,
-    tied: outcome.tied, secondaryId: outcome.secondaryId, at: Date.now()
+    tied: outcome.tied, secondaryId: outcome.secondaryId, rewardText:rewardFeedback(reward,getCurrentLocale()), at: Date.now()
   })); } catch { /* Result link and sharing still work. */ }
   const countKey = 'daily-test-lab.play-count.v1';
   safeStorage.set(countKey, (Number(safeStorage.get(countKey, 0)) || 0) + 1);
@@ -190,24 +198,22 @@ function completeTest() {
   location.assign(resultUrl);
 }
 
-async function shareResult(result, status) {
-  const shareUrl = new URL(
-    toSiteUrl(`/test/${state.test.slug}/result/?type=${encodeURIComponent(result.id)}`),
-    location.origin
-  ).href;
-  const shareData = {
-    title: `${state.test.shortTitle} · ${result.title}`,
-    text: result.shareText,
-    url: shareUrl
-  };
-  const outcome = await shareOrCopy(shareData);
-  status.textContent = shareStatusMessage(outcome.method);
-
-  if (outcome.ok) {
-    const shareCountKey = 'daily-test-lab.share-count.v1';
-    const shareCount = Number(safeStorage.get(shareCountKey, 0)) || 0;
-    safeStorage.set(shareCountKey, shareCount + 1);
+function getTestShareData(result) {
+  const url=new URL(toSiteUrl(`/test/${state.test.slug}/result/?type=${encodeURIComponent(result.id)}`),location.origin).href;
+  return {title:`${state.test.shortTitle} · ${result.title}`,text:result.shareText,url};
+}
+function onTestShare(outcome,status) {
+  if(!outcome.ok||!['shared','copied'].includes(outcome.method))return;
+  if(outcome.method==='shared'){
+    const key='daily-test-lab.share-count.v1';safeStorage.set(key,(Number(safeStorage.get(key,0))||0)+1);
   }
+  const reward=awardReward({type:'share',slug:`test:${state.test.slug}`,success:true});
+  const text=rewardFeedback(reward,getCurrentLocale());if(text)status.textContent=[status.textContent,text].filter(Boolean).join(' · ');
+}
+async function shareResult(result,status,button) {
+  button.disabled=true;
+  try{const outcome=await shareOrCopy(getTestShareData(result));status.textContent=shareStatusMessage(outcome.method);onTestShare(outcome,status);}
+  finally{button.disabled=false;}
 }
 
 function premiumResultSection(result) {
@@ -243,8 +249,8 @@ function renderResult(result) {
 
   const resultTop = createElement('div', 'result-hero');
   const kicker = createElement('p', 'result-kicker', 'MY TEST RESULT');
-  const emoji = createElement('span', 'result-emoji', result.emoji);
-  emoji.setAttribute('aria-hidden', 'true');
+  const artMarkup=resultCharacterArt(state.test,result);
+  const emoji=characterArt(artMarkup,'dtl-result-art');
   const label = createElement('span', 'result-label', result.label);
   const title = createElement('h1', '', result.title);
   const summary = createElement('p', 'result-summary', result.summary);
@@ -268,14 +274,17 @@ function renderResult(result) {
   retry.href = toSiteUrl(`/test/${state.test.slug}/`);
   const shareStatus = createElement('p', 'share-status');
   shareStatus.setAttribute('aria-live', 'polite');
-  share.addEventListener('click', () => shareResult(result, shareStatus));
+  share.addEventListener('click', () => shareResult(result, shareStatus,share));
   actions.append(share, retry);
 
   const disclaimer = createElement('p', 'test-disclaimer', state.test.disclaimer);
   detail.append(traitsTitle, traits, tipsTitle, tips);
   const premium = premiumResultSection(result);
   if (premium) detail.append(premium);
-  detail.append(actions, shareStatus, disclaimer);
+  const shareData=getTestShareData(result);
+  const rewardNote=createElement('p','dtl-reward-feedback');rewardNote.setAttribute('aria-live','polite');
+  try{const current=JSON.parse(sessionStorage.getItem('dtl.current-result-detail.v1')||'null');if(current?.slug===state.test.slug&&current.resultId===result.id&&Date.now()-current.at<300000&&current.rewardText){rewardNote.textContent=current.rewardText;}}catch{}
+  detail.append(actions,createResultShareTools({data:shareData,image:{title:state.test.shortTitle,result:result.title,summary:result.summary,emoji:result.emoji,artMarkup,url:shareData.url},status:shareStatus,onAction:outcome=>onTestShare(outcome,shareStatus)}),shareStatus,rewardNote,disclaimer);
   screen.append(resultTop, detail);
   replaceApp(screen);
   document.title = `${result.title} · ${state.test.shortTitle} | DAILY TEST LAB`;

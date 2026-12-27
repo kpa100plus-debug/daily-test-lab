@@ -1,0 +1,3 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {dailyPuzzle,puzzleLabels} from '../src/site/assets/js/daily-puzzle.js';
+test('daily puzzle rotates reproducibly and answer appears exactly once',()=>{const ids=new Set;for(let d=0;d<10;d++){const date=new Date(Date.UTC(2026,11,1+d));const p=dailyPuzzle(date);assert.equal(p.id,dailyPuzzle(date).id);assert.equal(p.options.filter(v=>v===p.correct).length,1);assert.equal(p.tiles.at(-1),'?');ids.add(p.id);}assert.equal(ids.size,10);});
+test('question and feedback exist for all 15 locales',()=>{for(const l of ['ko','en','ja','zh-CN','zh-TW','es','fr','de','pt','id','th','vi','hi','ar','ru'])assert.equal(puzzleLabels(l).length,4);});

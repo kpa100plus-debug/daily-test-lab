@@ -842,6 +842,18 @@
       "icon": "🔎",
       "accent": "mint",
       "route": "/game/observation/"
+    },
+    {
+      "id": "logic-path",
+      "category": "미니게임",
+      "title": "길찾기 퍼즐",
+      "description": "벽을 피해서 출발점부터 도착점까지 가장 짧은 길을 찾아보세요.",
+      "duration": "약 1분",
+      "actionLabel": "길 찾기 도전",
+      "note": "오늘의 미로와 최고 기록",
+      "icon": "🧩",
+      "accent": "mint",
+      "route": "/game/logic-path/"
     }
   ]
 }

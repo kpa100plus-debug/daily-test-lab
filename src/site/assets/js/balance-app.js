@@ -1,6 +1,8 @@
 import { premiumUi } from './premium-ui.js?v=20261226-5';
 import { hasPremiumLocale } from './premium-editorial.js?v=20261226-5';
-import { shareOrCopy, buildChoiceShareText, shareStatusMessage } from './share-service.js?v=i18n-20261226-8';
+import { shareOrCopy, buildChoiceShareText, shareStatusMessage, createResultShareTools } from './share-service.js?v=i18n-20261226-8';
+import { awardReward,rewardFeedback } from './reward-service.js';
+import { balanceCharacterArt } from './character-art.js';
 import { getFirebaseServices } from './firebase-client.js?v=qa-host-20261227-1';
 import { loadPublishedBalanceGames } from './content-repository.js?v=content-20261226-6';
 import { getCurrentLocale } from './locale.js?v=i18n-20261226-8';
@@ -64,6 +66,13 @@ function createElement(tagName, className, text) {
   return element;
 }
 
+function characterArt(markup,className){const element=createElement('div',className);element.setAttribute('aria-hidden','true');element.innerHTML=markup;return element;}
+const friendChoiceLabels={ko:'친구의 선택',en:'Friend’s choice',ja:'友達の選択','zh-CN':'好友的选择','zh-TW':'好友的選擇',es:'Elección de tu amigo',fr:'Choix de votre ami',de:'Wahl deines Freundes',pt:'Escolha do seu amigo',id:'Pilihan teman',th:'ตัวเลือกของเพื่อน',vi:'Lựa chọn của bạn bè',hi:'दोस्त की पसंद',ar:'اختيار صديقك',ru:'Выбор друга'};
+function friendChoiceNote(game){
+  const pick=new URLSearchParams(location.search).get('pick');
+  const friend=game.options.find(item=>item.id===pick);if(!friend)return null;
+  const note=createElement('p','premium-scenario',`${friendChoiceLabels[getCurrentLocale()]||friendChoiceLabels.en} · ${friend.emoji} ${friend.label}`);return note;
+}
 function getStoredChoices() {
   return safeStorage.get('daily-test-lab.balance-choices.v1', {});
 }
@@ -185,22 +194,22 @@ function getResultMessage(choice, percentages) {
   return `당신은 ${chosenPercent}%의 소수 취향을 골랐어요.`;
 }
 
-async function shareGame(game, choice, status) {
-  const option = game.options.find((item) => item.id === choice);
-  const shareUrl = new URL(toSiteUrl(`/vote/${game.slug}/`), location.origin).href;
-  const shareData = {
-    title: `${game.title} | DAILY TEST LAB`,
-    text: buildChoiceShareText(game.shareText, option?.shortLabel, getCurrentLocale()),
-    url: shareUrl
-  };
-  const outcome = await shareOrCopy(shareData);
-  status.textContent = shareStatusMessage(outcome.method);
-
-  if (outcome.ok) {
-    const shareCountKey = 'daily-test-lab.share-count.v1';
-    const shareCount = Number(safeStorage.get(shareCountKey, 0)) || 0;
-    safeStorage.set(shareCountKey, shareCount + 1);
-  }
+function getGameShareData(game,choice){
+  const option=game.options.find(item=>item.id===choice);
+  const url=new URL(toSiteUrl(`/vote/${game.slug}/`),location.origin);
+  if(option)url.searchParams.set('pick',option.id);
+  return {title:`${game.title} | DAILY TEST LAB`,text:buildChoiceShareText(game.shareText,option?.shortLabel,getCurrentLocale()),url:url.href};
+}
+function onBalanceShare(game,outcome,status){
+  if(!outcome.ok||!['shared','copied'].includes(outcome.method))return;
+  if(outcome.method==='shared'){const key='daily-test-lab.share-count.v1';safeStorage.set(key,(Number(safeStorage.get(key,0))||0)+1);}
+  const reward=awardReward({type:'share',slug:`balance:${game.slug}`,success:true});
+  const text=rewardFeedback(reward,getCurrentLocale());if(text)status.textContent=[status.textContent,text].filter(Boolean).join(' · ');
+}
+async function shareGame(game,choice,status,button){
+  button.disabled=true;
+  try{const outcome=await shareOrCopy(getGameShareData(game,choice));status.textContent=shareStatusMessage(outcome.method);onBalanceShare(game,outcome,status);}
+  finally{button.disabled=false;}
 }
 
 function renderQuestion(game) {
@@ -224,8 +233,9 @@ function renderQuestion(game) {
     button.type = 'button';
     button.dataset.choice = option.id;
     button.setAttribute('aria-label', `${option.label} 선택`);
+    button.setAttribute('aria-pressed','false');
     button.append(
-      createElement('span', 'balance-choice-emoji', option.emoji),
+      characterArt(balanceCharacterArt(game,option,index),'dtl-balance-choice-art'),
       createElement('strong', '', option.label),
       createElement('small', '', '이것을 선택')
     );
@@ -244,6 +254,7 @@ function renderQuestion(game) {
     scenario.append(createElement('strong', '', premiumUi(lang).scenario), createElement('p', '', game.editorial.scenario));
     screen.append(scenario);
   }
+  const friendNote=friendChoiceNote(game);if(friendNote)screen.append(friendNote);
   screen.append(versus, status);
   app?.replaceChildren(screen);
 }
@@ -304,9 +315,10 @@ function renderResult(game, choice, stats, source = 'local') {
   screen.dataset.screen = 'result';
 
   const hero = createElement('div', `balance-result-hero chosen-${choice}`);
+  const artMarkup=balanceCharacterArt(game,chosenOption,game.options.indexOf(chosenOption));
   hero.append(
     createElement('p', 'balance-result-kicker', 'MY BALANCE PICK'),
-    createElement('span', 'balance-result-emoji', chosenOption.emoji),
+    characterArt(artMarkup,'dtl-result-art'),
     createElement('span', 'balance-result-label', '나의 선택'),
     createElement('h1', '', chosenOption.label),
     createElement('p', 'balance-result-message', source === 'remote' && normalizedStats.total > 1 ? getResultMessage(choice, percentages) : source === 'remote' && normalizedStats.total === 1 ? balanceStatus(1) : balanceStatus(0))
@@ -353,14 +365,17 @@ function renderResult(game, choice, stats, source = 'local') {
   next.href = toSiteUrl(`/vote/${getNextGame().slug}/`);
   const shareStatus = createElement('p', 'share-status');
   shareStatus.setAttribute('aria-live', 'polite');
-  share.addEventListener('click', () => shareGame(game, choice, shareStatus));
+  share.addEventListener('click', () => shareGame(game, choice, shareStatus,share));
   actions.append(share, next);
 
   if (source === 'remote' && normalizedStats.total > 0) detail.append(resultTop, bars);
   detail.append(sourceNote);
+  const friendNote=friendChoiceNote(game);if(friendNote)detail.append(friendNote);
   const discussion = premiumDiscussion(game, choice);
   if (discussion) detail.append(discussion);
-  detail.append(actions, shareStatus);
+  const shareData=getGameShareData(game,choice);
+  detail.append(actions,createResultShareTools({data:shareData,image:{title:game.title,result:chosenOption.label,summary:game.question,emoji:chosenOption.emoji,artMarkup,url:shareData.url},status:shareStatus,onAction:outcome=>onBalanceShare(game,outcome,shareStatus)}), shareStatus);
+  if(state.rewardNote){const note=createElement('p','dtl-reward-feedback',state.rewardNote);note.setAttribute('aria-live','polite');detail.append(note);}
   screen.append(hero, detail);
   app?.replaceChildren(screen);
 }
@@ -371,11 +386,14 @@ async function handleVote(choice) {
   document.querySelectorAll('.balance-choice').forEach((button) => {
     button.disabled = true;
     button.classList.toggle('selected', button.dataset.choice === choice);
+    button.setAttribute('aria-pressed',String(button.dataset.choice===choice));
   });
   const status = document.querySelector('.balance-vote-status');
   if (status) status.textContent = '선택 결과를 집계하고 있어요…';
 
+  const firstChoice=!getStoredChoices()[state.game.slug];
   const localResult = saveLocalVote(state.game.slug, choice);
+  if(firstChoice){const reward=awardReward({type:'balance',slug:state.game.slug});state.rewardNote=rewardFeedback(reward,getCurrentLocale());}
   try {
     const remoteResult = await submitRemoteVote(state.game, localResult.choice);
     cacheRemoteVote(state.game.slug, remoteResult.choice, remoteResult.stats);
@@ -389,16 +407,25 @@ async function handleVote(choice) {
 }
 
 async function restoreVote(choice) {
-  const storedStats = normalizeVoteStats(getLocalStats()[state.game.slug]);
-  const localStats = storedStats.total ? storedStats : applyVote({}, choice);
-  renderResult(state.game, choice, localStats, 'local');
+  const game=state.game;
+  const storedStats=normalizeVoteStats(getLocalStats()[game.slug]);
+  const localStats=storedStats.total ? storedStats : applyVote({},choice);
+  renderResult(game,choice,localStats,'local');
   try {
-    const remoteResult = await submitRemoteVote(state.game, choice);
-    cacheRemoteVote(state.game.slug, remoteResult.choice, remoteResult.stats);
-    renderResult(state.game, remoteResult.choice, remoteResult.stats, 'remote');
-  } catch (error) {
-    console.warn('저장된 투표의 전체 집계 연결 지연:', error.message);
-  }
+    const services=await getFirebaseServices();
+    const {doc,getDoc}=services.firestoreSdk;
+    // Reopening a link or saved choice must never create a vote. A public
+    // aggregate is used only when the user's existing vote can be verified.
+    const user=services.auth.currentUser;
+    if(!user)return;
+    const [voted,stats]=await Promise.all([getDoc(doc(services.db,'votes',`${game.slug}_${user.uid}`)),getDoc(doc(services.db,'balance_games',game.slug))]);
+    if(state.game?.slug!==game.slug||!voted.exists()||!stats.exists())return;
+    const saved=voted.data().choice;
+    if(!game.options.some(option=>option.id===saved))return;
+    const remoteStats=normalizeVoteStats(stats.data());
+    cacheRemoteVote(game.slug,saved,remoteStats);
+    renderResult(state.game,saved,remoteStats,'remote');
+  } catch(error) {console.warn('저장된 투표의 전체 집계 연결 지연:',error.message);}
 }
 
 function createCatalogCard(game) {
@@ -491,7 +518,7 @@ async function loadBalanceGames() {
   try {
     const games=await loadPublishedBalanceGames();
     if(revision!==loadRevision||getCurrentLocale()!==locale)return;
-    state.games=games;loadedLocale=locale;
+    state.games=games;loadedLocale=locale;state.rewardNote='';
     state.game = requestedSlug
       ? state.games.find((game) => game.slug === requestedSlug)
       : selectDailyGame(state.games, todayKey);

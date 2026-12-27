@@ -1,3 +1,4 @@
+import { translateLogicPhrase } from "./logic-path-labels.js";
 // Ordered templates: next number, select, memory tile, completion,
 // wrong choice, sequence preview, sequence result, sequence input.
 export const dynamicGameMessages = {
@@ -24,6 +25,8 @@ const patterns = [
   /^(\d+) \/ (\d+) 입력$/
 ];
 export function translateGameLabel(value, locale) {
+  const logicPhrase=translateLogicPhrase(value,locale);
+  if(logicPhrase!==value)return logicPhrase;
   const templates = dynamicGameMessages[locale];
   if (!templates || typeof value !== 'string') return value;
   for (let i = 0; i < patterns.length; i++) {
