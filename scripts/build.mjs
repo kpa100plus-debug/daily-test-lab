@@ -17,33 +17,35 @@ const scriptDirectory = path.dirname(fileURLToPath(import.meta.url));
 const projectRoot = path.resolve(scriptDirectory, '..');
 const sourceDirectory = path.join(projectRoot, 'src', 'site');
 const contentDirectory = path.join(projectRoot, 'src', 'content');
-const outputDirectory = path.join(projectRoot, 'dist');
-const siteBasePath = (process.env.SITE_BASE_PATH ?? '').replace(/\/$/, '');
+const isolatedQa = process.argv.includes('--isolated-qa');
+const outputDirectory = path.join(projectRoot, isolatedQa ? 'dist-qa' : 'dist');
+const isolatedCsp = "default-src 'self'; script-src 'self' 'unsafe-inline'; connect-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'none'";
+const siteBasePath = isolatedQa ? '' : (process.env.SITE_BASE_PATH ?? '').replace(/\/$/, '');
 const defaultPublicSiteUrl = 'https://dtlabkr.dpdns.org';
-const publicSiteUrl = (process.env.PUBLIC_SITE_URL || defaultPublicSiteUrl)
+const publicSiteUrl = (isolatedQa ? 'https://dtl-fixture.invalid' : (process.env.PUBLIC_SITE_URL || defaultPublicSiteUrl))
   .replace(/\/$/, '');
 const releaseDate = '2026-08-24';
 const editorialDate = '2026-12-26';
 const editorialGuides = JSON.parse(await readFile(path.join(contentDirectory, 'editorial-guides.json'), 'utf8'));
-const firebaseAppCheckSiteKey = /^[A-Za-z0-9_-]{20,}$/.test(
+const firebaseAppCheckSiteKey = !isolatedQa && /^[A-Za-z0-9_-]{20,}$/.test(
   process.env.FIREBASE_APP_CHECK_SITE_KEY ?? ''
 )
   ? process.env.FIREBASE_APP_CHECK_SITE_KEY
   : '';
 
-const googleSiteVerification = /^[A-Za-z0-9_-]{8,}$/.test(process.env.GOOGLE_SITE_VERIFICATION ?? '')
+const googleSiteVerification = !isolatedQa && /^[A-Za-z0-9_-]{8,}$/.test(process.env.GOOGLE_SITE_VERIFICATION ?? '')
   ? process.env.GOOGLE_SITE_VERIFICATION
   : '';
-const googleAnalyticsId = /^G-[A-Z0-9]+$/.test(process.env.GOOGLE_ANALYTICS_ID ?? '')
+const googleAnalyticsId = !isolatedQa && /^G-[A-Z0-9]+$/.test(process.env.GOOGLE_ANALYTICS_ID ?? '')
   ? process.env.GOOGLE_ANALYTICS_ID
   : '';
-const adsenseClientId = /^ca-pub-[0-9]+$/.test(process.env.ADSENSE_CLIENT_ID ?? '')
+const adsenseClientId = !isolatedQa && /^ca-pub-[0-9]+$/.test(process.env.ADSENSE_CLIENT_ID ?? '')
   ? process.env.ADSENSE_CLIENT_ID
   : '';
-const adsensePublisherId = /^pub-[0-9]+$/.test(process.env.ADSENSE_PUBLISHER_ID ?? '')
+const adsensePublisherId = !isolatedQa && /^pub-[0-9]+$/.test(process.env.ADSENSE_PUBLISHER_ID ?? '')
   ? process.env.ADSENSE_PUBLISHER_ID
   : adsenseClientId.replace(/^ca-/, '');
-const readAdSlotId = (name) => /^[0-9]+$/.test(process.env[name] ?? '')
+const readAdSlotId = (name) => !isolatedQa && /^[0-9]+$/.test(process.env[name] ?? '')
   ? process.env[name]
   : '';
 const adsenseSlots = {
@@ -123,6 +125,7 @@ function createPageSchema({ type = 'WebPage', route, title, description }) {
 
 function createIntegrationTags({ ads = true } = {}) {
   const tags = [];
+  if (isolatedQa) return '';
   if (googleSiteVerification) {
     tags.push(`<meta name="google-site-verification" content="${escapeHtml(googleSiteVerification)}">`);
   }
@@ -175,6 +178,7 @@ function injectGlobalEnhancements(html) {
 }
 
 function createSeoHead({ route, title, description, indexable = true, integrations = indexable, ads = true, schemas = [] }) {
+  if (isolatedQa) indexable = false;
   const canonicalUrl = toPublicUrl(route);
   const robots = indexable
     ? 'index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1'
@@ -230,7 +234,7 @@ function replaceSeoHead(html, configuration) {
 function ensureSecurityMeta(html) {
   const securityTags = [
     '<meta name="referrer" content="strict-origin-when-cross-origin">',
-    '<meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests; object-src \'none\'; base-uri \'self\'; form-action \'self\'">'
+    isolatedQa ? `<meta http-equiv="Content-Security-Policy" content="${isolatedCsp}">` : '<meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests; object-src \'none\'; base-uri \'self\'; form-action \'self\'">'
   ].join('\n    ');
   const cleaned = html
     .replace(/\s*<meta\s+name="referrer"[^>]*>/gi, '')
@@ -557,6 +561,17 @@ function createMiniGamePageHtml(game, allGames) {
 await rm(outputDirectory, { recursive: true, force: true });
 await mkdir(outputDirectory, { recursive: true });
 await cp(sourceDirectory, outputDirectory, { recursive: true });
+if (isolatedQa) {
+  await writeFile(path.join(outputDirectory, 'assets', 'js', 'firebase-config.js'),
+    "export const firebaseConfig = Object.freeze({});\nexport const appCheckConfig = Object.freeze({});\nexport function isFirebaseConfigured() { return false; }\nexport function isAppCheckConfigured() { return false; }\n", 'utf8');
+  await writeFile(path.join(outputDirectory, 'assets', 'js', 'runtime-host.js'),
+    "export const LIVE_SERVICE_HOSTS = Object.freeze([]);\nexport function isLiveServiceHost() { return false; }\n", 'utf8');
+  await writeFile(path.join(outputDirectory, '_headers'), `/*\n  Content-Security-Policy: ${isolatedCsp}; frame-ancestors 'none'\n  X-Robots-Tag: noindex, nofollow\n  Cache-Control: no-store\n  X-Content-Type-Options: nosniff\n`, 'utf8');
+  await rm(path.join(outputDirectory, 'ads.txt'), {force: true});
+  for (const entry of await readdir(outputDirectory)) {
+    if (/^google[0-9a-f]+\.html$/i.test(entry)) await rm(path.join(outputDirectory, entry), {force: true});
+  }
+}
 await mkdir(path.join(outputDirectory, 'data'), { recursive: true });
 
 if (firebaseAppCheckSiteKey) {
@@ -754,7 +769,8 @@ for (const entry of htmlEntries) {
   if (!entry.isFile() || !entry.name.endsWith('.html')) continue;
   const htmlPath = path.join(entry.parentPath, entry.name);
   const html = await readFile(htmlPath, 'utf8');
-  const securedHtml = ensureSecurityMeta(injectGlobalEnhancements(injectAdPlacements(html)));
+  let securedHtml = ensureSecurityMeta(injectGlobalEnhancements(injectAdPlacements(html)));
+  if (isolatedQa) securedHtml = securedHtml.replace(/\s*<meta\s+name="robots"[^>]*>/gi, '').replace('</head>', '    <meta name="robots" content="noindex,nofollow">\n  </head>');
   if (securedHtml !== html) await writeFile(htmlPath, securedHtml, 'utf8');
 }
 
@@ -764,7 +780,7 @@ const indexableRoutes = [
   ...publishedBalanceGames.map((game) => `/vote/${game.slug}/`),
   ...publishedMiniGames.map((game) => `/game/${game.slug}/`)
 ];
-const sitemapEntries = indexableRoutes
+const sitemapEntries = (isolatedQa ? [] : indexableRoutes)
   .map((route) => `  <url><loc>${escapeXml(toPublicUrl(route))}</loc><lastmod>${/^\/(test|vote|game)\/[^/]+\/$/.test(route) || route === '/' ? editorialDate : releaseDate}</lastmod></url>`)
   .join('\n');
 await writeFile(
@@ -776,7 +792,7 @@ await writeFile(
 const publicPath = new URL(publicSiteUrl).pathname.replace(/\/$/, '') || '/';
 await writeFile(
   path.join(outputDirectory, 'robots.txt'),
-  `User-agent: *\nAllow: ${publicPath === '/' ? '/' : `${publicPath}/`}\n\nSitemap: ${toPublicUrl('/sitemap.xml')}\n`,
+  isolatedQa ? 'User-agent: *\nDisallow: /\n' : `User-agent: *\nAllow: ${publicPath === '/' ? '/' : `${publicPath}/`}\n\nSitemap: ${toPublicUrl('/sitemap.xml')}\n`,
   'utf8'
 );
 
@@ -814,7 +830,8 @@ await writeFile(
     build: 'step-12-adsense-readiness',
     siteBasePath,
     publicSiteUrl,
-    indexableUrlCount: indexableRoutes.length,
+    indexableUrlCount: isolatedQa ? 0 : indexableRoutes.length,
+    ...(isolatedQa ? { isolatedQa: true } : {}),
     integrations: {
       googleSiteVerification: Boolean(googleSiteVerification),
       googleAnalytics: Boolean(googleAnalyticsId),
@@ -835,4 +852,4 @@ await writeFile(
   'utf8'
 );
 
-console.log('Build complete: dist/');
+console.log(`Build complete: ${isolatedQa ? 'dist-qa/' : 'dist/'}`);

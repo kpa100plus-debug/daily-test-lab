@@ -5,7 +5,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const scriptDirectory = path.dirname(fileURLToPath(import.meta.url));
-const rootDirectory = path.resolve(scriptDirectory, '..', 'dist');
+const isolatedQa = process.argv.includes('--isolated-qa');
+const rootDirectory = path.resolve(scriptDirectory, '..', isolatedQa ? 'dist-qa' : 'dist');
 const port = Number(process.env.PORT || 4173);
 
 const contentTypes = new Map([
@@ -53,6 +54,10 @@ const server = http.createServer(async (request, response) => {
     contentTypes.get(path.extname(filePath)) || 'application/octet-stream'
   );
   response.setHeader('Cache-Control', 'no-store');
+  if (isolatedQa) {
+    response.setHeader('X-Robots-Tag', 'noindex, nofollow');
+    response.setHeader('Content-Security-Policy', "default-src 'self'; script-src 'self' 'unsafe-inline'; connect-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; object-src 'none'; frame-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'none'");
+  }
   createReadStream(filePath).pipe(response);
 });
 

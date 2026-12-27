@@ -56,3 +56,16 @@ npm run scan:secrets
 상세 연결 순서는 [`docs/STEP1_CONNECT.md`](docs/STEP1_CONNECT.md)를 확인합니다.
 
 보안 사고 대응과 복구는 [`docs/SECURITY_RUNBOOK.md`](docs/SECURITY_RUNBOOK.md), App Check는 [`docs/APP_CHECK_MONITORING.md`](docs/APP_CHECK_MONITORING.md), 암호화 백업은 [`docs/BACKUP_RECOVERY.md`](docs/BACKUP_RECOVERY.md)를 확인합니다.
+
+### Isolated local quality verification
+
+Use `npm run qa:build` to build an isolated `dist-qa/` (not production
+`dist/`), or `npm run qa:serve` for local-only QA. The isolated artifact
+never includes a configured Firebase client, live host allowlist, analytics,
+AdSense or indexable pages, even when the shell has production settings.
+The local server binds to loopback and denies external script, network and
+frame connections. Test interactions use local fixture storage; never test
+votes, records, paid ads or member actions through the public production URL.
+Do not deploy or reuse an earlier live-configured copy as a QA fixture.
+`npm run test:qa` checks these safeguards with deliberately configured
+placeholder environment variables.
