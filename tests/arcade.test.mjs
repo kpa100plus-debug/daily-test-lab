@@ -1,0 +1,43 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFile, readdir } from 'node:fs/promises';
+import { arcadeMessages } from '../src/site/assets/js/arcade-locale.js';
+const categories=JSON.parse(await readFile('src/content/arcade.json','utf8'));
+const games=categories.flatMap(c=>c.games);
+test('exact approved game inventory, complete unique titles and bilingual catalog',async()=>{
+ assert.equal(categories.length,10); assert.ok(categories.every(c=>c.games.length===10));
+ assert.equal(games.length,100);assert.equal(new Set(games.map(g=>g.id)).size,100);assert.equal(new Set(games.map(g=>g.title)).size,100);
+ assert.equal(new Set(games.map(g=>g.description)).size,100);
+ assert.deepEqual((await readdir('src/site/arcade/play')).sort(),games.map(g=>g.id+'.html').sort());
+ assert.deepEqual((await readdir('src/site/assets/img/arcade')).sort(),games.map(g=>g.id+'.webp').sort());
+ for(const g of games){
+  const key=g.id.replace('-','');
+  assert.equal(arcadeMessages.ko[key+'title'],g.title);
+  assert.equal(arcadeMessages.en[key+'title'],g.titleEn);
+  assert.equal(arcadeMessages.en[key+'description'],g.descriptionEn);
+ }
+ assert.equal(Object.keys(arcadeMessages).length,15);
+});
+test('SEO pages exactly match approved game routes and embedded games cannot connect to network',async()=>{
+ const base='dist/';
+ const hub=await readFile(base+'arcade/index.html','utf8');
+ assert.equal((hub.match(/class="arcade-card"/g)||[]).length,100);
+ assert.match(hub,/100/);
+ const sitemap=await readFile(base+'sitemap.xml','utf8');
+ const routes=[...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
+ const arcadeRoutes=routes.filter(r=>r.includes('/arcade/'));
+ assert.equal(arcadeRoutes.length,101); assert.equal(new Set(arcadeRoutes).size,101);
+ assert.ok(arcadeRoutes.every(r=>!r.includes('/play/')));
+ for(const g of games){
+  const outer=await readFile(base+'arcade/'+g.id+'/index.html','utf8');
+  const inner=await readFile(base+'arcade/play/'+g.id+'.html','utf8');
+  assert.ok(outer.includes('/arcade/'+g.id+'/'));assert.ok(outer.includes('/arcade/play/'+g.id+'.html'));
+  assert.match(outer,/<meta name="robots" content="index,follow,/);
+  assert.match(inner,/<meta name="robots" content="noindex,nofollow">/);
+  assert.match(inner,/connect-src 'none'/);
+  assert.doesNotMatch(inner,/<script[^>]+src="https?:\/\//i);
+  assert.doesNotMatch(inner,/\b(?:fetch|XMLHttpRequest|WebSocket|EventSource)\s*\(/);
+  assert.ok(inner.includes('dtl100:')&&inner.includes('postMessage'));
+  assert.doesNotMatch(outer,/adsbygoogle|gtag\(/);
+ }
+});

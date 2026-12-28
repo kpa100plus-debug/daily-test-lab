@@ -8,7 +8,7 @@
     "dev": "node scripts/build.mjs && node scripts/dev-server.mjs",
     "build": "node scripts/build.mjs",
     "verify": "node scripts/verify.mjs",
-    "test": "npm run build && npm run verify && npm run test:content && npm run test:backup && node --test tests/locale-negotiation.test.mjs tests/runtime-host.test.mjs && npm run test:qa",
+    "test": "npm run build && npm run verify && npm run test:content && npm run test:backup && node --test tests/locale-negotiation.test.mjs tests/runtime-host.test.mjs && npm run test:qa && node --test tests/arcade.test.mjs",
     "test:content": "node --test tests/content-repository.test.mjs",
     "test:rules": "npm run test:rules:normal && npm run test:rules:lockdown",
     "test:rules:normal": "firebase emulators:exec --only firestore --project daily-test-lab-rules-test \"node --test tests/firestore.rules.test.mjs\"",

@@ -1,3 +1,4 @@
+import {arcadeMessages} from './arcade-locale.js';
 import { translateGameLabel } from './game-labels.js';
 import { observationLocaleEntries } from './observation-locale-entries.js?v=20261226-3';
 export const supportedLocales = ['ko', 'en', 'ja', 'zh-CN', 'zh-TW', 'es', 'fr', 'de', 'pt', 'id', 'th', 'vi', 'hi', 'ar', 'ru'];
@@ -180,6 +181,8 @@ const navigationExtras = {
 };
 const extraKeys=['policyNav','quickNav','viewTests','playGames','myNav','shareShared','shareCopied','shareCancelled','shareManual'];
 for(const locale of supportedLocales) Object.assign(messages[locale], Object.fromEntries(extraKeys.map((key,i)=>[key,navigationExtras[locale][i]])));
+
+for (const locale of supportedLocales) Object.assign(messages[locale],arcadeMessages[locale]||{});
 
 const countryLocales = {
   KR: 'ko', JP: 'ja', CN: 'zh-CN', TW: 'zh-TW', HK: 'zh-TW', MO: 'zh-TW',

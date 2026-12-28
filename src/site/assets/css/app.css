@@ -2191,3 +2191,8 @@ body{min-width:0;max-width:100%}
  .site-header .language-control select{width:61px;max-width:61px;font-size:10px}
  .site-header .header-action{padding:7px 8px;font-size:10px;min-height:40px;max-width:40%;overflow-wrap:normal}
 }
+
+/* Dedicated game arcade launcher. Existing homepage cards remain unchanged. */
+.arcade-home-promo{display:grid;grid-template-columns:1.25fr .75fr;gap:20px;align-items:center;border-radius:20px;background:#0b1f35;color:#fff;border:1px solid #365573;padding:clamp(18px,4vw,38px);margin-bottom:24px;overflow:hidden}
+.arcade-home-promo h2{font-size:clamp(26px,5vw,48px);line-height:1.15;margin:6px 0;color:#a5ff8c}.arcade-home-promo p{margin:6px 0;color:#e0f1ff}.arcade-home-promo p:first-child{font-size:12px;letter-spacing:.1em;font-weight:800}.arcade-home-cta{display:inline-flex;color:#071321;background:#9bff7a;border-radius:9px;min-height:46px;align-items:center;padding:10px 20px;font-weight:900;margin-top:12px}.arcade-home-art{display:grid;grid-template-columns:1fr 1fr;gap:10px;transform:rotate(-5deg);max-width:220px;margin:auto;min-width:0}.arcade-home-art span{display:grid;place-items:center;aspect-ratio:1;border-radius:18%;background:#263b58;color:#97ffb4;font-size:clamp(25px,5vw,52px);line-height:1}.arcade-home-art span:nth-child(2){color:#ffba70}.arcade-home-art span:nth-child(3){color:#d8adff}.arcade-home-art span:nth-child(4){color:#a6e3ff}
+@media(max-width:360px){.arcade-home-promo{grid-template-columns:1fr}.arcade-home-art{display:none}}

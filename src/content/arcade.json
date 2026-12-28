@@ -1,0 +1,802 @@
+[
+  {
+    "category": "순발력",
+    "tagline": "짧고 명확한 손맛 · 반응 기록 도전",
+    "accent": "#77FFBF",
+    "games": [
+      {
+        "id": "game-001",
+        "title": "네온 번개",
+        "description": "초록 신호에 반응 시간 측정",
+        "titleEn": "Neon Flash",
+        "descriptionEn": "Measure your reaction time to a green signal"
+      },
+      {
+        "id": "game-002",
+        "title": "반사 방패",
+        "description": "좌우 신호에 맞춰 방패 방향 전환",
+        "titleEn": "Reflect Guard",
+        "descriptionEn": "Switch your shield left or right to match the signal"
+      },
+      {
+        "id": "game-003",
+        "title": "혜성 피하기",
+        "description": "낙하 장애물 사이로 좌우 회피",
+        "titleEn": "Comet Escape",
+        "descriptionEn": "Move left and right to dodge falling obstacles"
+      },
+      {
+        "id": "game-004",
+        "title": "쌍손 레이스",
+        "description": "양쪽 버튼을 번갈아 일정 속도 유지",
+        "titleEn": "Dual Run",
+        "descriptionEn": "Alternate two buttons at an even pace"
+      },
+      {
+        "id": "game-005",
+        "title": "정지선 챌린지",
+        "description": "움직이는 바늘을 목표 구역에 멈춤",
+        "titleEn": "Precision Stop",
+        "descriptionEn": "Stop a moving needle inside the target zone"
+      },
+      {
+        "id": "game-006",
+        "title": "깜빡! 점프",
+        "description": "빈틈이 나타날 때 점프 타이밍 선택",
+        "titleEn": "Gap Jumper",
+        "descriptionEn": "Jump when an opening appears"
+      },
+      {
+        "id": "game-007",
+        "title": "스피드 스위치",
+        "description": "화살표의 실제 방향을 즉시 탭",
+        "titleEn": "Direction Switch",
+        "descriptionEn": "Tap the actual direction of the arrow"
+      },
+      {
+        "id": "game-008",
+        "title": "과일 캐치",
+        "description": "낙하 과일은 받고 장애물은 피함",
+        "titleEn": "Fruit Drop",
+        "descriptionEn": "Catch falling fruit and avoid obstacles"
+      },
+      {
+        "id": "game-009",
+        "title": "빙글 버튼",
+        "description": "회전하는 목표가 겹칠 순간 탭",
+        "titleEn": "Orbit Match",
+        "descriptionEn": "Tap just as rotating targets overlap"
+      },
+      {
+        "id": "game-010",
+        "title": "터치 스프린트",
+        "description": "나타난 목표를 제한 시간 내 차례로 탭",
+        "titleEn": "Tap Sprint",
+        "descriptionEn": "Tap appearing targets in order before time runs out"
+      }
+    ],
+    "prototype": "네온 번개",
+    "number": 1,
+    "categoryEn": "Reflex"
+  },
+  {
+    "category": "타일 퍼즐",
+    "tagline": "공간을 재배치하는 조작형 두뇌 게임",
+    "accent": "#FFB367",
+    "games": [
+      {
+        "id": "game-011",
+        "title": "컬러 슬라이드",
+        "description": "빈칸 옆 3×3 숫자 타일을 정렬",
+        "titleEn": "Color Slide",
+        "descriptionEn": "Arrange numbers by sliding adjacent 3×3 tiles"
+      },
+      {
+        "id": "game-012",
+        "title": "배관 연금술",
+        "description": "관의 방향을 돌려 물길 연결",
+        "titleEn": "Pipe Alchemy",
+        "descriptionEn": "Rotate pipes to connect a waterway"
+      },
+      {
+        "id": "game-013",
+        "title": "빛의 스위치",
+        "description": "주변 칸을 함께 반전해 모두 점등",
+        "titleEn": "Lights On",
+        "descriptionEn": "Toggle neighboring cells to light them all"
+      },
+      {
+        "id": "game-014",
+        "title": "조각 모자이크",
+        "description": "다양한 모양을 빈 판에 맞춰 채움",
+        "titleEn": "Mosaic Workshop",
+        "descriptionEn": "Fit differently shaped pieces into the board"
+      },
+      {
+        "id": "game-015",
+        "title": "숫자 융합실",
+        "description": "같은 숫자를 합쳐 목표 값 달성",
+        "titleEn": "Number Fusion",
+        "descriptionEn": "Merge equal numbers to reach the target"
+      },
+      {
+        "id": "game-016",
+        "title": "정원의 무늬",
+        "description": "행·열 숫자 힌트로 그림 완성",
+        "titleEn": "Garden Nonogram",
+        "descriptionEn": "Complete a picture from row and column clues"
+      },
+      {
+        "id": "game-017",
+        "title": "행성 복구",
+        "description": "좌우·위아래 행을 밀어 배열 복원",
+        "titleEn": "Planet Recovery",
+        "descriptionEn": "Shift rows and columns to restore the arrangement"
+      },
+      {
+        "id": "game-018",
+        "title": "컬러 교환소",
+        "description": "인접 두 칸을 교환해 색 영역 통합",
+        "titleEn": "Color Exchange",
+        "descriptionEn": "Swap adjacent cells to combine color groups"
+      },
+      {
+        "id": "game-019",
+        "title": "공간 테트라",
+        "description": "회전 가능한 조각으로 빈틈 채움",
+        "titleEn": "Space Tetra",
+        "descriptionEn": "Rotate pieces and fill gaps"
+      },
+      {
+        "id": "game-020",
+        "title": "길찾는 타일",
+        "description": "출발·도착 사이 타일 경로 구성",
+        "titleEn": "Path Builder",
+        "descriptionEn": "Build a tile path between start and finish"
+      }
+    ],
+    "prototype": "컬러 슬라이드",
+    "number": 2,
+    "categoryEn": "Tile Puzzles"
+  },
+  {
+    "category": "기억력",
+    "tagline": "눈앞에서 사라지는 정보와 위치 기록",
+    "accent": "#D1B5FF",
+    "games": [
+      {
+        "id": "game-021",
+        "title": "달빛 기억상자",
+        "description": "6쌍 카드의 위치를 기억해 찾기",
+        "titleEn": "Moonlight Memory Box",
+        "descriptionEn": "Find six matching card pairs from memory"
+      },
+      {
+        "id": "game-022",
+        "title": "숫자 불꽃",
+        "description": "잠깐 나타난 숫자를 순서대로 입력",
+        "titleEn": "Number Sparks",
+        "descriptionEn": "Enter briefly displayed numbers in order"
+      },
+      {
+        "id": "game-023",
+        "title": "사라진 소품",
+        "description": "본 물건 중 무엇이 사라졌는지 선택",
+        "titleEn": "Missing Prop",
+        "descriptionEn": "Identify which displayed object disappeared"
+      },
+      {
+        "id": "game-024",
+        "title": "별자리 지도",
+        "description": "잠깐 그려진 이동 경로를 재현",
+        "titleEn": "Constellation Map",
+        "descriptionEn": "Recreate a briefly displayed route"
+      },
+      {
+        "id": "game-025",
+        "title": "카페 주문장",
+        "description": "여러 손님의 주문 조합을 기억",
+        "titleEn": "Cafe Orders",
+        "descriptionEn": "Remember different customers' order combinations"
+      },
+      {
+        "id": "game-026",
+        "title": "방 안의 기억",
+        "description": "가구 위치를 살펴본 후 복원",
+        "titleEn": "Room Memory",
+        "descriptionEn": "Restore the positions of furniture"
+      },
+      {
+        "id": "game-027",
+        "title": "도형 서랍",
+        "description": "상자마다 숨긴 도형 위치를 기억",
+        "titleEn": "Shape Drawer",
+        "descriptionEn": "Remember the shapes hidden in each box"
+      },
+      {
+        "id": "game-028",
+        "title": "색의 잔상",
+        "description": "표시된 색 조합을 시간 뒤 선택",
+        "titleEn": "Color Afterimage",
+        "descriptionEn": "Select a color combination after a delay"
+      },
+      {
+        "id": "game-029",
+        "title": "기억 우체국",
+        "description": "이름과 물건의 짝을 연결",
+        "titleEn": "Memory Post Office",
+        "descriptionEn": "Match names with objects"
+      },
+      {
+        "id": "game-030",
+        "title": "거꾸로 암호",
+        "description": "본 문자 배열의 역순을 입력",
+        "titleEn": "Reverse Code",
+        "descriptionEn": "Enter the displayed sequence in reverse"
+      }
+    ],
+    "prototype": "달빛 기억상자",
+    "number": 3,
+    "categoryEn": "Memory"
+  },
+  {
+    "category": "관찰력",
+    "tagline": "사소한 단서와 다른 모양을 발견",
+    "accent": "#9CE2AF",
+    "games": [
+      {
+        "id": "game-031",
+        "title": "비밀정원 탐정",
+        "description": "25개 중 다른 실루엣 찾기",
+        "titleEn": "Secret Garden Detective",
+        "descriptionEn": "Find the one different silhouette among 25"
+      },
+      {
+        "id": "game-032",
+        "title": "두 장의 하루",
+        "description": "나란한 이미지의 다른 부분 표시",
+        "titleEn": "Two Moments",
+        "descriptionEn": "Spot differences between side-by-side images"
+      },
+      {
+        "id": "game-033",
+        "title": "숨은 소품집",
+        "description": "장면 속 목록에 있는 물건 발견",
+        "titleEn": "Hidden Props",
+        "descriptionEn": "Find the object hidden in the scene"
+      },
+      {
+        "id": "game-034",
+        "title": "그림자 주인",
+        "description": "실루엣과 대응하는 실물 연결",
+        "titleEn": "Shadow Master",
+        "descriptionEn": "Match a silhouette to its object"
+      },
+      {
+        "id": "game-035",
+        "title": "대칭 수사대",
+        "description": "좌우 무늬 중 어긋난 칸 찾기",
+        "titleEn": "Symmetry Squad",
+        "descriptionEn": "Find the cell breaking a symmetrical pattern"
+      },
+      {
+        "id": "game-036",
+        "title": "작은 풍경",
+        "description": "확대된 조각이 속한 전체 그림 선택",
+        "titleEn": "Little Landscape",
+        "descriptionEn": "Identify the full picture containing a magnified piece"
+      },
+      {
+        "id": "game-037",
+        "title": "색의 경계",
+        "description": "비슷한 색 중 미묘하게 다른 칸 선택",
+        "titleEn": "Color Boundary",
+        "descriptionEn": "Find the subtly different color"
+      },
+      {
+        "id": "game-038",
+        "title": "눈금 탐험",
+        "description": "복잡한 숫자 격자에서 목표 탐색",
+        "titleEn": "Eye for Detail",
+        "descriptionEn": "Find a target in a complex number grid"
+      },
+      {
+        "id": "game-039",
+        "title": "구슬 추적자",
+        "description": "움직이는 구슬 중 처음 지정한 것 추적",
+        "titleEn": "Marble Tracker",
+        "descriptionEn": "Track a specified marble as it moves"
+      },
+      {
+        "id": "game-040",
+        "title": "실종된 점",
+        "description": "두 점 집합에서 하나씩 다른 위치 찾기",
+        "titleEn": "Missing Dot",
+        "descriptionEn": "Locate the one different point in two sets"
+      }
+    ],
+    "prototype": "비밀정원 탐정",
+    "number": 4,
+    "categoryEn": "Observation"
+  },
+  {
+    "category": "한글 단어",
+    "tagline": "한국어를 직접 조합하고 연결하는 재미",
+    "accent": "#FFE187",
+    "games": [
+      {
+        "id": "game-041",
+        "title": "낱말 공방",
+        "description": "힌트에 맞는 글자 조합",
+        "titleEn": "Word Workshop",
+        "descriptionEn": "Combine Korean letters to match the clue"
+      },
+      {
+        "id": "game-042",
+        "title": "초성 신호",
+        "description": "초성 힌트에서 가능한 낱말 찾기",
+        "titleEn": "Initial Signal",
+        "descriptionEn": "Find Korean words from initial-consonant clues"
+      },
+      {
+        "id": "game-043",
+        "title": "한글 미로",
+        "description": "격자 안 글자를 연결해 숨은 단어 발견",
+        "titleEn": "Hangul Maze",
+        "descriptionEn": "Connect Korean letters to discover a hidden word"
+      },
+      {
+        "id": "game-044",
+        "title": "이어말 공작소",
+        "description": "앞 단어의 끝음절로 새 단어 완성",
+        "titleEn": "Word Junction",
+        "descriptionEn": "Create a new Korean word from word endings"
+      },
+      {
+        "id": "game-045",
+        "title": "반대말 다리",
+        "description": "서로 반대되는 의미의 단어 연결",
+        "titleEn": "Opposite Bridge",
+        "descriptionEn": "Match Korean words with opposite meanings"
+      },
+      {
+        "id": "game-046",
+        "title": "비슷한 말 모으기",
+        "description": "유사한 뜻의 낱말을 묶기",
+        "titleEn": "Similar Words",
+        "descriptionEn": "Group Korean words with similar meanings"
+      },
+      {
+        "id": "game-047",
+        "title": "빈칸 우체통",
+        "description": "문장에 어울리는 빠진 낱말 채우기",
+        "titleEn": "Blank Mailbox",
+        "descriptionEn": "Fill in the missing Korean word in a sentence"
+      },
+      {
+        "id": "game-048",
+        "title": "띄어쓰기 공원",
+        "description": "붙은 문장의 올바른 어절 경계 선택",
+        "titleEn": "Space Park",
+        "descriptionEn": "Choose correct spacing in a Korean sentence"
+      },
+      {
+        "id": "game-049",
+        "title": "합성어 조립",
+        "description": "두 낱말을 연결해 의미 있는 합성어 완성",
+        "titleEn": "Compound Assembly",
+        "descriptionEn": "Join two Korean words into a compound"
+      },
+      {
+        "id": "game-050",
+        "title": "음절 탐정",
+        "description": "한 음절만 바꿔 목표 뜻에 도달",
+        "titleEn": "Syllable Detective",
+        "descriptionEn": "Change one Korean syllable to reach the target word"
+      }
+    ],
+    "prototype": "낱말 공방",
+    "number": 5,
+    "categoryEn": "Korean Words"
+  },
+  {
+    "category": "수리·논리",
+    "tagline": "계산보다 규칙과 추론을 발견하는 재미",
+    "accent": "#8DC7FF",
+    "games": [
+      {
+        "id": "game-051",
+        "title": "수열 금고",
+        "description": "수열 규칙을 찾아 다음 값 고르기",
+        "titleEn": "Sequence Vault",
+        "descriptionEn": "Find the next number in a pattern"
+      },
+      {
+        "id": "game-052",
+        "title": "수수께끼 저울",
+        "description": "양쪽 값을 계산해 균형 맞추기",
+        "titleEn": "Riddle Scale",
+        "descriptionEn": "Compute weights to balance the scale"
+      },
+      {
+        "id": "game-053",
+        "title": "숫자 격자실",
+        "description": "행·열에 같은 숫자가 없도록 채우기",
+        "titleEn": "Number Grid Room",
+        "descriptionEn": "Fill numbers to satisfy row and column conditions"
+      },
+      {
+        "id": "game-054",
+        "title": "참과 거짓",
+        "description": "단서의 논리 관계로 정답 후보 제거",
+        "titleEn": "True or False",
+        "descriptionEn": "Eliminate false candidates using logical clues"
+      },
+      {
+        "id": "game-055",
+        "title": "약속 자리표",
+        "description": "조건에 맞추어 사람의 자리 배치",
+        "titleEn": "Appointment Seating",
+        "descriptionEn": "Seat people according to stated conditions"
+      },
+      {
+        "id": "game-056",
+        "title": "조각 분수",
+        "description": "분수 크기와 대응 도형 연결",
+        "titleEn": "Fraction Pieces",
+        "descriptionEn": "Match fractions with their corresponding shapes"
+      },
+      {
+        "id": "game-057",
+        "title": "좌표 보물길",
+        "description": "좌표와 방향 지시를 계산해 이동",
+        "titleEn": "Coordinate Treasure",
+        "descriptionEn": "Calculate coordinate changes to reach the goal"
+      },
+      {
+        "id": "game-058",
+        "title": "장바구니 계산",
+        "description": "예산 안에서 원하는 물건 조합",
+        "titleEn": "Basket Budget",
+        "descriptionEn": "Choose a basket within the budget"
+      },
+      {
+        "id": "game-059",
+        "title": "동전 계산소",
+        "description": "최소한의 동전으로 정확한 합 만들기",
+        "titleEn": "Coin Counter",
+        "descriptionEn": "Make an exact amount using the fewest coins"
+      },
+      {
+        "id": "game-060",
+        "title": "확률 주머니",
+        "description": "조건에 맞는 뽑기 확률 비교",
+        "titleEn": "Probability Pocket",
+        "descriptionEn": "Compare probabilities under the given conditions"
+      }
+    ],
+    "prototype": "수열 금고",
+    "number": 6,
+    "categoryEn": "Math & Logic"
+  },
+  {
+    "category": "물리·조준",
+    "tagline": "각도·힘·마찰을 손으로 실험",
+    "accent": "#F7BF7A",
+    "games": [
+      {
+        "id": "game-061",
+        "title": "별빛 발사대",
+        "description": "각도와 힘으로 별빛 공 탄도 계산",
+        "titleEn": "Starlight Launcher",
+        "descriptionEn": "Calculate angle and force for a projectile"
+      },
+      {
+        "id": "game-062",
+        "title": "벽타는 구슬",
+        "description": "반사 각도로 공을 목표 칸에 보냄",
+        "titleEn": "Bouncing Orb",
+        "descriptionEn": "Use the reflection angle to reach a target"
+      },
+      {
+        "id": "game-063",
+        "title": "중력 낙하장",
+        "description": "낙하 타이밍과 이동판을 맞춤",
+        "titleEn": "Gravity Drop",
+        "descriptionEn": "Match drop timing and moving board"
+      },
+      {
+        "id": "game-064",
+        "title": "자석 미니볼",
+        "description": "자석 위치를 정해 공의 경로 변화",
+        "titleEn": "Magnet Mini Ball",
+        "descriptionEn": "Change the ball path using magnet positions"
+      },
+      {
+        "id": "game-065",
+        "title": "미니 컬링",
+        "description": "미끄러지는 공을 목표 원에 정지",
+        "titleEn": "Mini Curling",
+        "descriptionEn": "Stop a sliding ball in the target area"
+      },
+      {
+        "id": "game-066",
+        "title": "고리 던지기",
+        "description": "거리와 높이에 맞춰 고리를 넣음",
+        "titleEn": "Ring Throw",
+        "descriptionEn": "Adjust distance and height to land a ring"
+      },
+      {
+        "id": "game-067",
+        "title": "종이비행 교실",
+        "description": "기울기와 바람을 조절해 착지",
+        "titleEn": "Paper Flight Class",
+        "descriptionEn": "Adjust tilt and wind to land your plane"
+      },
+      {
+        "id": "game-068",
+        "title": "도르래 균형실",
+        "description": "추 무게와 위치로 플랫폼 균형",
+        "titleEn": "Pulley Balance",
+        "descriptionEn": "Choose weights and positions to balance a platform"
+      },
+      {
+        "id": "game-069",
+        "title": "물방울 수로",
+        "description": "경사를 바꿔 물방울을 컵에 모음",
+        "titleEn": "Droplet Channel",
+        "descriptionEn": "Change slopes to collect droplets"
+      },
+      {
+        "id": "game-070",
+        "title": "미니 파도판",
+        "description": "보드를 기울여 공을 물결 구간 통과",
+        "titleEn": "Mini Park Wave",
+        "descriptionEn": "Tilt the board and guide a ball through an obstacle zone"
+      }
+    ],
+    "prototype": "별빛 발사대",
+    "number": 7,
+    "categoryEn": "Physics & Aim"
+  },
+  {
+    "category": "경로·전략",
+    "tagline": "제한된 자원으로 최선의 선택 만들기",
+    "accent": "#6EDFCF",
+    "games": [
+      {
+        "id": "game-071",
+        "title": "섬의 연결망",
+        "description": "에너지 안에서 보급품을 수집",
+        "titleEn": "Island Network",
+        "descriptionEn": "Collect supplies within an energy limit"
+      },
+      {
+        "id": "game-072",
+        "title": "빛나는 도시길",
+        "description": "정해진 도로를 써서 물류 연결",
+        "titleEn": "Shining Road",
+        "descriptionEn": "Connect transport routes using a limited road grid"
+      },
+      {
+        "id": "game-073",
+        "title": "정원 계획가",
+        "description": "공간과 자원으로 꽃 구역 배치",
+        "titleEn": "Garden Planner",
+        "descriptionEn": "Place zones within space and resource constraints"
+      },
+      {
+        "id": "game-074",
+        "title": "동물 쉼터",
+        "description": "예산 안에서 필요한 쉼터를 배치",
+        "titleEn": "Animal Shelter",
+        "descriptionEn": "Plan shelter locations within a budget"
+      },
+      {
+        "id": "game-075",
+        "title": "기차 관제소",
+        "description": "열차 도착 시간을 조정해 충돌 방지",
+        "titleEn": "Train Control",
+        "descriptionEn": "Adjust train arrival times to prevent collisions"
+      },
+      {
+        "id": "game-076",
+        "title": "강 건너기",
+        "description": "한정된 교량으로 이동 경로 확보",
+        "titleEn": "River Crossing",
+        "descriptionEn": "Secure routes using limited bridges"
+      },
+      {
+        "id": "game-077",
+        "title": "작은 발전소",
+        "description": "한정 블록으로 건물에 전력 연결",
+        "titleEn": "Little Power Plant",
+        "descriptionEn": "Connect buildings using limited blocks"
+      },
+      {
+        "id": "game-078",
+        "title": "시장 배달팀",
+        "description": "주문 순서를 정해 배달 거리 절약",
+        "titleEn": "Market Delivery Team",
+        "descriptionEn": "Optimize order sequence and delivery routes"
+      },
+      {
+        "id": "game-079",
+        "title": "물길의 마을",
+        "description": "한정 물 자원을 여러 구역에 배분",
+        "titleEn": "Waterway Village",
+        "descriptionEn": "Distribute limited water across regions"
+      },
+      {
+        "id": "game-080",
+        "title": "소풍 가방",
+        "description": "제한 용량에서 필요한 물건 선택",
+        "titleEn": "Picnic Bag",
+        "descriptionEn": "Select essential items within limited capacity"
+      }
+    ],
+    "prototype": "섬의 연결망",
+    "number": 8,
+    "categoryEn": "Route & Strategy"
+  },
+  {
+    "category": "미로·모험",
+    "tagline": "탐색하고 발견하는 작은 이야기",
+    "accent": "#C1ADFF",
+    "games": [
+      {
+        "id": "game-081",
+        "title": "미로 탐험대",
+        "description": "방향키로 보석 수집 후 출구 찾기",
+        "titleEn": "Maze Expedition",
+        "descriptionEn": "Use directions to collect gems and reach the exit"
+      },
+      {
+        "id": "game-082",
+        "title": "열쇠 도서관",
+        "description": "열쇠 순서를 찾아 닫힌 문 통과",
+        "titleEn": "Key Library",
+        "descriptionEn": "Find keys in the right order to unlock doors"
+      },
+      {
+        "id": "game-083",
+        "title": "옥상 점프길",
+        "description": "짧은 점프로 연속 발판을 이동",
+        "titleEn": "Roof Jump Path",
+        "descriptionEn": "Move across platforms using short jumps"
+      },
+      {
+        "id": "game-084",
+        "title": "고요한 박물관",
+        "description": "관찰자의 시야를 피해 목적지 도달",
+        "titleEn": "Quiet Museum",
+        "descriptionEn": "Avoid the guards' view and reach the destination"
+      },
+      {
+        "id": "game-085",
+        "title": "숨은 레버",
+        "description": "스위치 조합으로 장애물 제거",
+        "titleEn": "Hidden Lever",
+        "descriptionEn": "Remove obstacles using switch combinations"
+      },
+      {
+        "id": "game-086",
+        "title": "숲속 선택길",
+        "description": "선택에 따라 다른 도착점 탐색",
+        "titleEn": "Forest Choice",
+        "descriptionEn": "Choose routes to reach different destinations"
+      },
+      {
+        "id": "game-087",
+        "title": "등불의 회랑",
+        "description": "밝혀진 짧은 구간만 보고 미로 이동",
+        "titleEn": "Lantern Corridor",
+        "descriptionEn": "Navigate using glimpses of revealed space"
+      },
+      {
+        "id": "game-088",
+        "title": "움직이는 벽",
+        "description": "변하는 통로에서 이동 시점 결정",
+        "titleEn": "Moving Wall",
+        "descriptionEn": "Choose when to cross a changing maze"
+      },
+      {
+        "id": "game-089",
+        "title": "구름 포털",
+        "description": "연결된 포털을 활용해 출구 찾기",
+        "titleEn": "Cloud Portal",
+        "descriptionEn": "Use connected portals to find the exit"
+      },
+      {
+        "id": "game-090",
+        "title": "나침반 섬",
+        "description": "지도 단서와 방향으로 보물 찾기",
+        "titleEn": "Compass Island",
+        "descriptionEn": "Search for treasure using map hints and directions"
+      }
+    ],
+    "prototype": "미로 탐험대",
+    "number": 9,
+    "categoryEn": "Maze & Adventure"
+  },
+  {
+    "category": "패턴·시각 리듬",
+    "tagline": "시각적 규칙과 박자 감각 · 무음 선택",
+    "accent": "#FF90B4",
+    "games": [
+      {
+        "id": "game-091",
+        "title": "빛의 코드",
+        "description": "켜진 빛의 순서를 그대로 재현",
+        "titleEn": "Light Code",
+        "descriptionEn": "Recreate a sequence of flashing lights"
+      },
+      {
+        "id": "game-092",
+        "title": "진동 없는 박자",
+        "description": "시각 신호가 기준선에 올 때 탭",
+        "titleEn": "Silent Beat",
+        "descriptionEn": "Tap when a visual signal crosses the marker"
+      },
+      {
+        "id": "game-093",
+        "title": "픽셀 거울",
+        "description": "왼쪽 무늬를 좌우 대칭으로 복제",
+        "titleEn": "Pixel Mirror",
+        "descriptionEn": "Copy a pattern using horizontal symmetry"
+      },
+      {
+        "id": "game-094",
+        "title": "리본 웨이브",
+        "description": "곡선의 흐름을 손가락으로 추적",
+        "titleEn": "Ribbon Wave",
+        "descriptionEn": "Trace a curve with your finger"
+      },
+      {
+        "id": "game-095",
+        "title": "컬러 루프",
+        "description": "반복 색 패턴에서 다음 칸 선택",
+        "titleEn": "Color Loop",
+        "descriptionEn": "Choose colors missing in the repeating pattern"
+      },
+      {
+        "id": "game-096",
+        "title": "박자 조각",
+        "description": "길이가 다른 블록을 박자 간격에 맞춤",
+        "titleEn": "Beat Pieces",
+        "descriptionEn": "Match different-length blocks to rhythmic intervals"
+      },
+      {
+        "id": "game-097",
+        "title": "두 빛의 리듬",
+        "description": "양쪽에서 오는 다른 시각 신호 대응",
+        "titleEn": "Two-Light Rhythm",
+        "descriptionEn": "Respond to signals approaching from both sides"
+      },
+      {
+        "id": "game-098",
+        "title": "회전 도형",
+        "description": "규칙에 따라 다음 회전 모양 고르기",
+        "titleEn": "Rotating Shape",
+        "descriptionEn": "Choose the next rotated shape"
+      },
+      {
+        "id": "game-099",
+        "title": "비트 격자",
+        "description": "시간 격자에 시각 패턴을 재배치",
+        "titleEn": "Beat Grid",
+        "descriptionEn": "Rearrange a visual pattern on a time grid"
+      },
+      {
+        "id": "game-100",
+        "title": "빛띠 합성",
+        "description": "투명 색띠를 겹쳐 목표 무늬 완성",
+        "titleEn": "Light Coordination",
+        "descriptionEn": "Match overlapping colored lights to a target pattern"
+      }
+    ],
+    "prototype": "빛의 코드",
+    "number": 10,
+    "categoryEn": "Patterns & Visual Rhythm"
+  }
+]

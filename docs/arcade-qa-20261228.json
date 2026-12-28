@@ -1,0 +1,906 @@
+{
+  "baseline": "c0480957a5b5956f61f63282272192e0a4e458e4",
+  "scope": "Isolated source and browser QA. No production traffic, ad interaction, or real-user activity.",
+  "catalog": [
+    {
+      "id": "game-001",
+      "title": "네온 번개",
+      "browserTest": "passed",
+      "score": 537,
+      "scope": "positive score, reset, persistent best",
+      "sourceSHA256": "9caba06ceda08bb563e98c3e1ed45002a69ff163deb488b043112b93a811c1d3",
+      "previewSHA256": "6a0f964ba291abd4b0045f21d335352d92347f2c5c56dd2f977d8bcb7f8ff2ad"
+    },
+    {
+      "id": "game-002",
+      "title": "반사 방패",
+      "browserTest": "passed",
+      "score": 100,
+      "scope": "positive score, reset, persistent best",
+      "sourceSHA256": "a2461100ff120a03c444474b9f48ea805d28ec91565564bbac93c09e426ed7a9",
+      "previewSHA256": "4fb337b507021a6563361059df09ca51c05d64b6ac79df2c0c1e0ae793520204"
+    },
+    {
+      "id": "game-003",
+      "title": "혜성 피하기",
+      "browserTest": "passed",
+      "score": 100,
+      "scope": "positive score, reset, persistent best",
+      "sourceSHA256": "577515f35265796487cfa8609a9566f0b5482e1404f780eb72b6908e11c3e79d",
+      "previewSHA256": "06401078450de24e615bec48793c7dc100e8a0f268bd1b2d53ac4ed42fba47c2"
+    },
+    {
+      "id": "game-004",
+      "title": "쌍손 레이스",
+      "browserTest": "passed",
+      "score": 100,
+      "scope": "positive score, reset, persistent best",
+      "sourceSHA256": "67ba28e5893b2d87c9dda76ee259f840f94fdece8d98082140f8dce174df8079",
+      "previewSHA256": "2a17b54d396a078d63fc62342eb835d09dae7216e025f465ba985eee06c3e606"
+    },
+    {
+      "id": "game-005",
+      "title": "정지선 챌린지",
+      "browserTest": "passed",
+      "score": 100,
+      "scope": "positive score, reset, persistent best",
+      "sourceSHA256": "b9f085091d0084173529249b5fb2dca6a96c15d61d036536b4fe62c8b86cae6d",
+      "previewSHA256": "d9ad7eb36e0c089776eb6afbdcc629a147b1084c0d137954f7a15bbba0366491"
+    },
+    {
+      "id": "game-006",
+      "title": "깜빡! 점프",
+      "browserTest": "passed",
+      "score": 100,
+      "scope": "positive score, reset, persistent best",
+      "sourceSHA256": "0dac89f52fc6297f289a5cb19289fa1b29c2beb720b6380b164d961486048f26",
+      "previewSHA256": "c52b2fb1d06863a3f74950d276d9de846c44d0d02d04970c957b621ba2f387b8"
+    },
+    {
+      "id": "game-007",
+      "title": "스피드 스위치",
+      "browserTest": "passed",
+      "score": 100,
+      "scope": "positive score, reset, persistent best",
+      "sourceSHA256": "b7c08332b71e1900289a7bb1a436cb13ecc9bc711e1ca1150901e0be4fd7d07e",
+      "previewSHA256": "f17cdc71ae71254e9914ca716d239054dd4a905a3262377eb348041ce1434dbc"
+    },
+    {
+      "id": "game-008",
+      "title": "과일 캐치",
+      "browserTest": "passed",
+      "score": 100,
+      "scope": "positive score, reset, persistent best",
+      "sourceSHA256": "d946c0c43a5cf08b727582baaeba55f2af473d3096ac16f6241053eebba15200",
+      "previewSHA256": "eacc5f059307d6b1bc6a0742d2ed1da666f8faa731b88301870d9190613e844d"
+    },
+    {
+      "id": "game-009",
+      "title": "빙글 버튼",
+      "browserTest": "passed",
+      "score": 100,
+      "scope": "positive score, reset, persistent best",
+      "sourceSHA256": "de54aae84f7a48cbbfee1d6d5a52741346fedbb867a7101d0d845bb81151ad41",
+      "previewSHA256": "d8ea41b07a53767f42ce5acd8eb39c539a6337039cedfd749403fe39959656c5"
+    },
+    {
+      "id": "game-010",
+      "title": "터치 스프린트",
+      "browserTest": "passed",
+      "score": 100,
+      "scope": "positive score, reset, persistent best",
+      "sourceSHA256": "24305a898c2d43fcca02d65061541bc35462dfe3e8798e52a67631cf20b2a3ca",
+      "previewSHA256": "cc914a31910d9b43a49515931e5c2886e2ee9f5c17ccc7f1af206e6fa333c254"
+    },
+    {
+      "id": "game-011",
+      "title": "컬러 슬라이드",
+      "browserTest": "passed",
+      "score": 20,
+      "scope": "positive score, reset, persistent best",
+      "sourceSHA256": "84710a462a0f672dbe67864d445f8376768573c091845ba917c07ab9d93edee0",
+      "previewSHA256": "4b68657686b7b00ef9f439bbe12253d266e8c7d4b79b5cb9942442c161ff44cd"
+    },
+    {
+      "id": "game-012",
+      "title": "배관 연금술",
+      "browserTest": "passed",
+      "score": 10,
+      "scope": "positive score, reset, persistent best",
+      "sourceSHA256": "be446fdd8484829d04f68fd817580f0e916f4c0100847f88e7810fc756a18280",
+      "previewSHA256": "0ac1c2d1f2cea1c1d3363e1bd49fa64e8f0a0925e40190afd5f693e6dc42654d"
+    },
+    {
+      "id": "game-013",
+      "title": "빛의 스위치",
+      "browserTest": "passed",
+      "score": 10,
+      "scope": "positive score, reset, persistent best",
+      "sourceSHA256": "da22a59881696aab4cc16d8b8542e28afef8956d4e91db62b500908c6b8d9b02",
+      "previewSHA256": "f713358c599f0c698f80c6b682f4599452608bca147f8a0659813b3150499703"
+    },
+    {
+      "id": "game-014",
+      "title": "조각 모자이크",
+      "browserTest": "passed",
+      "score": 100,
+      "scope": "positive score, reset, persistent best",
+      "sourceSHA256": "7b3f15dc8eedd861907b77b7f518eb949f4002eeef6ec8d5681edd4b0e70c4de",
+      "previewSHA256": "62c33f46e0c251c3c01811203e966584eb438519c483c896bd833f77c09a62e4"
+    },
+    {
+      "id": "game-015",
+      "title": "숫자 융합실",
+      "browserTest": "passed",
+      "score": 28,
+      "scope": "positive score, reset, persistent best",
+      "sourceSHA256": "808d0d02322fbc5bb2c0a9eacba7820c75b970d59e10efbe1e8fa43539faee95",
+      "previewSHA256": "afad2d63ed8488315ef225c00ab41c2754b457f1276b6c156385a1a2ac06f2bf"
+    },
+    {
+      "id": "game-016",
+      "title": "정원의 무늬",
+      "browserTest": "passed",
+      "score": 5,
+      "scope": "positive score, reset, persistent best",
+      "sourceSHA256": "53882bdca023a337c999885a111ac96ec82482e662578f8240ff7b4faf189de0",
+      "previewSHA256": "b4227f3cf5996d339079963c146e39cb6524bb425a72d3511e5b2d847d4bb472"
+    },
+    {
+      "id": "game-017",
+      "title": "행성 복구",
+      "browserTest": "passed",
+      "score": 20,
+      "scope": "positive score, reset, persistent best",
+      "sourceSHA256": "f4d213f9e134fcafbe72ff3aac57e886e8c2abed9beac017923fc65479a54ce2",
+      "previewSHA256": "262284047b98f429be1e34720824916e7dba558f80b19e765c8c9f98c0a71dcb"
+    },
+    {
+      "id": "game-018",
+      "title": "컬러 교환소",
+      "browserTest": "passed",
+      "score": 20,
+      "scope": "positive score, reset, persistent best",
+      "sourceSHA256": "ce4938c5e6cd1bfc158b27aaf6fca3b25a02fc5cb5b34ee28c2dd118c1f2e3ff",
+      "previewSHA256": "e87f2bbae54e8ea27f0121f424a84a3e078f84652a04fc9983bec9181e19b3ba"
+    },
+    {
+      "id": "game-019",
+      "title": "공간 테트라",
+      "browserTest": "passed",
+      "score": 100,
+      "scope": "positive score, reset, persistent best",
+      "sourceSHA256": "587fcbdc9e18c03ddc0a7e6e637619f0d63d9e6add2a0fd0329862b0f5441cce",
+      "previewSHA256": "f660614e8b7f214c0c93362d747bb37680d9873623e5fb6038aaa7b88b10a2f5"
+    },
+    {
+      "id": "game-020",
+      "title": "길찾는 타일",
+      "browserTest": "passed",
+      "score": 10,
+      "scope": "positive score, reset, persistent best",
+      "sourceSHA256": "5c916ffb984264ce45770e8bd15e0d2fcc733d3ee1a069b8a87f268282c03d43",
+      "previewSHA256": "1b3c4c8ac713ffa13b8f746e9621a5fe2096a6fa88c7f636f700cc1780f0484b"
+    },
+    {
+      "id": "game-021",
+      "title": "달빛 기억상자",
+      "browserTest": "passed",
+      "score": 600,
+      "scope": "full game rounds, reset, persistent best",
+      "sourceSHA256": "a082282fb1f504da53d78546e02e3195ace091c7d04a89b8f7051c0d941ee0eb",
+      "previewSHA256": "d4ac3963472d165064e8460504acd780129bab5170bff456fa20f955a2068e37"
+    },
+    {
+      "id": "game-022",
+      "title": "숫자 불꽃",
+      "browserTest": "passed",
+      "score": 500,
+      "scope": "full game rounds, reset, persistent best",
+      "sourceSHA256": "2d96dbe08a04e30cba644f35e991b8f544ad61728dcafd3781e0c905a5ef273f",
+      "previewSHA256": "fb1da03ebfe81a78abf346feb318f5d91b9664dda93a917347f22a3f7dbc3ee0"
+    },
+    {
+      "id": "game-023",
+      "title": "사라진 소품",
+      "browserTest": "passed",
+      "score": 500,
+      "scope": "full game rounds, reset, persistent best",
+      "sourceSHA256": "13fbc100232acc3e488dbc1197f42ac9c9356d0173deec57e8a020742e08ef30",
+      "previewSHA256": "db1fad477d7fc87a2e146d61f0275355fe382d4311827db7db803dec2e8b8f0c"
+    },
+    {
+      "id": "game-024",
+      "title": "별자리 지도",
+      "browserTest": "passed",
+      "score": 500,
+      "scope": "full game rounds, reset, persistent best",
+      "sourceSHA256": "64ce074f5ffafa669d123b5af046366f1c6e5cb3b7c2fb9953ed6869c530619e",
+      "previewSHA256": "1de157ce02c69bb55f7d39e43e7cf5685bcea038920a0353e5049df0200ddbe4"
+    },
+    {
+      "id": "game-025",
+      "title": "카페 주문장",
+      "browserTest": "passed",
+      "score": 500,
+      "scope": "full game rounds, reset, persistent best",
+      "sourceSHA256": "404e6d29ea04f637fcda2af59ad95b4606cdb01801f15e01e3f60e6c67b7aaa7",
+      "previewSHA256": "c34aa55e7aa48fa6d299c5408084cc24aad873b132ad4bfa2cec6513e95512d5"
+    },
+    {
+      "id": "game-026",
+      "title": "방 안의 기억",
+      "browserTest": "passed",
+      "score": 500,
+      "scope": "full game rounds, reset, persistent best",
+      "sourceSHA256": "50a018c535a4dcf79dc1df37e7da63cf24dcbfaaf5ca3f5423c6323a7e2cac9f",
+      "previewSHA256": "b1e1a7417abaf2e768dbeac1c35d63fa06dc2388b58e7e26849a879a79b6f5c2"
+    },
+    {
+      "id": "game-027",
+      "title": "도형 서랍",
+      "browserTest": "passed",
+      "score": 500,
+      "scope": "full game rounds, reset, persistent best",
+      "sourceSHA256": "2fed8b8b51e507be42555ea97c37069886af4940a2b5f5bf5a7c085e4997e82e",
+      "previewSHA256": "695b982fb59d49f9073d5402d04ed06732e940e9bf3d4eb5eede1a6f81c356f1"
+    },
+    {
+      "id": "game-028",
+      "title": "색의 잔상",
+      "browserTest": "passed",
+      "score": 500,
+      "scope": "full game rounds, reset, persistent best",
+      "sourceSHA256": "62e04a7d61a0b13d358fa7f4fffa144e2ca5cfcb250a71ed7dcb970f55f4d0ec",
+      "previewSHA256": "1dc5fa5e2a09a1522667674839589cf97f1c28e39f5c637e398470d0e6360e37"
+    },
+    {
+      "id": "game-029",
+      "title": "기억 우체국",
+      "browserTest": "passed",
+      "score": 500,
+      "scope": "full game rounds, reset, persistent best",
+      "sourceSHA256": "730b0a90e3696f58c9fada9cc263cfd316f60556944e55786b688e152f691259",
+      "previewSHA256": "6a405b35c94a585bae1724315f4723831ace930cdb4f881e2e87180531123232"
+    },
+    {
+      "id": "game-030",
+      "title": "거꾸로 암호",
+      "browserTest": "passed",
+      "score": 500,
+      "scope": "full game rounds, reset, persistent best",
+      "sourceSHA256": "274471af4ccff67ed7cf2de8f459cb2771a9c220b6213a66df536bd13a839783",
+      "previewSHA256": "d96ae560fc2bc3d89b61a09428af5c5bb36ee5ef18692acd753960a506b51b01"
+    },
+    {
+      "id": "game-031",
+      "title": "비밀정원 탐정",
+      "browserTest": "passed",
+      "score": 500,
+      "scope": "full game rounds, reset, persistent best",
+      "sourceSHA256": "cd49a1e5a96543ce55ce46b391fc3dea08369bef41d3005d802ed58956a6ed5c",
+      "previewSHA256": "5b154e3172bf98c7943d51045e34e56f969621df142e5597e6c966cd518eefd2"
+    },
+    {
+      "id": "game-032",
+      "title": "두 장의 하루",
+      "browserTest": "passed",
+      "score": 500,
+      "scope": "full game rounds, reset, persistent best",
+      "sourceSHA256": "12ad8a0a72fda79d7e69b0bc92b0ed474dbe15f302a12f4c89beff627f13ec05",
+      "previewSHA256": "b33e4606b29e8e0fb363a1f335aa1a7e2d406dbf25c320ddc99a0282087def3e"
+    },
+    {
+      "id": "game-033",
+      "title": "숨은 소품집",
+      "browserTest": "passed",
+      "score": 500,
+      "scope": "full game rounds, reset, persistent best",
+      "sourceSHA256": "b5cb7bb89c74615c6ff2b25433c5f90b69e8eedd336980b3f151062332a4ff8f",
+      "previewSHA256": "cf143036ee1d6fc56acc06e298fc04ce21fc1e27ddfff790eb5f45d8b1892079"
+    },
+    {
+      "id": "game-034",
+      "title": "그림자 주인",
+      "browserTest": "passed",
+      "score": 500,
+      "scope": "full game rounds, reset, persistent best",
+      "sourceSHA256": "d4c7f912b6fa767191c7ef8cddfedcd2d1e423842be2b810097f503116b40f83",
+      "previewSHA256": "0d2405910b6d0170f75652ca3067f9512f244827018ba77e28ae3d1142d01595"
+    },
+    {
+      "id": "game-035",
+      "title": "대칭 수사대",
+      "browserTest": "passed",
+      "score": 500,
+      "scope": "full game rounds, reset, persistent best",
+      "sourceSHA256": "680beb503422800d6b302b41b8483fdd13dc5e60225d221433bc2984e6370b74",
+      "previewSHA256": "cd6d7e780b4a1c514e6bdc502a594bb40296f27cbdb958abbcc04b4f291f50a7"
+    },
+    {
+      "id": "game-036",
+      "title": "작은 풍경",
+      "browserTest": "passed",
+      "score": 500,
+      "scope": "full game rounds, reset, persistent best",
+      "sourceSHA256": "46aa843d1c74cbba3f3ee545defea01ba1e8576c7e2c466cd55e4bf1e03731eb",
+      "previewSHA256": "9af753a06738327906d8a005e8fd236d1504a93bd31c350d5d5bdeaf8cbf579e"
+    },
+    {
+      "id": "game-037",
+      "title": "색의 경계",
+      "browserTest": "passed",
+      "score": 500,
+      "scope": "full game rounds, reset, persistent best",
+      "sourceSHA256": "fceaf25c7edfd21330da0fe4994d5905c26e9c343475ba1bf5a4bbfefbd85759",
+      "previewSHA256": "01c65b5c6bee12c697264fc6d2747f3d56787c628aa2795f9ea601958a4dc1e1"
+    },
+    {
+      "id": "game-038",
+      "title": "눈금 탐험",
+      "browserTest": "passed",
+      "score": 500,
+      "scope": "full game rounds, reset, persistent best",
+      "sourceSHA256": "842af6149c3b8611e0cee40d6536cbc121a993a191624ce7c980b6581efdff70",
+      "previewSHA256": "27f851ec80dd5b22418bf9f3ad086dad77b2c6afc6c11eac32e6c6f616a00498"
+    },
+    {
+      "id": "game-039",
+      "title": "구슬 추적자",
+      "browserTest": "passed",
+      "score": 500,
+      "scope": "full game rounds, reset, persistent best",
+      "sourceSHA256": "8f296a355730258e8fb46cdd2830c35ece56348a271ed4b675f965c9be4dc7d8",
+      "previewSHA256": "46f552d54cbd32832bf45fc713e044fd5270e84ecd5c0769356ed850513ce76a"
+    },
+    {
+      "id": "game-040",
+      "title": "실종된 점",
+      "browserTest": "passed",
+      "score": 500,
+      "scope": "full game rounds, reset, persistent best",
+      "sourceSHA256": "ff04a1f4326f437da16c63255d4633343bc3de40c61f5ab2b7584de19d9bd4bd",
+      "previewSHA256": "e86c9051c052dcdd50e1d1e4b9295c98cfaf209a678b61e455931a462219d5ac"
+    },
+    {
+      "id": "game-041",
+      "title": "낱말 공방",
+      "browserTest": "passed",
+      "score": 500,
+      "scope": "five rounds complete, reset and persistent best",
+      "sourceSHA256": "c81663d1b5d8eaee592362ac8dd9a272f622354935096293743d4f0cb5fa7d09",
+      "previewSHA256": "dcc1db1c9cf8a1f5957f5f8c96f2a7fb387d6788b649c4e97dbbf48a47864e74"
+    },
+    {
+      "id": "game-042",
+      "title": "초성 신호",
+      "browserTest": "passed",
+      "score": 500,
+      "scope": "five rounds complete, reset and persistent best",
+      "sourceSHA256": "959ac320be00957cb5067076ed4f9e240a1655938424fe98bfa1c7098a0b6192",
+      "previewSHA256": "4dfeb41040b180f26061f48577a1b1376bb5aabedfb8e292de39dd8dd8971d18"
+    },
+    {
+      "id": "game-043",
+      "title": "한글 미로",
+      "browserTest": "passed",
+      "score": 500,
+      "scope": "five rounds complete, reset and persistent best",
+      "sourceSHA256": "29f36c9c095c058bc7255a2dc4632e3d1f4e6d0b2785853e00ee926942ccc472",
+      "previewSHA256": "bed246d1c217c6ab367e1aae946ff4b21d27cb3988c36a49c2665fe7cf0beb24"
+    },
+    {
+      "id": "game-044",
+      "title": "이어말 공작소",
+      "browserTest": "passed",
+      "score": 500,
+      "scope": "five rounds complete, reset and persistent best",
+      "sourceSHA256": "07be2cac77e9b2b53d52a99e7448dc23851468c7579e29469d10a88665fd6ec5",
+      "previewSHA256": "ef2537fec77aeb66aa317ad52b6efd2044489ba7c8d48a23cdf3aeb54e97fcfe"
+    },
+    {
+      "id": "game-045",
+      "title": "반대말 다리",
+      "browserTest": "passed",
+      "score": 500,
+      "scope": "five rounds complete, reset and persistent best",
+      "sourceSHA256": "35e373d8b4ee3cde32ebe7871515869b8f220505e9e5f2112198a4574d03e285",
+      "previewSHA256": "a705d7afa7a5e059a1dfb002feac0e0a5b774e66ad632d4a6d038b8971145f30"
+    },
+    {
+      "id": "game-046",
+      "title": "비슷한 말 모으기",
+      "browserTest": "passed",
+      "score": 500,
+      "scope": "five rounds complete, reset and persistent best",
+      "sourceSHA256": "180a882f2bb0df9bc4506f295bc5669b5571bdc07b04b79bec5d05583243f176",
+      "previewSHA256": "e6229028c35873af5d189a7dde676abc696d9a71e32c65910ff0fbe4c70711bd"
+    },
+    {
+      "id": "game-047",
+      "title": "빈칸 우체통",
+      "browserTest": "passed",
+      "score": 500,
+      "scope": "five rounds complete, reset and persistent best",
+      "sourceSHA256": "9cdf447d4c22a3ee93d4052343aaaaf610621e9276fc2f0d9022d6da9a289f2d",
+      "previewSHA256": "372e11661cc2d43ef52ef35931269d72274c1816f3972acbbb9d0bba63a972ae"
+    },
+    {
+      "id": "game-048",
+      "title": "띄어쓰기 공원",
+      "browserTest": "passed",
+      "score": 500,
+      "scope": "five rounds complete, reset and persistent best",
+      "sourceSHA256": "663aeba88b80c72d4c236f8a502b989512be035695eb7f4e2cf1427c4fd1401f",
+      "previewSHA256": "be2c99915d9682fe4c7eafc170cf7dd57705c380d0f6002ae61c8cae19462bc0"
+    },
+    {
+      "id": "game-049",
+      "title": "합성어 조립",
+      "browserTest": "passed",
+      "score": 500,
+      "scope": "five rounds complete, reset and persistent best",
+      "sourceSHA256": "723de72a2068e35cc4f5f1cd18b0bd0597a13f9bd5c1a0771360eb0379b25eef",
+      "previewSHA256": "03adc29829fa7348b4f2747dcc000e73a55d0206e7add775f9cbb19979cbceaa"
+    },
+    {
+      "id": "game-050",
+      "title": "음절 탐정",
+      "browserTest": "passed",
+      "score": 500,
+      "scope": "five rounds complete, reset and persistent best",
+      "sourceSHA256": "27ea336970d2ba549bb941511456903947ed79cfa742863698d004764eb469d8",
+      "previewSHA256": "bd6e03fa67f0d33d81996f0f2ffb88dbbdb51b6c66ca330d357cfbc1d98176ef"
+    },
+    {
+      "id": "game-051",
+      "title": "수열 금고",
+      "browserTest": "passed",
+      "score": 500,
+      "scope": "five rounds complete, reset and persistent best",
+      "sourceSHA256": "a64ec80f32a1dd3b8b05f84cb620c7684b414feefd15f6418694770c7a6b43e5",
+      "previewSHA256": "99ac853252853f53ebfaf8cbd367ae98da1ddddc24d142807802d1c795ead157"
+    },
+    {
+      "id": "game-052",
+      "title": "수수께끼 저울",
+      "browserTest": "passed",
+      "score": 500,
+      "scope": "five rounds complete, reset and persistent best",
+      "sourceSHA256": "5955fc9f024cf7a8b218935aca38b7618add2c27076c3c8bae0eee16d1e86d53",
+      "previewSHA256": "7b82c9184c0be83f76fac563e8d0eb9f62446685f68b7c04c88de81b6776f182"
+    },
+    {
+      "id": "game-053",
+      "title": "숫자 격자실",
+      "browserTest": "passed",
+      "score": 500,
+      "scope": "five rounds complete, reset and persistent best",
+      "sourceSHA256": "e83a2140f201fb1d63b5b2aa8b236afbd7e56e8c6178e8bdcb2d2a7b116f500d",
+      "previewSHA256": "e572cf586fca71a30085d3d372f33442f87650f06f32db0c3f8edf7362fba389"
+    },
+    {
+      "id": "game-054",
+      "title": "참과 거짓",
+      "browserTest": "passed",
+      "score": 500,
+      "scope": "five rounds complete, reset and persistent best",
+      "sourceSHA256": "89c76910adcbf81e2a0468dea142aa47bf349ec8c731739b517cee7cea643905",
+      "previewSHA256": "b48e67aa3022a1a3348b193cb356296231c2497b908916d733c254a959716557"
+    },
+    {
+      "id": "game-055",
+      "title": "약속 자리표",
+      "browserTest": "passed",
+      "score": 500,
+      "scope": "five rounds complete, reset and persistent best",
+      "sourceSHA256": "91a4fea0f9a1ee561d4731f717e4a685ecbf124149a8baa51a540c6d69071e79",
+      "previewSHA256": "905fcd23b5c4208ef5574908a6d9af3428c3f2f7a01d2f947728fb13b6cab625"
+    },
+    {
+      "id": "game-056",
+      "title": "조각 분수",
+      "browserTest": "passed",
+      "score": 500,
+      "scope": "five rounds complete, reset and persistent best",
+      "sourceSHA256": "6c1c8a35853f467ab5a4e7a5cb51fcc9909411fef54f02cb8c2d5741299dde2e",
+      "previewSHA256": "ef528c4dba777864a1600805abc34b76ed66036b261388093cbb46d36dc86885"
+    },
+    {
+      "id": "game-057",
+      "title": "좌표 보물길",
+      "browserTest": "passed",
+      "score": 500,
+      "scope": "five rounds complete, reset and persistent best",
+      "sourceSHA256": "c41df89dbece062f1b78ee3c66dc7d23b1f6ab4dea3a5b468d35ab54af717e4c",
+      "previewSHA256": "9eb53d15c32a4e3d1cd42dbad88582353ee2b2965aea7061863738c37ab07d73"
+    },
+    {
+      "id": "game-058",
+      "title": "장바구니 계산",
+      "browserTest": "passed",
+      "score": 500,
+      "scope": "five rounds complete, reset and persistent best",
+      "sourceSHA256": "222e67d25606ae2623cfeb36a36c34abfaf415bf384ccdc71075722859c3ad57",
+      "previewSHA256": "6a137f2924e29d262025d431206df0677e3dfcdc484ebc41256a304d78268e0a"
+    },
+    {
+      "id": "game-059",
+      "title": "동전 계산소",
+      "browserTest": "passed",
+      "score": 500,
+      "scope": "five rounds complete, reset and persistent best",
+      "sourceSHA256": "dd82999eca1708c924b1eb67ce368136b7bda991f2924584fd444b5001c82f41",
+      "previewSHA256": "d929c6b73c5aa9d89c7ab68c5fcfd3fff8170b49822c0e476b48ceb64dee07ff"
+    },
+    {
+      "id": "game-060",
+      "title": "확률 주머니",
+      "browserTest": "passed",
+      "score": 500,
+      "scope": "five rounds complete, reset and persistent best",
+      "sourceSHA256": "81b5455b56bd89ca1289b67831c58eb300ea30849efae7c967fa93233d077f3e",
+      "previewSHA256": "f0bcaae5c58174ee25215fca740f0f0d6c993fbf0416041b557388a2cb3231fe"
+    },
+    {
+      "id": "game-061",
+      "title": "별빛 발사대",
+      "browserTest": "passed",
+      "score": 112,
+      "scope": "two stages complete, reset and persistent best",
+      "sourceSHA256": "537e61e9a987024145fcfde7737c0a8918fe9ea0fadbcd33b65e209663cc65f2",
+      "previewSHA256": "4114c63e4c7e67ecb39f9fabfd7e1c76b1639ddc9a51337ba61518d26422a8d0"
+    },
+    {
+      "id": "game-062",
+      "title": "벽타는 구슬",
+      "browserTest": "passed",
+      "score": 115,
+      "scope": "two stages complete, reset and persistent best",
+      "sourceSHA256": "c444abd936951e5a9676aa8eabdcdd1d3366c263598b286fc7a9a7b0881f8a3f",
+      "previewSHA256": "928a384d4c5ea4c36b8e6ff367904d13f59b44275ac03746e224eba2f1bba06d"
+    },
+    {
+      "id": "game-063",
+      "title": "중력 낙하장",
+      "browserTest": "passed",
+      "score": 115,
+      "scope": "two stages complete, reset and persistent best",
+      "sourceSHA256": "0a72ac89beba21d59e76bccd164e34a9de10a893820068a3ca900bc82e8f52a7",
+      "previewSHA256": "ab43da93d06c175d22ac6eb0a02bf948aa670f9d4c8ef7d9296571382aac1b67"
+    },
+    {
+      "id": "game-064",
+      "title": "자석 미니볼",
+      "browserTest": "passed",
+      "score": 110,
+      "scope": "two stages complete, reset and persistent best",
+      "sourceSHA256": "17d47acf44c11bb938a06db7ed75ed7c50a0abb5bd93d084cf255a1cd4180e67",
+      "previewSHA256": "4be2dcecb0e1d7f783fe65bb319506dc4757532553c763fa379e06060f6a2dce"
+    },
+    {
+      "id": "game-065",
+      "title": "미니 컬링",
+      "browserTest": "passed",
+      "score": 125,
+      "scope": "two stages complete, reset and persistent best",
+      "sourceSHA256": "36c8ce73ceaf622fddc9b8dd7d999363bc8be28d02c3624b7935ddb8a4d28ae6",
+      "previewSHA256": "a9fe3c3a0a6b0f8c27140f806df657cd5211902592c92ab08f1baea95f16b0fd"
+    },
+    {
+      "id": "game-066",
+      "title": "고리 던지기",
+      "browserTest": "passed",
+      "score": 112,
+      "scope": "two stages complete, reset and persistent best",
+      "sourceSHA256": "c152b072e859b1dbbc27a435d70826a237055a8972eb329af4aa619cd4919673",
+      "previewSHA256": "a82ab5c61032a243f6e04ff5dc0a55997ad8d6e19958e24f2d388f74a5e26b93"
+    },
+    {
+      "id": "game-067",
+      "title": "종이비행 교실",
+      "browserTest": "passed",
+      "score": 120,
+      "scope": "two stages complete, reset and persistent best",
+      "sourceSHA256": "3fcdcb59da8f798f79026e6797abcb3d48313565048b284e124ef249fad9f3d9",
+      "previewSHA256": "6977bd094eb2e8363068e7f4cb2d27c06e46d9a20b8c37003da0079fd9b7e098"
+    },
+    {
+      "id": "game-068",
+      "title": "도르래 균형실",
+      "browserTest": "passed",
+      "score": 120,
+      "scope": "two stages complete, reset and persistent best",
+      "sourceSHA256": "87ad9ec764e1b1cd2d623d2abcb344bb88fbb6ec264a85883b6e2e44a5bda66d",
+      "previewSHA256": "3a958430adbff1a7f4445acbdd31cdf9ed454298bdbf82a563bc5cc8309e9f3b"
+    },
+    {
+      "id": "game-069",
+      "title": "물방울 수로",
+      "browserTest": "passed",
+      "score": 117,
+      "scope": "two stages complete, reset and persistent best",
+      "sourceSHA256": "50fd1527aaa91b4b6ee105d5afa8cd5f9f7556f23bf2ffab8b041ea30cf0e78f",
+      "previewSHA256": "525fd2923603369a12d7ebfa08a085d696637c44c0824326659cda9542395a43"
+    },
+    {
+      "id": "game-070",
+      "title": "미니 파도판",
+      "browserTest": "passed",
+      "score": 117,
+      "scope": "two stages complete, reset and persistent best",
+      "sourceSHA256": "14d7080b79f578db6f1eb997a51773e83587909b55c47c89787fb42eb711ef54",
+      "previewSHA256": "fd3f650ddadaa96210010300fdb49516e2094dccc5724d89ea618d662b06c334"
+    },
+    {
+      "id": "game-071",
+      "title": "섬의 연결망",
+      "browserTest": "passed",
+      "score": 112,
+      "scope": "two stages complete, reset and persistent best",
+      "sourceSHA256": "78aee806251951b4f60a437051d19230205c5cfc62a10592a02c261fd85a34c0",
+      "previewSHA256": "b7dea5a11f5dbc8b097b66c7e5f72e68acc51cc1b615e51f601c93a3c374fa10"
+    },
+    {
+      "id": "game-072",
+      "title": "빛나는 도시길",
+      "browserTest": "passed",
+      "score": 100,
+      "scope": "two stages complete, reset and persistent best",
+      "sourceSHA256": "35445992386da8e0bef3d19ad4d089e6c30a4cb5fe2bd4b64ec96fee7a4c71ae",
+      "previewSHA256": "8c111970733aadf96081a4d71dc2911235c40871b18e9cc1e33392e9faf831a3"
+    },
+    {
+      "id": "game-073",
+      "title": "정원 계획가",
+      "browserTest": "passed",
+      "score": 108,
+      "scope": "two stages complete, reset and persistent best",
+      "sourceSHA256": "767796508fdd97de15f2ce20d6ececbd280ef3b457c66f1df47b8b3130e980bf",
+      "previewSHA256": "c7af728a1bb8dbc29bf39f4fcab483c42ed345f3d331663c79183d6a0196bf51"
+    },
+    {
+      "id": "game-074",
+      "title": "동물 쉼터",
+      "browserTest": "passed",
+      "score": 105,
+      "scope": "two stages complete, reset and persistent best",
+      "sourceSHA256": "da813c3259520ca22d7f805a3b3f07e9cc070ad645f053fd43e06c36d61a5fdd",
+      "previewSHA256": "f02ec0d4af0b61bb40202d56047c7447d85d71f6bfcf70d440791ae8a966db22"
+    },
+    {
+      "id": "game-075",
+      "title": "기차 관제소",
+      "browserTest": "passed",
+      "score": 118,
+      "scope": "two stages complete, reset and persistent best",
+      "sourceSHA256": "a3abc103f638fe594e74b63c64f76a94d079d6971111704bc3668c8730d80f9d",
+      "previewSHA256": "149b4c30abab36130c1c0439a1cb45a2644e7885f81287a78009912227fc411c"
+    },
+    {
+      "id": "game-076",
+      "title": "강 건너기",
+      "browserTest": "passed",
+      "score": 100,
+      "scope": "two stages complete, reset and persistent best",
+      "sourceSHA256": "f3cd2ca593883dd88e2c1cde7e7aaaa697d3f2757a2dce7d72248024d6cda98b",
+      "previewSHA256": "8fc1f5f54007e28dcb74b70f8fc827b12db93aa5cbb2705deebbadf06afe0b3a"
+    },
+    {
+      "id": "game-077",
+      "title": "작은 발전소",
+      "browserTest": "passed",
+      "score": 100,
+      "scope": "two stages complete, reset and persistent best",
+      "sourceSHA256": "9edebb4ed5a219878417de310ff05be96a5629e10929b8eed53361f42ad4147f",
+      "previewSHA256": "588966c4e3bbc38d4710dbb9a5f1bd12be76c593d7e995f707f74bdd7b5e56e9"
+    },
+    {
+      "id": "game-078",
+      "title": "시장 배달팀",
+      "browserTest": "passed",
+      "score": 112,
+      "scope": "two stages complete, reset and persistent best",
+      "sourceSHA256": "08db4b2a9cb5a5eb4127702f0929a95497a0eb86ce0834d3fc174d07e8c9b858",
+      "previewSHA256": "52faadd0bd08e65536cf8a33957cf81b427d9e2e569d8366c94677ec53ccbdb4"
+    },
+    {
+      "id": "game-079",
+      "title": "물길의 마을",
+      "browserTest": "passed",
+      "score": 130,
+      "scope": "two stages complete, reset and persistent best",
+      "sourceSHA256": "8c5dcf3d5051be0906c5fefe2f9997017586914fb0fdf7b8051ea65db92eae45",
+      "previewSHA256": "11af9b5bd0caac35256d84fd5a241531538b5ca9eb97bd8e17f2c2cc61bbfa61"
+    },
+    {
+      "id": "game-080",
+      "title": "소풍 가방",
+      "browserTest": "passed",
+      "score": 117,
+      "scope": "two stages complete, reset and persistent best",
+      "sourceSHA256": "50fffa1af3fd53f43f7b4ecb531bbb9ab2010bbb9f690ee8d8e28009b4f0c8ea",
+      "previewSHA256": "82822d706fb900218f9dbea411a92711e775fe0ee2e34e0628b2143c9f5b2160"
+    },
+    {
+      "id": "game-081",
+      "title": "미로 탐험대",
+      "browserTest": "passed",
+      "score": 552,
+      "scope": "challenge complete, reset and persistent best",
+      "sourceSHA256": "48c9bf98000b3d5a5969f82fe0dfb7695d74968dc9b474e7d114a69c7ba58396",
+      "previewSHA256": "4f36766c2b6b446d5c25e8380a6d2ec863f10e2472b7044118067bb2203bb64c"
+    },
+    {
+      "id": "game-082",
+      "title": "열쇠 도서관",
+      "browserTest": "passed",
+      "score": 670,
+      "scope": "challenge complete, reset and persistent best",
+      "sourceSHA256": "6279d5fa9e221a89a5e46c1fef4ff93b971fd4078a9c0d35882615d8464ec562",
+      "previewSHA256": "47fd4ed48ad3ced0df912b72134e25bed087b7ee993aa533f4f9dd0e40bd5b59"
+    },
+    {
+      "id": "game-083",
+      "title": "옥상 점프길",
+      "browserTest": "passed",
+      "score": 444,
+      "scope": "challenge complete, reset and persistent best",
+      "sourceSHA256": "6541f2efd2dcbbb1dd43a68e76eed1a7f556b4538d8a25674179f9b33a23109b",
+      "previewSHA256": "379aa73b22feb8be390d4667d959550e361ae1320d31cbe31e55e5e7fb7af0a6"
+    },
+    {
+      "id": "game-084",
+      "title": "고요한 박물관",
+      "browserTest": "passed",
+      "score": 564,
+      "scope": "challenge complete, reset and persistent best",
+      "sourceSHA256": "39b0b63489b55f9e25e814f40e2b38c7618110257c604cd05530139209e63fab",
+      "previewSHA256": "113f27a8272f935d016679ae86e4dc8e2e7fa43a0e565182c76e0cee47fd215e"
+    },
+    {
+      "id": "game-085",
+      "title": "숨은 레버",
+      "browserTest": "passed",
+      "score": 586,
+      "scope": "challenge complete, reset and persistent best",
+      "sourceSHA256": "5c57e5a1b7d01059fc2b0c3554f8cc779a2d282cfae1aa6fcf4bc95f27f18297",
+      "previewSHA256": "6c5af7713eff8b8143d8bd114f9868ba9a0f1f98d5eda321534934c65db61ebc"
+    },
+    {
+      "id": "game-086",
+      "title": "숲속 선택길",
+      "browserTest": "passed",
+      "score": 500,
+      "scope": "challenge complete, reset and persistent best",
+      "sourceSHA256": "1e9c35f7e4b0a5ff7390e28b9a817639149390d5bcc8e63ef0bcea9ea6ea3442",
+      "previewSHA256": "0cdc025848f8bd3ddadf0d6b16408f5c8ba7baa2c450f831a5d0f22634794885"
+    },
+    {
+      "id": "game-087",
+      "title": "등불의 회랑",
+      "browserTest": "passed",
+      "score": 636,
+      "scope": "challenge complete, reset and persistent best",
+      "sourceSHA256": "104c1b879dda5d77eca6e76d90d14c5553cb9fa98a7c83a9ca6caa8bd84e696a",
+      "previewSHA256": "dfc7d80d36b86b31a60c53fcd4fe711c27e6f140a2723b52f9071e7df8f84b1e"
+    },
+    {
+      "id": "game-088",
+      "title": "움직이는 벽",
+      "browserTest": "passed",
+      "score": 652,
+      "scope": "challenge complete, reset and persistent best",
+      "sourceSHA256": "e18ea9c7c7677251718f9884ebea29e4c111a70da84ebd93ed3c79fcb11a92b7",
+      "previewSHA256": "0f2ad1a6a07ac6db370dbb968e674bfe8f6be3e1cc6602e9c9a4f777a41ed691"
+    },
+    {
+      "id": "game-089",
+      "title": "구름 포털",
+      "browserTest": "passed",
+      "score": 668,
+      "scope": "challenge complete, reset and persistent best",
+      "sourceSHA256": "49820855dc19f29c3fb0ec0547d4de655cb58efe2ea6f11f83cbb1e06d1956fa",
+      "previewSHA256": "bbb8353117aa9c3c9e16b7199b4fe3481aaa4f9504961daf3f2727578a0ab4cd"
+    },
+    {
+      "id": "game-090",
+      "title": "나침반 섬",
+      "browserTest": "passed",
+      "score": 500,
+      "scope": "challenge complete, reset and persistent best",
+      "sourceSHA256": "81ab24858e0e6f3cef81c8550bf99b9fca092e5ef175ab8aa3098e5d67fca1dd",
+      "previewSHA256": "17fa2c8617b3af981005defe19d3f0d8f0c408489190b2ace9e4e42269e4a9e8"
+    },
+    {
+      "id": "game-091",
+      "title": "빛의 코드",
+      "browserTest": "passed",
+      "score": 525,
+      "scope": "challenge complete, reset and persistent best",
+      "sourceSHA256": "b05a337eebff52cf173e50e59166669d536e3d3ff1861202fd6a256857fb7a2e",
+      "previewSHA256": "74316527e1cc0bc74b85e269cdf325bac440572982e5d419a28d3fe6650b6c7e"
+    },
+    {
+      "id": "game-092",
+      "title": "진동 없는 박자",
+      "browserTest": "passed",
+      "score": 400,
+      "scope": "challenge complete, reset and persistent best",
+      "sourceSHA256": "cac278b0abd8db560002b8c7843c28644579190d0da1df6b20ea32deffa324b6",
+      "previewSHA256": "bc228e381b86af7c0d69503d3f61a5c9d02c67225f1e0bcea7f38d3042d0f81a"
+    },
+    {
+      "id": "game-093",
+      "title": "픽셀 거울",
+      "browserTest": "passed",
+      "score": 240,
+      "scope": "challenge complete, reset and persistent best",
+      "sourceSHA256": "53fea66fe2967fbed8e598480a653f79fc191cea47260484cda14f5ff5c1b9e9",
+      "previewSHA256": "ba663ee97f4f42f684448fdf343c27f0d751a72b1b80fa392d14f280fb4c3bd8"
+    },
+    {
+      "id": "game-094",
+      "title": "리본 웨이브",
+      "browserTest": "passed",
+      "score": 525,
+      "scope": "challenge complete, reset and persistent best",
+      "sourceSHA256": "cc6bb893cac22c68e14cc36cbff7df4ba830cbc585568e6868e17c5a160850d4",
+      "previewSHA256": "76ba7e865e9b9c66760a66d5562448bc2f183f132c68d7a74e75ecb05e0f1482"
+    },
+    {
+      "id": "game-095",
+      "title": "컬러 루프",
+      "browserTest": "passed",
+      "score": 500,
+      "scope": "challenge complete, reset and persistent best",
+      "sourceSHA256": "a8f2ccfd0b38b79bdacf22667e64cfc965780a7691d1f182d241e0eec718ce71",
+      "previewSHA256": "f6490f5e59fd0ebac4c7f5bb7e6d76ea5631b43070100d987bbf1c93d492e29a"
+    },
+    {
+      "id": "game-096",
+      "title": "박자 조각",
+      "browserTest": "passed",
+      "score": 450,
+      "scope": "challenge complete, reset and persistent best",
+      "sourceSHA256": "27ab0a7e5163c66a3de0efbaa3ad813eb89d2a6b901356ddb505dcbfb2f45348",
+      "previewSHA256": "71898325ced199d0c214db6c784b060c64e7643463a4a62bd8087a336198da6a"
+    },
+    {
+      "id": "game-097",
+      "title": "두 빛의 리듬",
+      "browserTest": "passed",
+      "score": 400,
+      "scope": "challenge complete, reset and persistent best",
+      "sourceSHA256": "0badf88cf7e120e66f9a79344b2d45ea84d602ce3f75ed4e24159e45cb5560a4",
+      "previewSHA256": "84e1ff32e25d3b224465162f6b5ac325f0df4486340f4464bc0ab0071c2af0c9"
+    },
+    {
+      "id": "game-098",
+      "title": "회전 도형",
+      "browserTest": "passed",
+      "score": 600,
+      "scope": "challenge complete, reset and persistent best",
+      "sourceSHA256": "e8dd9e9eaba81ebd00e31b971bd6c298610de808f2baf1f98376173ddcd37fb2",
+      "previewSHA256": "249ce789a0526d43fc8920e697731bbb75bc9024d35da0fd09eb6d938e19e4dc"
+    },
+    {
+      "id": "game-099",
+      "title": "비트 격자",
+      "browserTest": "passed",
+      "score": 610,
+      "scope": "challenge complete, reset and persistent best",
+      "sourceSHA256": "667a3528c404b71a950427611bd85e188d476b815c45781f17c2fa13e8f8e04c",
+      "previewSHA256": "8279d6514e14b1efd2d1144ecaf76782247815a5558f2c1a42c64d298f21461b"
+    },
+    {
+      "id": "game-100",
+      "title": "빛띠 합성",
+      "browserTest": "passed",
+      "score": 400,
+      "scope": "challenge complete, reset and persistent best",
+      "sourceSHA256": "bd294dcb51de96b76b67f3d84fa590a399f5105d50d114b093fc009ac9a4db00",
+      "previewSHA256": "5f633fcb28bf8a151f1df63e46c1516d233895a069905ec5fd468126e8acb7a0"
+    }
+  ]
+}

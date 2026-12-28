@@ -9,6 +9,7 @@ import {
   createTestSlotSlugs
 } from '../src/site/assets/js/content-admin-engine.js';
 
+import { inspectArcade, renderArcadeHomepage, writeArcade } from './arcade-build.mjs';
 import { LIVE_SERVICE_HOSTS } from '../src/site/assets/js/runtime-host.js';
 
 const liveHostCondition = `${JSON.stringify(LIVE_SERVICE_HOSTS)}.includes(window.location.hostname)`;
@@ -19,13 +20,14 @@ const sourceDirectory = path.join(projectRoot, 'src', 'site');
 const contentDirectory = path.join(projectRoot, 'src', 'content');
 const isolatedQa = process.argv.includes('--isolated-qa');
 const outputDirectory = path.join(projectRoot, isolatedQa ? 'dist-qa' : 'dist');
-const isolatedCsp = "default-src 'self'; script-src 'self' 'unsafe-inline'; connect-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'none'";
+const isolatedCsp = "default-src 'self'; script-src 'self' 'unsafe-inline'; connect-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; object-src 'none'; frame-src 'self'; base-uri 'self'; form-action 'none'";
 const siteBasePath = isolatedQa ? '' : (process.env.SITE_BASE_PATH ?? '').replace(/\/$/, '');
 const defaultPublicSiteUrl = 'https://dtlabkr.dpdns.org';
 const publicSiteUrl = (isolatedQa ? 'https://dtl-fixture.invalid' : (process.env.PUBLIC_SITE_URL || defaultPublicSiteUrl))
   .replace(/\/$/, '');
 const releaseDate = '2026-08-24';
 const editorialDate = '2026-12-26';
+const arcade = await inspectArcade(contentDirectory, sourceDirectory);
 const editorialGuides = JSON.parse(await readFile(path.join(contentDirectory, 'editorial-guides.json'), 'utf8'));
 const firebaseAppCheckSiteKey = !isolatedQa && /^[A-Za-z0-9_-]{20,}$/.test(
   process.env.FIREBASE_APP_CHECK_SITE_KEY ?? ''
@@ -587,7 +589,7 @@ if (isolatedQa) {
     "export const firebaseConfig = Object.freeze({});\nexport const appCheckConfig = Object.freeze({});\nexport function isFirebaseConfigured() { return false; }\nexport function isAppCheckConfigured() { return false; }\n", 'utf8');
   await writeFile(path.join(outputDirectory, 'assets', 'js', 'runtime-host.js'),
     "export const LIVE_SERVICE_HOSTS = Object.freeze([]);\nexport function isLiveServiceHost() { return false; }\n", 'utf8');
-  await writeFile(path.join(outputDirectory, '_headers'), `/*\n  Content-Security-Policy: ${isolatedCsp}; frame-ancestors 'none'\n  X-Robots-Tag: noindex, nofollow\n  Cache-Control: no-store\n  X-Content-Type-Options: nosniff\n`, 'utf8');
+  await writeFile(path.join(outputDirectory, '_headers'), `/*\n  Content-Security-Policy: ${isolatedCsp}; frame-ancestors 'self'\n  X-Robots-Tag: noindex, nofollow\n  Cache-Control: no-store\n  X-Content-Type-Options: nosniff\n`, 'utf8');
   await rm(path.join(outputDirectory, 'ads.txt'), {force: true});
   for (const entry of await readdir(outputDirectory)) {
     if (/^google[0-9a-f]+\.html$/i.test(entry)) await rm(path.join(outputDirectory, entry), {force: true});
@@ -781,6 +783,26 @@ for (const game of miniGames.filter((item) => item.status === 'published')) {
   );
 }
 
+const arcadeRoutes = await writeArcade({
+  outputDirectory,...arcade,
+  seoFor: (route,title,description,game) => createSeoHead({
+    route,title,description,integrations:false,ads:false,
+    schemas:[publisherSchema,websiteSchema,
+      createPageSchema({type:game?'WebPage':'CollectionPage',route,title,description}),
+      createBreadcrumbSchema([{name:'홈',route:'/'},{name:'게임 아케이드',route:'/arcade/'},...(game?[{name:game.title,route}]:[])]),
+      ...(game?[{'@type':'VideoGame',name:game.title,description,url:toPublicUrl(route),inLanguage:'ko-KR',gamePlatform:'Web browser',genre:game.category,isAccessibleForFree:true,publisher:{'@id':publisherSchema['@id']}}]:[])
+    ]
+  })
+});
+if(arcade.games.length){
+  for(const file of ['index.html','game/index.html']){
+    const full=path.join(outputDirectory,file);
+    let html=await readFile(full,'utf8');
+    html=html.replace(/(<main\b[^>]*>)/, (_, opening)=>opening+renderArcadeHomepage(arcade.games));
+    await writeFile(full,html);
+  }
+}
+
 const htmlEntries = await readdir(outputDirectory, {
   recursive: true,
   withFileTypes: true
@@ -790,7 +812,14 @@ for (const entry of htmlEntries) {
   if (!entry.isFile() || !entry.name.endsWith('.html')) continue;
   const htmlPath = path.join(entry.parentPath, entry.name);
   const html = await readFile(htmlPath, 'utf8');
-  let securedHtml = ensureSecurityMeta(injectGlobalEnhancements(injectAdPlacements(html)));
+  const relative = path.relative(outputDirectory, htmlPath).replaceAll(path.sep,'/');
+  const embeddedGame = /^arcade\/play\/game-\d{3}\.html$/.test(relative);
+  const normalizedGame = embeddedGame && !/<head\b/i.test(html) ? html.replace(/(<html\b[^>]*>)/i,'$1<head>').replace(/(<body\b[^>]*>)/i,'</head>$1') : html;
+  let securedHtml = ensureSecurityMeta(embeddedGame ? normalizedGame : injectGlobalEnhancements(injectAdPlacements(html)));
+  if(embeddedGame){
+    const gameCsp = "default-src 'self'; script-src 'self' 'unsafe-inline'; connect-src 'none'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'";
+    securedHtml=securedHtml.replace(/\s*<meta\s+name="robots"[^>]*>/gi,'').replace(/\s*<meta\s+http-equiv="Content-Security-Policy"[^>]*>/gi,'').replace(/<head\b[^>]*>/i, '$&<meta name="robots" content="noindex,nofollow"><meta http-equiv="Content-Security-Policy" content="'+gameCsp+'">').replace('</head>', '<style>html,body,main{min-height:0!important;}html,body{height:auto!important;}</style></head>');
+  }
   if (isolatedQa) securedHtml = securedHtml.replace(/\s*<meta\s+name="robots"[^>]*>/gi, '').replace('</head>', '    <meta name="robots" content="noindex,nofollow">\n  </head>');
   if (securedHtml !== html) await writeFile(htmlPath, securedHtml, 'utf8');
 }
@@ -799,10 +828,11 @@ const indexableRoutes = [
   ...staticSeoPages.map((page) => page.route),
   ...publishedTests.map((test) => `/test/${test.slug}/`),
   ...publishedBalanceGames.map((game) => `/vote/${game.slug}/`),
-  ...publishedMiniGames.map((game) => `/game/${game.slug}/`)
+  ...publishedMiniGames.map((game) => `/game/${game.slug}/`),
+  ...arcadeRoutes
 ];
 const sitemapEntries = (isolatedQa ? [] : indexableRoutes)
-  .map((route) => `  <url><loc>${escapeXml(toPublicUrl(route))}</loc><lastmod>${/^\/(test|vote|game)\/[^/]+\/$/.test(route) || route === '/' ? editorialDate : releaseDate}</lastmod></url>`)
+  .map((route) => `  <url><loc>${escapeXml(toPublicUrl(route))}</loc><lastmod>${/^\/(test|vote|game)\/[^/]+\/$/.test(route) || route === '/' ? editorialDate : route.startsWith('/arcade/')?'2026-12-28':releaseDate}</lastmod></url>`)
   .join('\n');
 await writeFile(
   path.join(outputDirectory, 'sitemap.xml'),
@@ -852,6 +882,7 @@ await writeFile(
     siteBasePath,
     publicSiteUrl,
     indexableUrlCount: isolatedQa ? 0 : indexableRoutes.length,
+    arcadeGameCount: arcade.games.length,
     ...(isolatedQa ? { isolatedQa: true } : {}),
     integrations: {
       googleSiteVerification: Boolean(googleSiteVerification),

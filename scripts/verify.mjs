@@ -833,11 +833,15 @@ const staticIndexableRoutes = [
   '/legal/ads/',
   '/contact/'
 ];
+const arcadeCatalog=JSON.parse(await readFile(path.join(projectRoot,'src/content/arcade.json'),'utf8'));
+const availableArcadeFiles=new Set(await readdir(path.join(outputDirectory,'arcade/play')));
+const availableArcadeGames=arcadeCatalog.flatMap(c=>c.games).filter(g=>availableArcadeFiles.has(g.id+'.html'));
 const expectedIndexableRoutes = [
   ...staticIndexableRoutes,
   ...publishedTests.map((test) => `/test/${test.slug}/`),
   ...publishedBalanceGames.map((game) => `/vote/${game.slug}/`),
-  ...publishedMiniGames.map((game) => `/game/${game.slug}/`)
+  ...publishedMiniGames.map((game) => `/game/${game.slug}/`),
+  ...(availableArcadeGames.length?['/arcade/',...availableArcadeGames.map(g=>`/arcade/${g.id}/`)]:[])
 ];
 
 function routeToHtmlPath(route) {
@@ -1000,7 +1004,8 @@ const monetizableRoutes = [
   '/game/',
   ...publishedTests.map((test) => `/test/${test.slug}/`),
   ...publishedBalanceGames.map((game) => `/vote/${game.slug}/`),
-  ...publishedMiniGames.map((game) => `/game/${game.slug}/`)
+  ...publishedMiniGames.map((game) => `/game/${game.slug}/`),
+  ...(availableArcadeGames.length?['/arcade/',...availableArcadeGames.map(g=>`/arcade/${g.id}/`)]:[])
 ];
 const nonMonetizableRoutes = ['/about/', '/legal/privacy/', '/legal/terms/', '/legal/ads/', '/contact/',
   ...publishedTests.map((test) => `/test/${test.slug}/result/`)];
