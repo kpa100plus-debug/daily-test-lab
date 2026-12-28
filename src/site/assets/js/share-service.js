@@ -1,4 +1,5 @@
 import { getCurrentLocale, getMessage, translatePhraseWithDictionary, withLocaleUrl } from './locale.js?v=i18n-20261226-8';
+import {canUseNativeShare,manualShareLabels,shareTransport} from './share-transport.js?v=share-20261228-1';
 
 // The content text is already localized by the content repository. Use the
 // same existing locale phrase and score-unit translations for the dynamic portion.
@@ -43,7 +44,8 @@ export function shareStatusMessage(method, locale = getCurrentLocale()) {
   if (method === 'shared') return resultShareLabels(locale).handoff;
   if (method === 'download-requested') return resultShareLabels(locale).downloaded;
   if (method === 'failed') return resultShareLabels(locale).failed;
-  const key = {copied:'shareCopied',cancelled:'shareCancelled',manual:'shareManual'}[method];
+  if(method === 'manual') return manualShareLabels(locale)[0];
+  const key = {copied:'shareCopied',cancelled:'shareCancelled'}[method];
   return key ? getMessage(locale,key) : '';
 }
 export function buildShareText({ text = '', url = '' } = {}) {
@@ -64,39 +66,10 @@ export function buildSocialShareLinks(shareData) {
     {name:'Telegram',url:`https://t.me/share/url?url=${encodedUrl}&text=${encodedText}`}
   ];
 }
-function canUseNativeShare(shareData) {
-  if (typeof navigator.share !== 'function') return false;
-  try {return typeof navigator.canShare !== 'function' || navigator.canShare(shareData);} catch {return false;}
-}
-async function copyWithClipboard(text) {
-  if (!window.isSecureContext || !navigator.clipboard?.writeText) return false;
-  try {await navigator.clipboard.writeText(text);return true;} catch {return false;}
-}
-function copyWithSelection(text) {
-  let field,active;
-  try {
-    active=document.activeElement;
-    field=document.createElement('textarea');
-    field.value=text;field.setAttribute('readonly','');field.setAttribute('aria-hidden','true');
-    field.style.position='fixed';field.style.inset='-9999px auto auto -9999px';
-    document.body.append(field);field.focus();field.select();field.setSelectionRange(0,field.value.length);
-    return document.execCommand('copy') === true;
-  } catch {return false;} finally {field?.remove();try{active?.focus({preventScroll:true});}catch{}}
-}
-export async function shareOrCopy(shareData,{forceCopy=false,promptFallback=true}={}) {
+export async function shareOrCopy(shareData,{forceCopy=false,promptFallback=true,locale=getCurrentLocale()}={}) {
   let normalizedData;
-  try {normalizedData=normalizeShareData(shareData);} catch {return {ok:false,method:'failed'};}
-  if (!forceCopy && canUseNativeShare(normalizedData)) {
-    try {await navigator.share(normalizedData);return {ok:true,method:'shared'};}
-    catch(error){if(error?.name==='AbortError')return {ok:false,method:'cancelled'};}
-  }
-  const copyText=buildShareText(normalizedData);
-  if(await copyWithClipboard(copyText)||copyWithSelection(copyText))return {ok:true,method:'copied'};
-  // A prompt is only a manual fallback. It can never confirm the user's copy.
-  if(promptFallback && typeof window.prompt==='function'){
-    try{window.prompt(getMessage(getCurrentLocale(),'shareManual'),copyText);return {ok:false,method:'manual'};}catch{}
-  }
-  return {ok:false,method:'failed'};
+  try {normalizedData=normalizeShareData(shareData,locale);} catch {return {ok:false,method:'failed'};}
+  return shareTransport(normalizedData,{forceCopy,promptFallback,locale});
 }
 // Pure local PNG generation. Only user-visible titles, result text and the public
 // URL are included: raw answers, IDs, sign-in state and analytics never enter it.

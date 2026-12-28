@@ -4,7 +4,7 @@ import {LOGIC_PATH_LEVELS,createLogicPath,createLogicPathState,moveLogicPath,pat
 import {logicLabel} from './logic-path-labels.js';
 import {observationLabel} from './observation-labels.js';
 import {getCurrentLocale} from './locale.js?v=i18n-20261226-8';
-import {shareOrCopy,shareStatusMessage,createResultShareTools} from './share-service.js?v=i18n-20261226-8';
+import {shareOrCopy,shareStatusMessage,createResultShareTools} from './share-service.js?v=share-20261228-1';
 import {awardReward,rewardFeedback} from './reward-service.js';
 import {gameArtNode,ensureGameStyle} from './game-visual.js';
 

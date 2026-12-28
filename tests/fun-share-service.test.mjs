@@ -73,3 +73,29 @@ test('test and balance only reward genuine completion interactions, shared links
  const restore=balance.slice(balance.indexOf('async function restoreVote'),balance.indexOf('function createCatalogCard'));assert.match(restore,/getDoc/);assert.doesNotMatch(restore,/submitRemoteVote|runTransaction|signInAnonymously|awardReward/);
  for(const source of [testApp,balance]){assert.match(source,/createResultShareTools/);assert.match(source,/!outcome\.ok\|\|!\['shared','copied'\]\.includes\(outcome.method\)/);}
 });
+test('hung clipboard promise reaches manual fallback without a false success',async()=>{
+ await harness({navigator:{clipboard:{writeText:()=>new Promise(()=>{})}},execResult:false},async h=>{
+  const started=Date.now();
+  const out=await shareOrCopy(shareData,{forceCopy:true});
+  assert.deepEqual(out,{ok:false,method:'manual'});
+  assert.ok(Date.now()-started>=1000&&Date.now()-started<2500);
+  assert.equal(h.stats().commands,1);
+  assert.match(h.stats().prompts[0][1],/pick=b/);
+ });
+});
+test('embedded 100 game handlers use one offline share transport and preserve outer route',()=>{
+ for(let n=1;n<=100;n++){
+  const source=readFileSync('src/site/arcade/play/game-'+String(n).padStart(3,'0')+'.html','utf8');
+  assert.match(source,/window\.dtlArcadeShare\(/);
+  assert.match(source,/type="module" src="\.\.\/\.\.\/assets\/js\/arcade-share-bridge\.js\?v=share-/);
+  assert.doesNotMatch(source,/navigator\.share|navigator\.clipboard/);
+ }
+ const bridge=readFileSync('src/site/assets/js/arcade-share-bridge.js','utf8');
+ assert.match(bridge,/new URL\('\/arcade\/'\+gameId\+'\/',location.origin\)/);
+ assert.doesNotMatch(bridge,/\b(?:fetch|XMLHttpRequest|WebSocket|EventSource)\s*\(/);
+ const transport=readFileSync('src/site/assets/js/share-transport.js','utf8');
+ assert.match(transport,/field\.readOnly=true/);
+ assert.match(transport,/field\.setSelectionRange\(0,field\.value\.length\)/);
+ assert.match(transport,/method:'manual'/);
+ assert.doesNotMatch(transport,/\b(?:fetch|XMLHttpRequest|WebSocket|EventSource)\s*\(/);
+});

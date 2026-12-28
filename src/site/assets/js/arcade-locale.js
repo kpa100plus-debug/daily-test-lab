@@ -211,7 +211,7 @@ export const arcadeMessages = {
     "game100title": "빛띠 합성",
     "game100description": "투명 색띠를 겹쳐 목표 무늬 완성",
     "arcadeHeadline": "오늘, 뭐 하고<br><em>놀아볼까?</em>",
-    "arcadeFeatured": "바로 즐겨보세요",
+    "arcadeFeatured": "지금 추천하는 게임",
     "arcadeFree": "무료 게임 아케이드",
     "arcadeInfo": "로그인 없이 플레이 · 이 기기에서 기록",
     "arcadeChoose": "게임 고르기",
@@ -228,7 +228,15 @@ export const arcadeMessages = {
     "arcadeCompleted": "종 완료",
     "arcadeLocal": "이 기기에 저장된 실제 완료 기록",
     "arcadeLanguageNote": "신규 게임 안내 언어는 게임에 따라 한국어 또는 영어를 지원합니다.",
-    "arcadeHomeDesc": "순발력부터 퍼즐·기억·모험까지, 지금 한 판!"
+    "arcadeHomeDesc": "순발력부터 퍼즐·기억·모험까지, 지금 한 판!",
+    "arcadeBrowse": "게임 둘러보기",
+    "arcadeFeaturedTab": "에디터 추천",
+    "arcadePickNote": "다양한 장르에서 골랐어요",
+    "arcadeClear": "지우기",
+    "arcadeEmpty": "검색 결과가 없어요. 다른 이름이나 장르를 찾아보세요.",
+    "arcadePrev": "이전",
+    "arcadeNext": "다음",
+    "arcadeResultCount": "개 게임"
   },
   "en": {
     "arcadeGenre1": "Reflex",
@@ -442,7 +450,7 @@ export const arcadeMessages = {
     "game100title": "Light Coordination",
     "game100description": "Match overlapping colored lights to a target pattern",
     "arcadeHeadline": "What should we<br><em>play today?</em>",
-    "arcadeFeatured": "Ready to play",
+    "arcadeFeatured": "Editor’s picks",
     "arcadeFree": "Free game arcade",
     "arcadeInfo": "No sign-in · Records on this device",
     "arcadeChoose": "Choose a game",
@@ -459,7 +467,15 @@ export const arcadeMessages = {
     "arcadeCompleted": "games completed",
     "arcadeLocal": "Completed rounds stored on this device",
     "arcadeLanguageNote": "New games support Korean or English instructions depending on the game. Korean word challenges retain their original language.",
-    "arcadeHomeDesc": "Reflex, puzzle, memory and adventure games. Play a round now!"
+    "arcadeHomeDesc": "Reflex, puzzle, memory and adventure games. Play a round now!",
+    "arcadeBrowse": "Explore games",
+    "arcadeFeaturedTab": "Editor picks",
+    "arcadePickNote": "A mix of different genres",
+    "arcadeClear": "Clear",
+    "arcadeEmpty": "No games found. Try another title or genre.",
+    "arcadePrev": "Previous",
+    "arcadeNext": "Next",
+    "arcadeResultCount": "games"
   },
   "ja": {
     "arcadeFree": "無料ゲームアーケード",
@@ -470,7 +486,15 @@ export const arcadeMessages = {
     "arcadeRules": "遊び方",
     "arcadeShare": "リンクを共有",
     "arcadeCopy": "リンクをコピー",
-    "arcadeLanguageNote": "新しいゲームの説明はゲームによって韓国語または英語です。"
+    "arcadeLanguageNote": "新しいゲームの説明はゲームによって韓国語または英語です。",
+    "arcadeBrowse": "ゲームを探す",
+    "arcadeFeaturedTab": "おすすめ",
+    "arcadePickNote": "多彩なジャンルから厳選",
+    "arcadeClear": "消去",
+    "arcadeEmpty": "該当ゲームがありません。別の名前やジャンルで検索してください。",
+    "arcadePrev": "前へ",
+    "arcadeNext": "次へ",
+    "arcadeResultCount": "ゲーム"
   },
   "zh-CN": {
     "arcadeFree": "免费游戏街机",
@@ -481,7 +505,15 @@ export const arcadeMessages = {
     "arcadeRules": "玩法",
     "arcadeShare": "分享链接",
     "arcadeCopy": "复制链接",
-    "arcadeLanguageNote": "新游戏的说明因游戏而异，提供韩语或英语。"
+    "arcadeLanguageNote": "新游戏的说明因游戏而异，提供韩语或英语。",
+    "arcadeBrowse": "浏览游戏",
+    "arcadeFeaturedTab": "编辑推荐",
+    "arcadePickNote": "精选不同类型的游戏",
+    "arcadeClear": "清除",
+    "arcadeEmpty": "没有找到游戏。试试其他名称或类型。",
+    "arcadePrev": "上一页",
+    "arcadeNext": "下一页",
+    "arcadeResultCount": "款游戏"
   },
   "zh-TW": {
     "arcadeFree": "免費遊戲街機",
@@ -492,7 +524,15 @@ export const arcadeMessages = {
     "arcadeRules": "玩法",
     "arcadeShare": "分享連結",
     "arcadeCopy": "複製連結",
-    "arcadeLanguageNote": "新遊戲的說明因遊戲而異，提供韓語或英語。"
+    "arcadeLanguageNote": "新遊戲的說明因遊戲而異，提供韓語或英語。",
+    "arcadeBrowse": "瀏覽遊戲",
+    "arcadeFeaturedTab": "編輯推薦",
+    "arcadePickNote": "精選不同類型的遊戲",
+    "arcadeClear": "清除",
+    "arcadeEmpty": "沒有找到遊戲。試試其他名稱或類型。",
+    "arcadePrev": "上一頁",
+    "arcadeNext": "下一頁",
+    "arcadeResultCount": "款遊戲"
   },
   "es": {
     "arcadeFree": "Arcade de juegos gratis",
@@ -503,7 +543,15 @@ export const arcadeMessages = {
     "arcadeRules": "Cómo jugar",
     "arcadeShare": "Compartir enlace",
     "arcadeCopy": "Copiar enlace",
-    "arcadeLanguageNote": "Los juegos nuevos tienen instrucciones en coreano o inglés, según el juego."
+    "arcadeLanguageNote": "Los juegos nuevos tienen instrucciones en coreano o inglés, según el juego.",
+    "arcadeBrowse": "Explorar juegos",
+    "arcadeFeaturedTab": "Selección editorial",
+    "arcadePickNote": "Una mezcla de géneros",
+    "arcadeClear": "Borrar",
+    "arcadeEmpty": "No hay juegos. Prueba otro título o género.",
+    "arcadePrev": "Anterior",
+    "arcadeNext": "Siguiente",
+    "arcadeResultCount": "juegos"
   },
   "fr": {
     "arcadeFree": "Arcade de jeux gratuits",
@@ -514,7 +562,15 @@ export const arcadeMessages = {
     "arcadeRules": "Comment jouer",
     "arcadeShare": "Partager le lien",
     "arcadeCopy": "Copier le lien",
-    "arcadeLanguageNote": "Les nouveaux jeux proposent des instructions en coréen ou en anglais selon le jeu."
+    "arcadeLanguageNote": "Les nouveaux jeux proposent des instructions en coréen ou en anglais selon le jeu.",
+    "arcadeBrowse": "Explorer les jeux",
+    "arcadeFeaturedTab": "Sélection",
+    "arcadePickNote": "Une variété de genres",
+    "arcadeClear": "Effacer",
+    "arcadeEmpty": "Aucun jeu trouvé. Essayez un autre titre ou genre.",
+    "arcadePrev": "Précédent",
+    "arcadeNext": "Suivant",
+    "arcadeResultCount": "jeux"
   },
   "de": {
     "arcadeFree": "Kostenlose Spielhalle",
@@ -525,7 +581,15 @@ export const arcadeMessages = {
     "arcadeRules": "Spielanleitung",
     "arcadeShare": "Link teilen",
     "arcadeCopy": "Link kopieren",
-    "arcadeLanguageNote": "Neue Spiele bieten je nach Spiel Anleitungen auf Koreanisch oder Englisch."
+    "arcadeLanguageNote": "Neue Spiele bieten je nach Spiel Anleitungen auf Koreanisch oder Englisch.",
+    "arcadeBrowse": "Spiele entdecken",
+    "arcadeFeaturedTab": "Redaktionstipps",
+    "arcadePickNote": "Eine Auswahl verschiedener Genres",
+    "arcadeClear": "Löschen",
+    "arcadeEmpty": "Keine Spiele gefunden. Anderen Titel oder Genre versuchen.",
+    "arcadePrev": "Zurück",
+    "arcadeNext": "Weiter",
+    "arcadeResultCount": "Spiele"
   },
   "pt": {
     "arcadeFree": "Arcade de jogos grátis",
@@ -536,7 +600,15 @@ export const arcadeMessages = {
     "arcadeRules": "Como jogar",
     "arcadeShare": "Compartilhar link",
     "arcadeCopy": "Copiar link",
-    "arcadeLanguageNote": "Os jogos novos têm instruções em coreano ou inglês, conforme o jogo."
+    "arcadeLanguageNote": "Os jogos novos têm instruções em coreano ou inglês, conforme o jogo.",
+    "arcadeBrowse": "Explorar jogos",
+    "arcadeFeaturedTab": "Escolhas da equipe",
+    "arcadePickNote": "Uma seleção de gêneros",
+    "arcadeClear": "Limpar",
+    "arcadeEmpty": "Nenhum jogo encontrado. Tente outro título ou gênero.",
+    "arcadePrev": "Anterior",
+    "arcadeNext": "Próximo",
+    "arcadeResultCount": "jogos"
   },
   "id": {
     "arcadeFree": "Arkade gim gratis",
@@ -547,7 +619,15 @@ export const arcadeMessages = {
     "arcadeRules": "Cara bermain",
     "arcadeShare": "Bagikan tautan",
     "arcadeCopy": "Salin tautan",
-    "arcadeLanguageNote": "Gim baru memiliki petunjuk Korea atau Inggris sesuai gimnya."
+    "arcadeLanguageNote": "Gim baru memiliki petunjuk Korea atau Inggris sesuai gimnya.",
+    "arcadeBrowse": "Jelajahi gim",
+    "arcadeFeaturedTab": "Pilihan editor",
+    "arcadePickNote": "Pilihan dari berbagai genre",
+    "arcadeClear": "Hapus",
+    "arcadeEmpty": "Gim tidak ditemukan. Coba judul atau genre lain.",
+    "arcadePrev": "Sebelumnya",
+    "arcadeNext": "Berikutnya",
+    "arcadeResultCount": "gim"
   },
   "th": {
     "arcadeFree": "เกมอาร์เคดฟรี",
@@ -558,7 +638,15 @@ export const arcadeMessages = {
     "arcadeRules": "วิธีเล่น",
     "arcadeShare": "แชร์ลิงก์",
     "arcadeCopy": "คัดลอกลิงก์",
-    "arcadeLanguageNote": "คำแนะนำเกมใหม่มีภาษาเกาหลีหรืออังกฤษตามแต่เกม"
+    "arcadeLanguageNote": "คำแนะนำเกมใหม่มีภาษาเกาหลีหรืออังกฤษตามแต่เกม",
+    "arcadeBrowse": "สำรวจเกม",
+    "arcadeFeaturedTab": "เกมแนะนำ",
+    "arcadePickNote": "คัดสรรจากหลายแนว",
+    "arcadeClear": "ล้าง",
+    "arcadeEmpty": "ไม่พบเกม ลองชื่อหรือแนวอื่น",
+    "arcadePrev": "ก่อนหน้า",
+    "arcadeNext": "ถัดไป",
+    "arcadeResultCount": "เกม"
   },
   "vi": {
     "arcadeFree": "Trò chơi arcade miễn phí",
@@ -569,7 +657,15 @@ export const arcadeMessages = {
     "arcadeRules": "Cách chơi",
     "arcadeShare": "Chia sẻ liên kết",
     "arcadeCopy": "Sao chép liên kết",
-    "arcadeLanguageNote": "Hướng dẫn trò chơi mới bằng tiếng Hàn hoặc tiếng Anh tùy trò chơi."
+    "arcadeLanguageNote": "Hướng dẫn trò chơi mới bằng tiếng Hàn hoặc tiếng Anh tùy trò chơi.",
+    "arcadeBrowse": "Khám phá trò chơi",
+    "arcadeFeaturedTab": "Gợi ý biên tập",
+    "arcadePickNote": "Đa dạng thể loại",
+    "arcadeClear": "Xóa",
+    "arcadeEmpty": "Không tìm thấy trò chơi. Thử tên hoặc thể loại khác.",
+    "arcadePrev": "Trước",
+    "arcadeNext": "Sau",
+    "arcadeResultCount": "trò chơi"
   },
   "hi": {
     "arcadeFree": "मुफ़्त आर्केड गेम",
@@ -580,7 +676,15 @@ export const arcadeMessages = {
     "arcadeRules": "खेलने का तरीका",
     "arcadeShare": "लिंक शेयर करें",
     "arcadeCopy": "लिंक कॉपी करें",
-    "arcadeLanguageNote": "नए गेम के निर्देश गेम के अनुसार कोरियाई या अंग्रेज़ी में हैं।"
+    "arcadeLanguageNote": "नए गेम के निर्देश गेम के अनुसार कोरियाई या अंग्रेज़ी में हैं।",
+    "arcadeBrowse": "गेम खोजें",
+    "arcadeFeaturedTab": "संपादक की पसंद",
+    "arcadePickNote": "विभिन्न शैलियों से चुने गए",
+    "arcadeClear": "साफ करें",
+    "arcadeEmpty": "कोई गेम नहीं मिला। दूसरा नाम या शैली आज़माएँ।",
+    "arcadePrev": "पिछला",
+    "arcadeNext": "अगला",
+    "arcadeResultCount": "गेम"
   },
   "ar": {
     "arcadeFree": "ألعاب أركيد مجانية",
@@ -591,7 +695,15 @@ export const arcadeMessages = {
     "arcadeRules": "طريقة اللعب",
     "arcadeShare": "مشاركة الرابط",
     "arcadeCopy": "نسخ الرابط",
-    "arcadeLanguageNote": "تعليمات الألعاب الجديدة بالكورية أو الإنجليزية حسب اللعبة."
+    "arcadeLanguageNote": "تعليمات الألعاب الجديدة بالكورية أو الإنجليزية حسب اللعبة.",
+    "arcadeBrowse": "استكشف الألعاب",
+    "arcadeFeaturedTab": "اختيارات المحرر",
+    "arcadePickNote": "مختارات من أنواع متعددة",
+    "arcadeClear": "مسح",
+    "arcadeEmpty": "لم يتم العثور على ألعاب. جرّب اسماً أو نوعاً آخر.",
+    "arcadePrev": "السابق",
+    "arcadeNext": "التالي",
+    "arcadeResultCount": "ألعاب"
   },
   "ru": {
     "arcadeFree": "Бесплатные аркадные игры",
@@ -602,6 +714,14 @@ export const arcadeMessages = {
     "arcadeRules": "Как играть",
     "arcadeShare": "Поделиться ссылкой",
     "arcadeCopy": "Копировать ссылку",
-    "arcadeLanguageNote": "Инструкции новых игр доступны на корейском или английском в зависимости от игры."
+    "arcadeLanguageNote": "Инструкции новых игр доступны на корейском или английском в зависимости от игры.",
+    "arcadeBrowse": "Каталог игр",
+    "arcadeFeaturedTab": "Выбор редакции",
+    "arcadePickNote": "Подборка разных жанров",
+    "arcadeClear": "Очистить",
+    "arcadeEmpty": "Игры не найдены. Попробуйте другое название или жанр.",
+    "arcadePrev": "Назад",
+    "arcadeNext": "Далее",
+    "arcadeResultCount": "игр"
   }
 };

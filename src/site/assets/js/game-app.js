@@ -1,9 +1,9 @@
 import {playEffect} from './fun-sound.js';
-import { shareOrCopy, buildScoreShareText, shareStatusMessage, createResultShareTools } from './share-service.js?v=i18n-20261226-8';
-import { mountLogicPathGame } from './logic-path-ui.js';
+import { shareOrCopy, buildScoreShareText, shareStatusMessage, createResultShareTools } from './share-service.js?v=share-20261228-1';
+import { mountLogicPathGame } from './logic-path-ui.js?v=share-20261228-1';
 import { gameArtNode, gameProgress, ensureGameStyle } from './game-visual.js';
 import { awardReward, rewardFeedback } from './reward-service.js';
-import { mountObservationGame } from './observation-ui.js?v=i18n-20261226-8';
+import { mountObservationGame } from './observation-ui.js?v=share-20261228-1';
 import { getCurrentLocale, localizeContentData } from './locale.js?v=i18n-20261226-8';
 import {
   createNumberBoard,

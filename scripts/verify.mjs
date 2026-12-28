@@ -17,6 +17,8 @@ const requiredFiles = [
   'assets/js/app.js',
   'assets/js/locale.js',
   'assets/js/share-service.js',
+  'assets/js/share-transport.js',
+  'assets/js/arcade-share-bridge.js',
   'assets/js/test-list.js',
   'assets/js/test-app.js',
   'assets/js/test-engine.js',
@@ -666,21 +668,25 @@ const gameAppJavaScript = await readFile(
 );
 const shareServicePath = path.join(outputDirectory, 'assets/js/share-service.js');
 const shareServiceJavaScript = await readFile(shareServicePath, 'utf8');
+const shareTransportJavaScript = await readFile(path.join(outputDirectory, 'assets/js/share-transport.js'), 'utf8');
 const { buildShareText } = await import(pathToFileURL(shareServicePath).href);
 if (
   buildShareText({ text: '기록 7.60초', url: 'https://dtlabkr.dpdns.org/game/number-order/' }) !==
     '기록 7.60초\n\nhttps://dtlabkr.dpdns.org/game/number-order/' ||
-  !shareServiceJavaScript.includes('canUseNativeShare(normalizedData)') ||
-  !shareServiceJavaScript.includes('navigator.clipboard?.writeText') ||
-  !shareServiceJavaScript.includes("document.execCommand('copy')") ||
-  !appJavaScript.includes("from './share-service.js?v=i18n-20261226-8'") ||
-  !testAppJavaScript.includes("from './share-service.js?v=i18n-20261226-8'") ||
-  !balanceAppJavaScript.includes("from './share-service.js?v=i18n-20261226-8'") ||
-  !gameAppJavaScript.includes("from './share-service.js?v=i18n-20261226-8'") ||
-  !indexHtml.includes('app.js?v=i18n-20261226-8') ||
-  !balanceListShareHtml.includes('balance-app.js?v=i18n-20261226-8') ||
-  !buildJavaScript.includes('test-app.js?v=i18n-20261226-8') ||
-  !buildJavaScript.includes('game-app.js?v=i18n-20261226-8')
+  !shareTransportJavaScript.includes('canUseNativeShare(normalizedData)') ||
+  !shareTransportJavaScript.includes('navigator.clipboard?.writeText') ||
+  !shareTransportJavaScript.includes('Promise.race') ||
+  !shareTransportJavaScript.includes('showManualShare') ||
+  !shareServiceJavaScript.includes('shareTransport(normalizedData') ||
+  !shareTransportJavaScript.includes("document.execCommand('copy')") ||
+  !appJavaScript.includes("from './share-service.js?v=share-20261228-1'") ||
+  !testAppJavaScript.includes("from './share-service.js?v=share-20261228-1'") ||
+  !balanceAppJavaScript.includes("from './share-service.js?v=share-20261228-1'") ||
+  !gameAppJavaScript.includes("from './share-service.js?v=share-20261228-1'") ||
+  !indexHtml.includes('app.js?v=share-20261228-1') ||
+  !balanceListShareHtml.includes('balance-app.js?v=share-20261228-1') ||
+  !buildJavaScript.includes('test-app.js?v=share-20261228-1') ||
+  !buildJavaScript.includes('game-app.js?v=share-20261228-1')
 ) {
   throw new Error('Reliable share and copy fallback is incomplete.');
 }

@@ -1,0 +1,1320 @@
+{
+  "prior_gameplay_evidence": "arcade-qa-20261228.json",
+  "scope": "Isolated Chromium layout and share transport; no production ad, analytics, real-user activity or external share delivery.",
+  "design": {
+    "viewport": {
+      "320": {
+        "scroll": 320,
+        "hero_image": {
+          "x": 32,
+          "y": 232.375,
+          "width": 256,
+          "height": 166
+        },
+        "visible_recommendations": 8
+      },
+      "390": {
+        "scroll": 390,
+        "hero_image": {
+          "x": 32,
+          "y": 239.40625,
+          "width": 326,
+          "height": 166
+        },
+        "visible_recommendations": 8
+      },
+      "430": {
+        "scroll": 430,
+        "hero_image": {
+          "x": 32,
+          "y": 246.46875,
+          "width": 366,
+          "height": 166
+        },
+        "visible_recommendations": 8
+      },
+      "768": {
+        "scroll": 768,
+        "hero_image": {
+          "x": 405,
+          "y": 129,
+          "width": 300.125,
+          "height": 210
+        },
+        "visible_recommendations": 8
+      },
+      "1280": {
+        "scroll": 1280,
+        "hero_image": {
+          "x": 661,
+          "y": 129,
+          "width": 541,
+          "height": 265
+        },
+        "visible_recommendations": 8
+      }
+    },
+    "recommendations": 8,
+    "all_mode_pages": 9,
+    "unique_routes": 100,
+    "categories": {
+      "1": 10,
+      "2": 10,
+      "3": 10,
+      "4": 10,
+      "5": 10,
+      "6": 10,
+      "7": 10,
+      "8": 10,
+      "9": 10,
+      "10": 10
+    },
+    "search_ko_en": true,
+    "no_result_clear": true,
+    "direct_genre": true,
+    "en_ui": true,
+    "game_hero_opened": true,
+    "external": [],
+    "errors": []
+  },
+  "share_scenarios": 17,
+  "share": [
+    {
+      "mode": "copy",
+      "route": "/test/hidden-energy/result/?type=wave&lang=ko",
+      "clipboard": "나는 진심을 나눌수록 충전되는 교감 순환형! 친구 결과도 궁금하다면?\n\nhttp://127.0.0.1:18765/test/hidden-energy/result/?type=wave&lang=ko",
+      "ok": true
+    },
+    {
+      "mode": "copy",
+      "route": "/vote/coffee-vs-dessert/?lang=ko",
+      "clipboard": "평생 커피 무료 vs 평생 디저트 무료, 당신의 선택은? 나는 “커피” 선택!\n\nhttp://127.0.0.1:18765/vote/coffee-vs-dessert/?pick=a&lang=ko",
+      "ok": true
+    },
+    {
+      "mode": "copy",
+      "route": "/arcade/game-051/?lang=ko",
+      "clipboard": "http://127.0.0.1:18765/arcade/game-051/?lang=ko",
+      "ok": true
+    },
+    {
+      "mode": "copy",
+      "route": "/game/reaction-speed/?lang=ko",
+      "clipboard": "내 반응속도 기록에 도전해 보세요! 내 기록은 372ms!\n\nhttp://127.0.0.1:18765/game/reaction-speed/?lang=ko",
+      "ok": true
+    },
+    {
+      "mode": "copy",
+      "route": "/arcade/game-001/?lang=ja",
+      "clipboard": "Neon Flash · My score: 3605 points! Try the challenge.\n\nhttp://127.0.0.1:18765/arcade/game-001/?lang=ja",
+      "ok": true
+    },
+    {
+      "mode": "copy",
+      "external": [],
+      "errors": []
+    },
+    {
+      "mode": "deny",
+      "route": "/test/hidden-energy/result/?type=wave&lang=ko",
+      "manual": "나는 진심을 나눌수록 충전되는 교감 순환형! 친구 결과도 궁금하다면?\n\nhttp://127.0.0.1:18765/test/hidden-energy/result/?type=wave&lang=ko",
+      "selected": true,
+      "ok": true
+    },
+    {
+      "mode": "deny",
+      "route": "/vote/coffee-vs-dessert/?lang=ko",
+      "manual": "평생 커피 무료 vs 평생 디저트 무료, 당신의 선택은? 나는 “커피” 선택!\n\nhttp://127.0.0.1:18765/vote/coffee-vs-dessert/?pick=a&lang=ko",
+      "selected": true,
+      "ok": true
+    },
+    {
+      "mode": "deny",
+      "route": "/arcade/game-051/?lang=ko",
+      "manual": "http://127.0.0.1:18765/arcade/game-051/?lang=ko",
+      "selected": true,
+      "ok": true
+    },
+    {
+      "mode": "deny",
+      "route": "/game/reaction-speed/?lang=ko",
+      "manual": "내 반응속도 기록에 도전해 보세요! 내 기록은 124ms!\n\nhttp://127.0.0.1:18765/game/reaction-speed/?lang=ko",
+      "selected": true,
+      "ok": true
+    },
+    {
+      "mode": "deny",
+      "route": "/arcade/game-001/?lang=ja",
+      "manual": "Neon Flash · My score: 3613 points! Try the challenge.\n\nhttp://127.0.0.1:18765/arcade/game-001/?lang=ja",
+      "selected": true,
+      "ok": true
+    },
+    {
+      "mode": "deny",
+      "external": [],
+      "errors": []
+    },
+    {
+      "mode": "timeout",
+      "route": "/test/hidden-energy/result/?type=wave&lang=ko",
+      "manual": "나는 진심을 나눌수록 충전되는 교감 순환형! 친구 결과도 궁금하다면?\n\nhttp://127.0.0.1:18765/test/hidden-energy/result/?type=wave&lang=ko",
+      "selected": true,
+      "ok": true
+    },
+    {
+      "mode": "timeout",
+      "route": "/vote/coffee-vs-dessert/?lang=ko",
+      "manual": "평생 커피 무료 vs 평생 디저트 무료, 당신의 선택은? 나는 “커피” 선택!\n\nhttp://127.0.0.1:18765/vote/coffee-vs-dessert/?pick=a&lang=ko",
+      "selected": true,
+      "ok": true
+    },
+    {
+      "mode": "timeout",
+      "route": "/arcade/game-051/?lang=ko",
+      "manual": "http://127.0.0.1:18765/arcade/game-051/?lang=ko",
+      "selected": true,
+      "ok": true
+    },
+    {
+      "mode": "timeout",
+      "route": "/game/reaction-speed/?lang=ko",
+      "manual": "내 반응속도 기록에 도전해 보세요! 내 기록은 397ms!\n\nhttp://127.0.0.1:18765/game/reaction-speed/?lang=ko",
+      "selected": true,
+      "ok": true
+    },
+    {
+      "mode": "timeout",
+      "route": "/arcade/game-001/?lang=ja",
+      "manual": "Neon Flash · My score: 3501 points! Try the challenge.\n\nhttp://127.0.0.1:18765/arcade/game-001/?lang=ja",
+      "selected": true,
+      "ok": true
+    },
+    {
+      "mode": "timeout",
+      "external": [],
+      "errors": []
+    },
+    {
+      "mode": "cancel",
+      "route": "/test/hidden-energy/result/?type=wave&lang=ko",
+      "ok": true
+    },
+    {
+      "mode": "cancel",
+      "external": [],
+      "errors": []
+    },
+    {
+      "mode": "native",
+      "route": "/test/hidden-energy/result/?type=wave&lang=ko",
+      "ok": true
+    },
+    {
+      "mode": "native",
+      "external": [],
+      "errors": []
+    }
+  ],
+  "board_images": [
+    {
+      "id": "game-001",
+      "previewSHA256": "58e0e342bb6330090237d8501535498fc313a5cdf1c6cd1c269ed91d97a3ec65",
+      "sourceSHA256": "ad9f774a3a29eb27c30d32616662276c57743d27c60404e9c611a48187d6d213",
+      "dimensions": [
+        398,
+        294
+      ],
+      "board_selector": ".stage",
+      "capture_status": "PASS"
+    },
+    {
+      "id": "game-002",
+      "previewSHA256": "45d7e83202bf5f51d26d467afa98b494e5315d8a0242c27d02b785e5931f9f6f",
+      "sourceSHA256": "83b9957d9284b71df57c4097846c8cb0cd8d30ad653164f0b0677e2a0806cfd2",
+      "dimensions": [
+        398,
+        302
+      ],
+      "board_selector": ".stage",
+      "capture_status": "PASS"
+    },
+    {
+      "id": "game-003",
+      "previewSHA256": "1709fd3dd15410ec9b6ef316110d2ab15e63f53b5601a3b04dff75b3f8e3fd82",
+      "sourceSHA256": "2b61b0050771949c8ddc153e8ab2f2fbda7dbe38c2a8bdbfd0fed2142e2c9eab",
+      "dimensions": [
+        398,
+        326
+      ],
+      "board_selector": ".stage",
+      "capture_status": "PASS"
+    },
+    {
+      "id": "game-004",
+      "previewSHA256": "728a4f0471d1bbaca52e28531530cde25f7314d418b51409934c2d8688ddeacd",
+      "sourceSHA256": "c5da5a177624ecad867917a969ddc35f2b545188c23d74e88f432c3909c9e62a",
+      "dimensions": [
+        398,
+        294
+      ],
+      "board_selector": ".stage",
+      "capture_status": "PASS"
+    },
+    {
+      "id": "game-005",
+      "previewSHA256": "62ea496f6745051efec55210a15443f03c274735b00da62025850278c518be3f",
+      "sourceSHA256": "dc63e37dd9d68a372ba8b00e47d851d5b45779a105dd5d0bc50e56f5aff17f50",
+      "dimensions": [
+        398,
+        286
+      ],
+      "board_selector": ".stage",
+      "capture_status": "PASS"
+    },
+    {
+      "id": "game-006",
+      "previewSHA256": "a07aa6a22143835a88c6fd8955ef639a3a3afe4b47476130140429a9cf41a3ee",
+      "sourceSHA256": "14645ad8f9aa8a951cfa46280949507e8ead4e6f6a7e77dbb2a24d013ca5e69f",
+      "dimensions": [
+        398,
+        306
+      ],
+      "board_selector": ".stage",
+      "capture_status": "PASS"
+    },
+    {
+      "id": "game-007",
+      "previewSHA256": "0c14507bc5247e4b072d218b3d35a1af20a49e228454654605f34d93cd98d1e2",
+      "sourceSHA256": "b6787846f7616d1652c14974fcdf8b3e21d11cd097b604f8f68fde915b32fb40",
+      "dimensions": [
+        398,
+        286
+      ],
+      "board_selector": ".stage",
+      "capture_status": "PASS"
+    },
+    {
+      "id": "game-008",
+      "previewSHA256": "3f511c43b73f88160dce58f865935d022d0aa064da2bbef1c38a80f38c93e605",
+      "sourceSHA256": "4b53d2b3c471dd014db10ceabfbd4ac5fa979d461a070c2ea1944e9023a3e264",
+      "dimensions": [
+        398,
+        326
+      ],
+      "board_selector": ".stage",
+      "capture_status": "PASS"
+    },
+    {
+      "id": "game-009",
+      "previewSHA256": "fb9dac0dbcd1e5441fe84187567811877a78d17556281af50e645253f02c1338",
+      "sourceSHA256": "a9c020ca6ab4bc088a6e21f94fbd27ae1977784c6f499451b06d10996320b534",
+      "dimensions": [
+        398,
+        316
+      ],
+      "board_selector": ".stage",
+      "capture_status": "PASS"
+    },
+    {
+      "id": "game-010",
+      "previewSHA256": "39f44f2b3f53f800811e44eff3e6c22233001299ece0b221ac424cb85dd9736b",
+      "sourceSHA256": "60d9aec04537961a3ad2a898fd0ba67746870d18593ad022020e3ee31eb94173",
+      "dimensions": [
+        398,
+        443
+      ],
+      "board_selector": ".stage",
+      "capture_status": "PASS"
+    },
+    {
+      "id": "game-011",
+      "previewSHA256": "649ed9db8414658bee3f6f3d9295b658ac75ea150c47d0294c68bc80b7ab3a9d",
+      "sourceSHA256": "bd0b69f75b81b0900687f5d86b2ed9c1dfc31c87febffe37fc6fb7e0d11f09cc",
+      "dimensions": [
+        398,
+        443
+      ],
+      "board_selector": ".stage",
+      "capture_status": "PASS"
+    },
+    {
+      "id": "game-012",
+      "previewSHA256": "62ecff565547e5ff065e32aab390cb8c66f8578bbe8e23e301d0b62a4fd9b09b",
+      "sourceSHA256": "0c33734c53ec712e363513522e0221004a50ff0c8144bc990146cb35beb6afee",
+      "dimensions": [
+        398,
+        443
+      ],
+      "board_selector": ".stage",
+      "capture_status": "PASS"
+    },
+    {
+      "id": "game-013",
+      "previewSHA256": "eb2287df5d9312f2bc30c17e6212d2988186b468c4e1a73a7a7730516da0cab7",
+      "sourceSHA256": "56b402068b5a64afee90c0713a2407880aae7a313883a279d9e5e72626b474f0",
+      "dimensions": [
+        398,
+        443
+      ],
+      "board_selector": ".stage",
+      "capture_status": "PASS"
+    },
+    {
+      "id": "game-014",
+      "previewSHA256": "c17d815e149c2bcd732bf7e36ade799106e96f4f36561b13f23b5aab256b059b",
+      "sourceSHA256": "9184bd03522928c893b4c3127d7aa662f20abe0775ba4ff8dc4115c5829ed0ce",
+      "dimensions": [
+        398,
+        498
+      ],
+      "board_selector": ".stage",
+      "capture_status": "PASS"
+    },
+    {
+      "id": "game-015",
+      "previewSHA256": "6e5f8d083aabc5215975ec0bdfa6a69ffaa3d50946be9062160d2ee8b9a2fb7d",
+      "sourceSHA256": "1f4b30e2d16ded865729ae109bdd4591e42b4c8af3ce5f04c30b5c07156b566a",
+      "dimensions": [
+        398,
+        498
+      ],
+      "board_selector": ".stage",
+      "capture_status": "PASS"
+    },
+    {
+      "id": "game-016",
+      "previewSHA256": "c994cd68a2e16c888a56f73bfa05cfa32773413d4f2d25676adb1a81c51a264f",
+      "sourceSHA256": "cd8508c951b5c29d8be033b2b1363bfcf3219bddd6d7cd5d6a063886da2c84c0",
+      "dimensions": [
+        398,
+        425
+      ],
+      "board_selector": ".stage",
+      "capture_status": "PASS"
+    },
+    {
+      "id": "game-017",
+      "previewSHA256": "e9e2e7e09f68755a49f93c46c25d32f86657d03685a6f1936de64494b3e69189",
+      "sourceSHA256": "17aadb79679355d704ead004e4b414665a83da37ddef3840afc133d3dfd1b6d5",
+      "dimensions": [
+        398,
+        450
+      ],
+      "board_selector": ".stage",
+      "capture_status": "PASS"
+    },
+    {
+      "id": "game-018",
+      "previewSHA256": "50133ed248a5613e53ae9c0602fd26daeddca9bc8e3c0db02bf6af92c1e07c8c",
+      "sourceSHA256": "a9dcfc91beef553237249b42c0b0b9e768a834215d5f2c75b5727b8acc3b7d91",
+      "dimensions": [
+        398,
+        442
+      ],
+      "board_selector": ".stage",
+      "capture_status": "PASS"
+    },
+    {
+      "id": "game-019",
+      "previewSHA256": "7b97c00fdd1c8229eb5a8e7dc501da442c5167c204cd1e741f8d58ec77c693d2",
+      "sourceSHA256": "6611fa7223cc550c6a694fd8c3e19dbac249e5060debc5ffb31c0376b68bf37c",
+      "dimensions": [
+        398,
+        520
+      ],
+      "board_selector": ".stage",
+      "capture_status": "PASS"
+    },
+    {
+      "id": "game-020",
+      "previewSHA256": "cb73421343d8deec1ea578de2a715cbe87af991d38e7f18ea47de69407a317ee",
+      "sourceSHA256": "c6f32e885fbd154fd155b2299811f95d06b441b988c93c5cbf28efd5de326f39",
+      "dimensions": [
+        398,
+        443
+      ],
+      "board_selector": ".stage",
+      "capture_status": "PASS"
+    },
+    {
+      "id": "game-021",
+      "previewSHA256": "d06c7221cd5c1f286f77cf2cc1b5fb6f869da469e0e45b64eefae334b5da9340",
+      "sourceSHA256": "d086892d85366a38638ab0eb58fdd8cc2b18d5b38da5dfe5d89f8df858fb136b",
+      "dimensions": [
+        394,
+        366
+      ],
+      "board_selector": ".arena",
+      "capture_status": "PASS"
+    },
+    {
+      "id": "game-022",
+      "previewSHA256": "5c8b9ff72ac9cbb469b2a4c377519ca2f0ad7fcbe9c762220e7b836f78bd0e76",
+      "sourceSHA256": "67234805bf72099d6caaaece05bd88136fceea46c139e0930f66d6d52a5de78d",
+      "dimensions": [
+        394,
+        251
+      ],
+      "board_selector": ".arena",
+      "capture_status": "PASS"
+    },
+    {
+      "id": "game-023",
+      "previewSHA256": "5c08a11e9104f7d73d557959505cf5a6b67f0d63fe4b4e6d08fc25bbe698e690",
+      "sourceSHA256": "c3fb6ce84c4121d80f618942da461fb42a9580983fed678f643a0966139266d1",
+      "dimensions": [
+        394,
+        329
+      ],
+      "board_selector": ".arena",
+      "capture_status": "PASS"
+    },
+    {
+      "id": "game-024",
+      "previewSHA256": "1e4f9cca632910ee264780a3104858efe0b611eb603d97ada76ba386e739e6cd",
+      "sourceSHA256": "04c0a1638a97402f1f53c9a07a77d14a92adfb4a49bcb48359540db41977dd23",
+      "dimensions": [
+        394,
+        515
+      ],
+      "board_selector": ".arena",
+      "capture_status": "PASS"
+    },
+    {
+      "id": "game-025",
+      "previewSHA256": "9267ba5ca409ccdc61226d915cc97c2512ad7a56d71ae57fe8e9c957c7a4c501",
+      "sourceSHA256": "dedc455f7e0e12d81608f1aeb8d8433d3975525c6ec926d500d31184e8779b3a",
+      "dimensions": [
+        394,
+        257
+      ],
+      "board_selector": ".arena",
+      "capture_status": "PASS"
+    },
+    {
+      "id": "game-026",
+      "previewSHA256": "d8d99831d702e7804350678ebb34db79d85211a81377a9de8a549fd222c70f3c",
+      "sourceSHA256": "c98d44636f0fcd45f06da62cdb9dd8e133bf6af682a9f26d096e99106d739299",
+      "dimensions": [
+        394,
+        515
+      ],
+      "board_selector": ".arena",
+      "capture_status": "PASS"
+    },
+    {
+      "id": "game-027",
+      "previewSHA256": "13c7cada1cf823b9091e79ca87a4a7d38cb52f9c0c26aa12a8d2b829159f22b3",
+      "sourceSHA256": "66d0fccff70fd7fc749c3ef847349059f5d85bdae4da3ec07d77e919f6d50d0c",
+      "dimensions": [
+        394,
+        251
+      ],
+      "board_selector": ".arena",
+      "capture_status": "PASS"
+    },
+    {
+      "id": "game-028",
+      "previewSHA256": "b7dc19b15e566a6a329e2ced4ce098a6839f8b13b137a0a3bd2ad301b39ff0bb",
+      "sourceSHA256": "6d1239d67a4629e65954e2540dd592d4509519e472df2116cf08be5fcfef7ce2",
+      "dimensions": [
+        394,
+        268
+      ],
+      "board_selector": ".arena",
+      "capture_status": "PASS"
+    },
+    {
+      "id": "game-029",
+      "previewSHA256": "85b592147a204e48327805806c9565295d31f18f4a3df017baffd8982b13b883",
+      "sourceSHA256": "ebba560f7f21dcf96e97badcd43782c4e3b9a5f7becab40b86bad9ac8e4aaaac",
+      "dimensions": [
+        394,
+        296
+      ],
+      "board_selector": ".arena",
+      "capture_status": "PASS"
+    },
+    {
+      "id": "game-030",
+      "previewSHA256": "0f6a8d6b9e727a3cbee6f2c3370134cc86b643b7da0684592256bf54be0b517e",
+      "sourceSHA256": "dd6104f3f59eeedddea2720bc64784f929aa4810b88dbbb2687d78eb8cb08765",
+      "dimensions": [
+        394,
+        251
+      ],
+      "board_selector": ".arena",
+      "capture_status": "PASS"
+    },
+    {
+      "id": "game-031",
+      "previewSHA256": "5b3c3c6ef1e5eedc3c8c2e302b09e233e2b14efa9a9c4c1b2461bf04b977e425",
+      "sourceSHA256": "c300d8e069c7a22b864b3a212ddaf154b17b987ff1336d15ff2f7dae6f8e32f6",
+      "dimensions": [
+        394,
+        430
+      ],
+      "board_selector": ".arena",
+      "capture_status": "PASS"
+    },
+    {
+      "id": "game-032",
+      "previewSHA256": "e2016dc443201655c1b058e9c10797b45718983cba457615d8f272fc21b1f3ce",
+      "sourceSHA256": "71bb3749a6a6f3f73a3d2af23fb1b13d6a015bfe48f96e6fcaad9bf657557835",
+      "dimensions": [
+        394,
+        323
+      ],
+      "board_selector": ".arena",
+      "capture_status": "PASS"
+    },
+    {
+      "id": "game-033",
+      "previewSHA256": "c40a6405f9f0096cea804bfa2a61f063981abe09c26717baa6e6bde9ef32ba16",
+      "sourceSHA256": "65461cd6554c547c4c11325d38fc545ab324278ff14b50b864e68b1ea98cd815",
+      "dimensions": [
+        394,
+        495
+      ],
+      "board_selector": ".arena",
+      "capture_status": "PASS"
+    },
+    {
+      "id": "game-034",
+      "previewSHA256": "d285e5aa127211ad3eb89ce1a0a97d9b97c5444d30e14ce3e2a585a60a40b845",
+      "sourceSHA256": "7ae8b8e78ea43e672fe058a1ffd7fbae73fcabb6a2fa56680e423a5674771ab5",
+      "dimensions": [
+        394,
+        354
+      ],
+      "board_selector": ".arena",
+      "capture_status": "PASS"
+    },
+    {
+      "id": "game-035",
+      "previewSHA256": "d699f2b4d062f0825fef95964437a7910cd8cb15f3646b64c325dceb3b5ccf91",
+      "sourceSHA256": "5da2df7209449af63854da745be66a3b79e3914936f8dea7d74fceddd3eb8d51",
+      "dimensions": [
+        394,
+        263
+      ],
+      "board_selector": ".arena",
+      "capture_status": "PASS"
+    },
+    {
+      "id": "game-036",
+      "previewSHA256": "7a4e8b5d19b7c40feffa376a6481f2ee227ce2d546dcdb1055652e786be3bf25",
+      "sourceSHA256": "c7e9ed254f3ea8a02913dbc059bd1cad3d7d000f1a28868af71c0b834a387934",
+      "dimensions": [
+        233,
+        520
+      ],
+      "board_selector": ".arena",
+      "capture_status": "PASS"
+    },
+    {
+      "id": "game-037",
+      "previewSHA256": "9510d4988ea8cd53e883f9eb5ab6ff4999bf4714cfa65d65cd2efd6c50460d45",
+      "sourceSHA256": "5044ef9fbc90300eab43aa87e63eba3f851049e204e68d316b3af8d79c57970d",
+      "dimensions": [
+        394,
+        515
+      ],
+      "board_selector": ".arena",
+      "capture_status": "PASS"
+    },
+    {
+      "id": "game-038",
+      "previewSHA256": "446a7decc3ad4c0572e249923f08e8fbdfc1c54fd119d7b28ac993ea0a9b4b48",
+      "sourceSHA256": "830d82b3370464d1095b8e7dadc2433086becc0f56d552bf0459a8c5e09c448a",
+      "dimensions": [
+        394,
+        510
+      ],
+      "board_selector": ".arena",
+      "capture_status": "PASS"
+    },
+    {
+      "id": "game-039",
+      "previewSHA256": "8910712cb6cf5e4e1a4ae1307ddbcb75804580fc1a7dfe754b1280c4c8b37379",
+      "sourceSHA256": "ec0d8bb1df07e6db6fc7b154db166f2150bf4cbac45820c44384363c7e6595e7",
+      "dimensions": [
+        394,
+        331
+      ],
+      "board_selector": ".arena",
+      "capture_status": "PASS"
+    },
+    {
+      "id": "game-040",
+      "previewSHA256": "46474e611a3a85cdec0feb283468e58387e7c66c23be0dc787bb74f34803c586",
+      "sourceSHA256": "37deb8ae7b2197ac6c8edf67d05979d4f29295e068c3769609ce7f2d72fd0bf3",
+      "dimensions": [
+        394,
+        286
+      ],
+      "board_selector": ".arena",
+      "capture_status": "PASS"
+    },
+    {
+      "id": "game-041",
+      "previewSHA256": "a8e7d483a079bfbfbf47ba699ac9e5c4cd61b296ad7f5afb6c95db35dfaa13f4",
+      "sourceSHA256": "15120fed33c46ec915b2a81d737bb5be1ff1cf05ad427ddd1abf9329ac4340e3",
+      "dimensions": [
+        406,
+        302
+      ],
+      "board_selector": "#stage",
+      "capture_status": "PASS"
+    },
+    {
+      "id": "game-042",
+      "previewSHA256": "a2f459370b929832a483ab1a20b3cf2ac322effed3e5b329ba946f01a2908b10",
+      "sourceSHA256": "deac70737211064a26854930f89da951fdfed39e1ee7e330a959524673db62a2",
+      "dimensions": [
+        406,
+        271
+      ],
+      "board_selector": "#stage",
+      "capture_status": "PASS"
+    },
+    {
+      "id": "game-043",
+      "previewSHA256": "a6b3ae5efff0e4391bb24dbc9fb5a4955e93807af9352bf923f6c8d493431bd3",
+      "sourceSHA256": "808bd498b28caf676b2836d4776303fdc5455251bd85af7d478969b7fd61a077",
+      "dimensions": [
+        351,
+        520
+      ],
+      "board_selector": "#stage",
+      "capture_status": "PASS"
+    },
+    {
+      "id": "game-044",
+      "previewSHA256": "27a515e0d77eb35d82301868ca421302048b13936e8b1bd5ccdd408df1180440",
+      "sourceSHA256": "2deb9665e36753c0ea5d1947d3a773c2d9abc4279300fdaffcb50263c33b6d37",
+      "dimensions": [
+        406,
+        396
+      ],
+      "board_selector": "#stage",
+      "capture_status": "PASS"
+    },
+    {
+      "id": "game-045",
+      "previewSHA256": "83f47b961d5919281f6c72849ee3c0e5b16bd85f3e27adc7aa74bc9df779e124",
+      "sourceSHA256": "20c23b53d1e772a0ca40a0de0ade32221bf0afe3fd9234c6104df4297cb153ab",
+      "dimensions": [
+        406,
+        271
+      ],
+      "board_selector": "#stage",
+      "capture_status": "PASS"
+    },
+    {
+      "id": "game-046",
+      "previewSHA256": "101fd53d6cf25b85815a00b5d2fd8fb558765c3d71c08a90ed723d7454493acf",
+      "sourceSHA256": "d382485ef27cceb54737575b9c9165080a95fc0835f2ade0470df11356fcb033",
+      "dimensions": [
+        406,
+        286
+      ],
+      "board_selector": "#stage",
+      "capture_status": "PASS"
+    },
+    {
+      "id": "game-047",
+      "previewSHA256": "ae475fe700f9ee93fbcabf24b4b0381fc700c210daa982ad7ef93d3e6305b0d9",
+      "sourceSHA256": "179abb5c82d539261c045d9cc9551ed3780d0235de1bba1256719ef75cf56abf",
+      "dimensions": [
+        406,
+        271
+      ],
+      "board_selector": "#stage",
+      "capture_status": "PASS"
+    },
+    {
+      "id": "game-048",
+      "previewSHA256": "21423e6a3785fcf9cf6e0a0628b0fe3027a47cc80d76ce2252686526c8031b54",
+      "sourceSHA256": "438d02dba4e862b04a08c2a4d60254aecec0f41e9881367a8d524d34c1dbeaf0",
+      "dimensions": [
+        406,
+        282
+      ],
+      "board_selector": "#stage",
+      "capture_status": "PASS"
+    },
+    {
+      "id": "game-049",
+      "previewSHA256": "b5a839cc425d866f43824984e6f503dd98e8dd20e19eeeab8218c715e2e22351",
+      "sourceSHA256": "162177f88d3cbaac84e4fa60c7ef9083e6b59ab6b5689034de56d60f17fa8d3e",
+      "dimensions": [
+        406,
+        380
+      ],
+      "board_selector": "#stage",
+      "capture_status": "PASS"
+    },
+    {
+      "id": "game-050",
+      "previewSHA256": "7b5da47a5ba2969903ac675f975882953967931943a7719a4696fc3f786d51e4",
+      "sourceSHA256": "7d247a63703220e7a019201929f36486d75fd9b2de7dd7285ee1b1b2bf1886f0",
+      "dimensions": [
+        406,
+        352
+      ],
+      "board_selector": "#stage",
+      "capture_status": "PASS"
+    },
+    {
+      "id": "game-051",
+      "previewSHA256": "823e46671dc49a84076d6624626c70e944acd49fd68dd79dd8110d9b8241841e",
+      "sourceSHA256": "f364bf8996755c2fb6821ff35f080ab04770fbf01ee4247773f320a3195ca9dc",
+      "dimensions": [
+        406,
+        271
+      ],
+      "board_selector": "#stage",
+      "capture_status": "PASS"
+    },
+    {
+      "id": "game-052",
+      "previewSHA256": "5bcef590a1e8af346f2346ba8dc2849336c56e2b87dc654b36c64643d060736a",
+      "sourceSHA256": "7699a2f724eb42b9fb72c0ac079c3405cdb7d7070c24ebd19cbc22e3a4173b1c",
+      "dimensions": [
+        406,
+        444
+      ],
+      "board_selector": "#stage",
+      "capture_status": "PASS"
+    },
+    {
+      "id": "game-053",
+      "previewSHA256": "73b0cb979cee2ab9de1739a08542279fe231b3e061e0139e2504725c35e8bdf3",
+      "sourceSHA256": "16fccba3e247984d58b170d998542d4a00cce92f935e01abde19ff5f3db1743f",
+      "dimensions": [
+        397,
+        520
+      ],
+      "board_selector": "#stage",
+      "capture_status": "PASS"
+    },
+    {
+      "id": "game-054",
+      "previewSHA256": "76da52211660227ffe931acd81bce9c7b39d3f22af3815516fd94dddc8e1a250",
+      "sourceSHA256": "00ee3155bb22ff6af2cebdef5ba00e3f4da13354f0b17572215063080b4e0ab1",
+      "dimensions": [
+        406,
+        271
+      ],
+      "board_selector": "#stage",
+      "capture_status": "PASS"
+    },
+    {
+      "id": "game-055",
+      "previewSHA256": "abb58d10feca11cc88ea271b34660e276479219a249f60a3ab8f41291144cad0",
+      "sourceSHA256": "f1b55a98b56616175558984aedb97ae7fde20d03d1634c0111d43ba3d118ceb2",
+      "dimensions": [
+        406,
+        302
+      ],
+      "board_selector": "#stage",
+      "capture_status": "PASS"
+    },
+    {
+      "id": "game-056",
+      "previewSHA256": "d3ffcc75b6af0f27a23748c1061f0b74d9bdc5da4fc97829b5eb85e2c52167fb",
+      "sourceSHA256": "4b4e109d131c2bad4ab1a68f2a4d7e27c68ad1b53dc9c0c7c92e63dbb31afc3e",
+      "dimensions": [
+        406,
+        271
+      ],
+      "board_selector": "#stage",
+      "capture_status": "PASS"
+    },
+    {
+      "id": "game-057",
+      "previewSHA256": "fd6d84817b341e212804d810b0575e9539b9c039dbc95cced12c67517386b7fa",
+      "sourceSHA256": "89323069b6c2e9526903849c0cfec5b5b57054c313ce1a8d4c53df0961e1feed",
+      "dimensions": [
+        340,
+        520
+      ],
+      "board_selector": "#stage",
+      "capture_status": "PASS"
+    },
+    {
+      "id": "game-058",
+      "previewSHA256": "018c17c100e3b96f526b7811d495ff021affa516aa5fd5afdfad1fa5def5600f",
+      "sourceSHA256": "90f02d1638d7738910ee31eb4d8e4c546e987df6061e696f79b1923dae9b2a78",
+      "dimensions": [
+        406,
+        298
+      ],
+      "board_selector": "#stage",
+      "capture_status": "PASS"
+    },
+    {
+      "id": "game-059",
+      "previewSHA256": "1b783368689e4187f58ff04f04b074e9f48f811c96388319335a4341bbe74e11",
+      "sourceSHA256": "912c718836b6f87512ce1525e67cdf33f784d4856a1d98927828fd1bfd034a6c",
+      "dimensions": [
+        406,
+        384
+      ],
+      "board_selector": "#stage",
+      "capture_status": "PASS"
+    },
+    {
+      "id": "game-060",
+      "previewSHA256": "33fecd091634fc006f1ce4424c7a29415a7cfbd88134e3ba5670697ec1e9b687",
+      "sourceSHA256": "64e7847682cbf1d164a688f90535c67c1ee4163f86047185df43c365a358e55c",
+      "dimensions": [
+        406,
+        271
+      ],
+      "board_selector": "#stage",
+      "capture_status": "PASS"
+    },
+    {
+      "id": "game-061",
+      "previewSHA256": "905f60ce67a856c88742348fa3c29e4fbce90123059fa8895e33978f9af710a8",
+      "sourceSHA256": "8f92fc621f666e9a06c61093cd80146b739b47d6d158b490a5727052849c2699",
+      "dimensions": [
+        964,
+        564
+      ],
+      "board_selector": "native high-DPI isolated gameplay board screenshot, in-progress route for 071",
+      "capture_status": "PASS"
+    },
+    {
+      "id": "game-062",
+      "previewSHA256": "fddc19ccf9d938ed20dc762d14aaa915dfc01a2133eecf85b7f65b40bef2f4b1",
+      "sourceSHA256": "08eb3937fa8da56dd7e8c630f51b4634bf8a06e5fa1e3d9d4400dbc3b7acdfba",
+      "dimensions": [
+        372,
+        218
+      ],
+      "board_selector": "#scene",
+      "capture_status": "PASS"
+    },
+    {
+      "id": "game-063",
+      "previewSHA256": "5f7b192c7ca52f0bf463b08b6476183eb8b72c3e3353c637840b5be8a8ce4d37",
+      "sourceSHA256": "7efa9b5bd5985183b85ee0f760a8448750a60e4e771ed8560a00d2e03600d035",
+      "dimensions": [
+        372,
+        218
+      ],
+      "board_selector": "#scene",
+      "capture_status": "PASS"
+    },
+    {
+      "id": "game-064",
+      "previewSHA256": "3979634749eec5f5994685e81925f8dad1ee4fb99086064cebdae1e1db04a22e",
+      "sourceSHA256": "aade1b0c94fc721a75823a32ceb335f54698bbbb64189430dadc78ae813a9413",
+      "dimensions": [
+        372,
+        218
+      ],
+      "board_selector": "#scene",
+      "capture_status": "PASS"
+    },
+    {
+      "id": "game-065",
+      "previewSHA256": "1d068c2b9fad11eb0884ccb0ba4594ea6fc6fe63183a4685add4d154fddad3af",
+      "sourceSHA256": "49d8b9f161c8c6a0ace0c900003cd4a036d66065aa2caa28bd30f692d2b3c547",
+      "dimensions": [
+        372,
+        218
+      ],
+      "board_selector": "#scene",
+      "capture_status": "PASS"
+    },
+    {
+      "id": "game-066",
+      "previewSHA256": "ce2204c6b7127eb544e61b6ec94593acd765e0ad35f99dbdd4262bd519d2da6a",
+      "sourceSHA256": "07d7d571788774a85029c0e490a9aedbf71cc7e33e6a3f7ec367ff58439afbb5",
+      "dimensions": [
+        372,
+        218
+      ],
+      "board_selector": "#scene",
+      "capture_status": "PASS"
+    },
+    {
+      "id": "game-067",
+      "previewSHA256": "1626165d147d33eef5b4c8285eff24af2a7aad491f0625d9dfa3ba34d84e00c1",
+      "sourceSHA256": "01ed781a965945d884d0ce5621fa53997a228993fdf4a7f77ac571e5d1be57af",
+      "dimensions": [
+        372,
+        218
+      ],
+      "board_selector": "#scene",
+      "capture_status": "PASS"
+    },
+    {
+      "id": "game-068",
+      "previewSHA256": "2cce2b42344af5ddefea09311d37ff738bcea05be0956d039f3a7fa1045fbbb5",
+      "sourceSHA256": "70f40b81afa80e992c5bd92b83440d406d22f89251d5627849fc0a02e61dd3ec",
+      "dimensions": [
+        332,
+        195
+      ],
+      "board_selector": "prior actual isolated .scene QA board screenshot",
+      "capture_status": "PASS"
+    },
+    {
+      "id": "game-069",
+      "previewSHA256": "37c507f4dbfe62cb7f91262f08234cd0d01ac44581d13bda817421f42f29fcba",
+      "sourceSHA256": "db09d9a7f06bfadab69f647c133dae2e8805f282803ebc061cb4dfc35f09c4bf",
+      "dimensions": [
+        332,
+        195
+      ],
+      "board_selector": "prior actual isolated .scene QA board screenshot",
+      "capture_status": "PASS"
+    },
+    {
+      "id": "game-070",
+      "previewSHA256": "5976780995b7ec0361cc71496f15bb816cc1cd059e5940ce65b141fd64f62011",
+      "sourceSHA256": "2d4725d9a949dcd0984e2cc808b16aa73848e718ac7d25e545a5044c11f0dcf2",
+      "dimensions": [
+        332,
+        195
+      ],
+      "board_selector": "prior actual isolated .scene QA board screenshot",
+      "capture_status": "PASS"
+    },
+    {
+      "id": "game-071",
+      "previewSHA256": "ab9c6b946371f5838513eeefa08ce4aea61151b27cea158e39ed978d18728629",
+      "sourceSHA256": "ebc57113827cc27bcb2083a4a515b93315d679889459daf4534e8bef8e22428d",
+      "dimensions": [
+        964,
+        564
+      ],
+      "board_selector": "native high-DPI isolated gameplay board screenshot, in-progress route for 071",
+      "capture_status": "PASS"
+    },
+    {
+      "id": "game-072",
+      "previewSHA256": "1fedf0b9d2997ce17be517cd605fa74cd1ea54a47f38af9e746becebc6b9bffe",
+      "sourceSHA256": "1395e8e4e92ea66e5933634aebbc746d1871678920a110590bb87e93695a8a94",
+      "dimensions": [
+        332,
+        195
+      ],
+      "board_selector": "prior actual isolated .scene QA board screenshot",
+      "capture_status": "PASS"
+    },
+    {
+      "id": "game-073",
+      "previewSHA256": "1f3c795b79c4dd99080632044efe2735c7f428b8487757b47e01eb3e29161dfe",
+      "sourceSHA256": "bca40f4b29b51c354769a974159e52f0fa5b3a3a9be1c466de9529b730fbc959",
+      "dimensions": [
+        964,
+        564
+      ],
+      "board_selector": "native high-DPI isolated gameplay board screenshot, in-progress route for 071",
+      "capture_status": "PASS"
+    },
+    {
+      "id": "game-074",
+      "previewSHA256": "ce3259be252f741756c2fb1d92dd4b3852a8d4e2b7ea102a0365047d98ca968e",
+      "sourceSHA256": "50b023a41a33ae81705355d88f09ee52b545e738a88e5ae8466d1f5c6fab01ce",
+      "dimensions": [
+        332,
+        195
+      ],
+      "board_selector": "prior actual isolated .scene QA board screenshot",
+      "capture_status": "PASS"
+    },
+    {
+      "id": "game-075",
+      "previewSHA256": "00d429b2166e94967ba0579978fd3b78ca538bed4cefaed978c0b592043f3b36",
+      "sourceSHA256": "6b0d7fb71f7be61c7306f6469c383d795dad8951f2818bca534496cb319f6c13",
+      "dimensions": [
+        332,
+        195
+      ],
+      "board_selector": "prior actual isolated .scene QA board screenshot",
+      "capture_status": "PASS"
+    },
+    {
+      "id": "game-076",
+      "previewSHA256": "3b57e2df58e9ce2ceb5a994c145bc6ddb8469c0c849db8b4a0c614200ff5247a",
+      "sourceSHA256": "d35dbedd8b790a4df090df844364ad913b937ed1b784a175d3f6f72721ebd876",
+      "dimensions": [
+        332,
+        195
+      ],
+      "board_selector": "prior actual isolated .scene QA board screenshot",
+      "capture_status": "PASS"
+    },
+    {
+      "id": "game-077",
+      "previewSHA256": "8fb7816cb3e1c0bbacd68cabe9244732032e9074bbf26f98c374ea4a2e6a78c1",
+      "sourceSHA256": "2fc36ad24e0fe046ef02217a5dfb971c29b3efd1a65f43f903818b1dc4b9f5c9",
+      "dimensions": [
+        332,
+        195
+      ],
+      "board_selector": "prior actual isolated .scene QA board screenshot",
+      "capture_status": "PASS"
+    },
+    {
+      "id": "game-078",
+      "previewSHA256": "f0a6f6d44fe4361649a9cf184f87d136c03fc1128fd573526ad49b39afdde565",
+      "sourceSHA256": "7120ea661bc3b89771a7e4356540d33a6905a3a2e67e33d87a0b2dd1b193abe5",
+      "dimensions": [
+        332,
+        195
+      ],
+      "board_selector": "prior actual isolated .scene QA board screenshot",
+      "capture_status": "PASS"
+    },
+    {
+      "id": "game-079",
+      "previewSHA256": "c159c522847b240a0ba069a8c7601f1a69e417536e43a0b3692deff93ce9b787",
+      "sourceSHA256": "f6a4906e7c0e5421566033f29bbaa48fbf65333682cf520243980df919e52a74",
+      "dimensions": [
+        332,
+        195
+      ],
+      "board_selector": "prior actual isolated .scene QA board screenshot",
+      "capture_status": "PASS"
+    },
+    {
+      "id": "game-080",
+      "previewSHA256": "bddc513d96d135766a69ee6b74009765d2e1efe1473e945a4d80aea02ef8f19f",
+      "sourceSHA256": "7a5c531fda0f94021bd2536bdc45998744cd434ea67a4d9f2107c2e9202f459b",
+      "dimensions": [
+        332,
+        195
+      ],
+      "board_selector": "prior actual isolated .scene QA board screenshot",
+      "capture_status": "PASS"
+    },
+    {
+      "id": "game-081",
+      "previewSHA256": "f37eeca74be3327cc5b30fecb76a6a9c557c87fbfb7a7510e3a9b5720a219246",
+      "sourceSHA256": "fd7841c3052690653dde4c6ff7986eb98f1ee9ac038ed61f82a6dc7f931c2220",
+      "dimensions": [
+        358,
+        493
+      ],
+      "board_selector": "prior actual isolated gameplay stage crop",
+      "capture_status": "PASS"
+    },
+    {
+      "id": "game-082",
+      "previewSHA256": "452ff4a7c2055fd9e3e185a2712e6bce8b90063d31a496164cd27cc43f73962c",
+      "sourceSHA256": "b9d8d5b0588f91293a4eeebe59b20f8dbb545f4a705402f6b3464eccb2cee714",
+      "dimensions": [
+        358,
+        493
+      ],
+      "board_selector": "prior actual isolated gameplay stage crop",
+      "capture_status": "PASS"
+    },
+    {
+      "id": "game-083",
+      "previewSHA256": "47b82faf001878cfe0acab3e97307612ef64edde0f4d22ef18414ebbf7b23a2f",
+      "sourceSHA256": "3b462dea7be6c348677787471df4a1234e1cff6e9d54743bfd555583cc31d0c0",
+      "dimensions": [
+        358,
+        277
+      ],
+      "board_selector": "prior actual isolated gameplay stage crop",
+      "capture_status": "PASS"
+    },
+    {
+      "id": "game-084",
+      "previewSHA256": "9468cd381cb30939db3c99f7e04cc528d624c59e77e2f66a855e74a8eb16e9ef",
+      "sourceSHA256": "cf78df2263b12197022365bce1c0f6e913d7c343e9b0004b581676eb815ffec6",
+      "dimensions": [
+        358,
+        493
+      ],
+      "board_selector": "prior actual isolated gameplay stage crop",
+      "capture_status": "PASS"
+    },
+    {
+      "id": "game-085",
+      "previewSHA256": "3b377cc856d6aff03f76d5ffbf2cbac5cf4289b38ae3cfd4a00ef903c501d3f8",
+      "sourceSHA256": "2b303665c5aaa6a0af041cde5ee38256c77917e8899656f0eec9c74f3a5026d3",
+      "dimensions": [
+        358,
+        493
+      ],
+      "board_selector": "prior actual isolated gameplay stage crop",
+      "capture_status": "PASS"
+    },
+    {
+      "id": "game-086",
+      "previewSHA256": "ba28a5c73517286cdd583e020d755b1f2e2251d482f86d25b31b68d893152993",
+      "sourceSHA256": "80a72a7c3d6df940d1258dc3509b646977af7386a0d8bf984a18b013a998b53c",
+      "dimensions": [
+        358,
+        184
+      ],
+      "board_selector": "prior actual isolated gameplay stage crop",
+      "capture_status": "PASS"
+    },
+    {
+      "id": "game-087",
+      "previewSHA256": "b46766599328d6b861223655aa4fe2ed094399e6088ef3cb814e849df87677a4",
+      "sourceSHA256": "068c8a9e476ba89c2009670b2fcbe1425bed0dee2d609fac738c640097e64026",
+      "dimensions": [
+        358,
+        493
+      ],
+      "board_selector": "prior actual isolated gameplay stage crop",
+      "capture_status": "PASS"
+    },
+    {
+      "id": "game-088",
+      "previewSHA256": "086ba4f44f296345034c4cd5811d8e263984804d29db4f5e36ff2912fbc1bdae",
+      "sourceSHA256": "e0456882155699335a031cb692b2d4e3d7489acd7d04a3275efb269655db66a5",
+      "dimensions": [
+        358,
+        512
+      ],
+      "board_selector": "prior actual isolated gameplay stage crop",
+      "capture_status": "PASS"
+    },
+    {
+      "id": "game-089",
+      "previewSHA256": "23a0b15d6a7de205b39f49c60e834b58017df8aee980280a64e999dc2b472073",
+      "sourceSHA256": "926e969f38e6ba79c02e9613b2df08b5b8d333547c5723a58ce477e4ab8f717d",
+      "dimensions": [
+        358,
+        493
+      ],
+      "board_selector": "prior actual isolated gameplay stage crop",
+      "capture_status": "PASS"
+    },
+    {
+      "id": "game-090",
+      "previewSHA256": "d1515fed0cab8c2d03da7b976e2a2c2e51e90d21dfb5e6c4e917ee7f7825d20b",
+      "sourceSHA256": "ff31882db02d4b597a79ec34a5679d4b8c5e93a3ffd651d303f7a6d29ad356d9",
+      "dimensions": [
+        344,
+        520
+      ],
+      "board_selector": "prior actual isolated gameplay stage crop",
+      "capture_status": "PASS"
+    },
+    {
+      "id": "game-091",
+      "previewSHA256": "20befafe05581aba9042cab32a896496b553775ebd7ef398a9972a10c91fd4fe",
+      "sourceSHA256": "e8faf802b2b49038edacfc604e5e2805aba4f2ec63735ec9c681e335470856eb",
+      "dimensions": [
+        876,
+        454
+      ],
+      "board_selector": "native high-DPI isolated gameplay board screenshot, in-progress route for 071",
+      "capture_status": "PASS"
+    },
+    {
+      "id": "game-092",
+      "previewSHA256": "d21cc8bb3c51f3ac271dc83e9bfb26e7cb9fa46ddd08b2227d3711485599de9e",
+      "sourceSHA256": "d20f095f94607aa15513bf5dfcf041e69fecf97c91d58990d773a06cfe043eeb",
+      "dimensions": [
+        358,
+        173
+      ],
+      "board_selector": "prior actual isolated gameplay stage crop",
+      "capture_status": "PASS"
+    },
+    {
+      "id": "game-093",
+      "previewSHA256": "4f3e681e23ed6fe9a18ab8b0cf59dc98f555d73346b85c0cc2e88ed427ea0f91",
+      "sourceSHA256": "63c11bb8f203de349b5927a679fd862cee8521db3abe98928c119e5aa7d9b26f",
+      "dimensions": [
+        358,
+        445
+      ],
+      "board_selector": "prior actual isolated gameplay stage crop",
+      "capture_status": "PASS"
+    },
+    {
+      "id": "game-094",
+      "previewSHA256": "afd48cdf2f1793d0c0b639b64cddd7f2c55d8694fc9151fa6f8f47ba3755d5c8",
+      "sourceSHA256": "732d2b7c088f1474c5befdf1da72e18edf6a04825e65f78baedcdcaa6f5eb2a7",
+      "dimensions": [
+        358,
+        408
+      ],
+      "board_selector": "prior actual isolated gameplay stage crop",
+      "capture_status": "PASS"
+    },
+    {
+      "id": "game-095",
+      "previewSHA256": "4802c574d6aa2f765a4d41e48c8349b5eaf392eef5b3f11a6d6fc14a3f41c549",
+      "sourceSHA256": "f75c6b9847f805963e6db6c3b70ca3db82d1dca645fe8e11f613181a89c1aca7",
+      "dimensions": [
+        358,
+        174
+      ],
+      "board_selector": "prior actual isolated gameplay stage crop",
+      "capture_status": "PASS"
+    },
+    {
+      "id": "game-096",
+      "previewSHA256": "53d1f336f92dbdebba5e8dc25e7f3d2fb4b55546a61f5f98ed5f7e3d6a413d31",
+      "sourceSHA256": "9a7bff31906f6afc87fb0d8aeecfea49867505e549f9ecb91a8f3d9c3be2ecf4",
+      "dimensions": [
+        358,
+        259
+      ],
+      "board_selector": "prior actual isolated gameplay stage crop",
+      "capture_status": "PASS"
+    },
+    {
+      "id": "game-097",
+      "previewSHA256": "6ead7ec4cfab423e07b0fb8716ddd38e6c626ef0d43a4212a099aa85b522253d",
+      "sourceSHA256": "dfc14c4f6a8ae894bf2984213ae9117d678148295e0e576a180e0f9b3c79a624",
+      "dimensions": [
+        358,
+        229
+      ],
+      "board_selector": "prior actual isolated gameplay stage crop",
+      "capture_status": "PASS"
+    },
+    {
+      "id": "game-098",
+      "previewSHA256": "8687b2997079b96c473af3df822f917696c61864c2670f8d83c551ae75bdd343",
+      "sourceSHA256": "c882099fe3204e413c26fa03f72f605c6e8e35a190839ab7a6923e86f25871c0",
+      "dimensions": [
+        358,
+        209
+      ],
+      "board_selector": "prior actual isolated gameplay stage crop",
+      "capture_status": "PASS"
+    },
+    {
+      "id": "game-099",
+      "previewSHA256": "c2f470badeec52e1f9a3d566f355758a26ed522fc543bbf1a47867f036277fe3",
+      "sourceSHA256": "39fd48adece5b2e92a1082fb5afb96068124123f30e0ee5388f0080afef62560",
+      "dimensions": [
+        358,
+        417
+      ],
+      "board_selector": "prior actual isolated gameplay stage crop",
+      "capture_status": "PASS"
+    },
+    {
+      "id": "game-100",
+      "previewSHA256": "189c06d641d7f37979b005b41cd4d05ca4e27b6af57e160151a0f553986e610a",
+      "sourceSHA256": "cbbf887ec0bb7ac0b619be5d006b25fcb223d6cac2bc59910da6a7688517e652",
+      "dimensions": [
+        315,
+        520
+      ],
+      "board_selector": "prior actual isolated gameplay stage crop",
+      "capture_status": "PASS"
+    }
+  ]
+}

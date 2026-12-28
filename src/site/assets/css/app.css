@@ -2196,3 +2196,37 @@ body{min-width:0;max-width:100%}
 .arcade-home-promo{display:grid;grid-template-columns:1.25fr .75fr;gap:20px;align-items:center;border-radius:20px;background:#0b1f35;color:#fff;border:1px solid #365573;padding:clamp(18px,4vw,38px);margin-bottom:24px;overflow:hidden}
 .arcade-home-promo h2{font-size:clamp(26px,5vw,48px);line-height:1.15;margin:6px 0;color:#a5ff8c}.arcade-home-promo p{margin:6px 0;color:#e0f1ff}.arcade-home-promo p:first-child{font-size:12px;letter-spacing:.1em;font-weight:800}.arcade-home-cta{display:inline-flex;color:#071321;background:#9bff7a;border-radius:9px;min-height:46px;align-items:center;padding:10px 20px;font-weight:900;margin-top:12px}.arcade-home-art{display:grid;grid-template-columns:1fr 1fr;gap:10px;transform:rotate(-5deg);max-width:220px;margin:auto;min-width:0}.arcade-home-art span{display:grid;place-items:center;aspect-ratio:1;border-radius:18%;background:#263b58;color:#97ffb4;font-size:clamp(25px,5vw,52px);line-height:1}.arcade-home-art span:nth-child(2){color:#ffba70}.arcade-home-art span:nth-child(3){color:#d8adff}.arcade-home-art span:nth-child(4){color:#a6e3ff}
 @media(max-width:360px){.arcade-home-promo{grid-template-columns:1fr}.arcade-home-art{display:none}}
+/* Arcade discovery banner uses the real game boards rather than generic symbols. */
+.arcade-home-promo{background:#191e25;border-color:#3b4447;border-radius:18px;grid-template-columns:1fr 1.25fr;padding:clamp(18px,3vw,34px);gap:24px}
+.arcade-home-copy{min-width:0;word-break:keep-all}.arcade-home-copy h2{color:#c1ff65;font-size:clamp(25px,4vw,46px);letter-spacing:-.04em}.arcade-home-copy h2 strong{font-size:1.25em}
+.arcade-home-copy p{color:#d9e2df;line-height:1.45}
+.arcade-home-cta{background:#c1ff65;color:#161b20!important;border-radius:8px}
+.arcade-home-preview{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;min-width:0}
+.arcade-home-preview a{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;background:#10151e;border:1px solid #414958;border-radius:10px;overflow:hidden;text-decoration:none;color:#f6f7f7}
+.arcade-home-preview img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:contain;background:#141a23}
+.arcade-home-preview strong{display:block;padding:6px 3px 8px;font-size:13px;line-height:1.25;text-align:center;word-break:keep-all}
+@media(max-width:640px){.arcade-home-promo{grid-template-columns:1fr;gap:12px;padding:16px}.arcade-home-copy h2{font-size:29px;margin:4px 0}.arcade-home-copy p{font-size:13px}.arcade-home-cta{min-height:42px;margin-top:8px}.arcade-home-preview{gap:7px}}
+/* Keep the existing character/test experience secondary to the arcade launch. */
+.page-shell>.arcade-home-promo+.hero{min-height:0;grid-template-columns:minmax(0,1.5fr) minmax(140px,.65fr);gap:20px;padding:20px 24px;background:#fbfaff;border:1px solid #ddd8ed;border-radius:18px;color:#26213c;box-shadow:none}
+.page-shell>.arcade-home-promo+.hero .eyebrow{color:#6145a7;font-size:12px;margin:0 0 5px}
+.page-shell>.arcade-home-promo+.hero h1{font-size:clamp(26px,3.1vw,38px);line-height:1.17;letter-spacing:-.035em;margin:4px 0 7px;word-break:keep-all}
+.page-shell>.arcade-home-promo+.hero h1 br{display:none}
+.page-shell>.arcade-home-promo+.hero h1 span{color:#6145a7;margin-inline-start:.2em}
+.page-shell>.arcade-home-promo+.hero .hero-copy{font-size:14px;color:#5e5474;line-height:1.45;margin:0 0 12px}
+.page-shell>.arcade-home-promo+.hero .hero-copy br{display:none}
+.page-shell>.arcade-home-promo+.hero .hero-actions{gap:8px}
+.page-shell>.arcade-home-promo+.hero .primary-button{min-height:39px;padding:0 16px;border:1px solid #d1c5ef;border-radius:8px;background:#ebe4fb;color:#53318f;box-shadow:none;font-size:13px}
+.page-shell>.arcade-home-promo+.hero .free-chip{color:#685c82;font-size:12px}
+.page-shell>.arcade-home-promo+.hero .fun-sound-toggle{min-height:39px;padding:7px 10px;border-color:#c6bcdf;border-radius:8px;font-size:12px;color:#53466d}
+.page-shell>.arcade-home-promo+.hero .hero-visual{min-height:0;max-width:270px;justify-self:center;width:100%}
+.page-shell>.arcade-home-promo+.hero .fun-hero-art{max-height:154px;width:100%;height:auto;object-fit:contain;border-radius:10px;box-shadow:none}
+@media(max-width:640px){
+ .page-shell>.arcade-home-promo+.hero{grid-template-columns:minmax(0,1.3fr) minmax(90px,.7fr);padding:13px;gap:10px}
+ .page-shell>.arcade-home-promo+.hero h1{font-size:23px;line-height:1.2}
+ .page-shell>.arcade-home-promo+.hero .eyebrow{font-size:10px}
+ .page-shell>.arcade-home-promo+.hero .hero-copy{font-size:12px;margin:0 0 9px}
+ .page-shell>.arcade-home-promo+.hero .hero-actions{gap:5px}
+ .page-shell>.arcade-home-promo+.hero .primary-button,.page-shell>.arcade-home-promo+.hero .fun-sound-toggle{min-height:36px;padding:6px 9px;font-size:11px;border-radius:7px}
+ .page-shell>.arcade-home-promo+.hero .hero-visual{position:relative;max-width:150px;inset:auto}
+ .page-shell>.arcade-home-promo+.hero .fun-hero-art{max-height:130px;border-radius:8px}
+}
