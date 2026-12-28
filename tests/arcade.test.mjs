@@ -20,7 +20,14 @@ test('exact approved game inventory, complete unique titles and bilingual catalo
 });
 test('SEO pages exactly match approved game routes and embedded games cannot connect to network',async()=>{
  const base='dist/';
+ const buildMeta=JSON.parse(await readFile(base+'build-meta.json','utf8'));
+ const verifyWrapperAds=html=>{
+  assert.equal(html.includes('meta name="google-adsense-account"'),buildMeta.integrations.adsense);
+  assert.equal(html.includes('pagead2.googlesyndication.com/pagead/js/adsbygoogle.js'),buildMeta.integrations.adsense);
+  assert.doesNotMatch(html,/<ins\b[^>]*class="adsbygoogle"|ADSENSE_SLOT:/);
+ };
  const hub=await readFile(base+'arcade/index.html','utf8');
+ verifyWrapperAds(hub);
  assert.equal((hub.match(/class="arcade-card"/g)||[]).length,100);
  assert.match(hub,/100/);
  const sitemap=await readFile(base+'sitemap.xml','utf8');
@@ -38,6 +45,7 @@ test('SEO pages exactly match approved game routes and embedded games cannot con
   assert.doesNotMatch(inner,/<script[^>]+src="https?:\/\//i);
   assert.doesNotMatch(inner,/\b(?:fetch|XMLHttpRequest|WebSocket|EventSource)\s*\(/);
   assert.ok(inner.includes('dtl100:')&&inner.includes('postMessage'));
-  assert.doesNotMatch(outer,/adsbygoogle|gtag\(/);
+  verifyWrapperAds(outer);
+  assert.doesNotMatch(inner,/google-adsense-account|adsbygoogle|googletagmanager|gtag\(/);
  }
 });

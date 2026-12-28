@@ -786,7 +786,7 @@ for (const game of miniGames.filter((item) => item.status === 'published')) {
 const arcadeRoutes = await writeArcade({
   outputDirectory,...arcade,
   seoFor: (route,title,description,game) => createSeoHead({
-    route,title,description,integrations:false,ads:false,
+    route,title,description,integrations:true,ads:true,
     schemas:[publisherSchema,websiteSchema,
       createPageSchema({type:game?'WebPage':'CollectionPage',route,title,description}),
       createBreadcrumbSchema([{name:'홈',route:'/'},{name:'게임 아케이드',route:'/arcade/'},...(game?[{name:game.title,route}]:[])]),

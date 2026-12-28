@@ -1029,6 +1029,15 @@ for (const route of [...monetizableRoutes, ...nonMonetizableRoutes]) {
   }
 }
 
+// The crawlable arcade wrapper uses the existing site's verification integration;
+ // the actual playable document must never carry an advertisement or tracking code.
+for (const game of availableArcadeGames) {
+  const inner = await readFile(path.join(outputDirectory, 'arcade/play', game.id+'.html'), 'utf8');
+  if (/google-adsense-account|adsbygoogle|googletagmanager|gtag\(/.test(inner)) {
+    throw new Error(`Embedded arcade game must remain ad-free: ${game.id}`);
+  }
+}
+
 if (!buildMeta.integrations.adsense && hasAdsTxt) {
   throw new Error('ads.txt must not be generated without a real publisher ID.');
 }
