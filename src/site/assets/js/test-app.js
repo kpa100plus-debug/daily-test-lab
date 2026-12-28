@@ -1,5 +1,5 @@
 import { premiumUi } from './premium-ui.js?v=20261226-5';
-import { shareOrCopy, shareStatusMessage, createResultShareTools } from './share-service.js?v=share-20261228-1';
+import { shareOrCopy, shareStatusMessage, createResultShareTools } from './share-service.js?v=share-menu-20261228-2';
 import { awardReward,rewardFeedback } from './reward-service.js';
 import { testCharacterArt, choiceCharacterArt, resultCharacterArt } from './character-art.js';
 import { calculateTestOutcome } from './test-engine.js?v=20261226-2';

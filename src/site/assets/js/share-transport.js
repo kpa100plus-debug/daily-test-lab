@@ -14,10 +14,11 @@ async function copyWithClipboard(text) {
     ]);
   } catch {return false;} finally {clearTimeout(timer);}
 }
-function copyWithSelection(text) {
+function copyWithSelection(text,selectionField) {
   let field,active;
   try {
     active=document.activeElement;
+    if(selectionField){selectionField.focus();selectionField.select();selectionField.setSelectionRange(0,selectionField.value.length);return document.execCommand('copy')===true;}
     field=document.createElement('textarea');
     field.value=text;field.setAttribute('readonly','');field.setAttribute('aria-hidden','true');
     field.style.position='fixed';field.style.inset='-9999px auto auto -9999px';
@@ -63,13 +64,13 @@ export function showManualShare(text,locale="en"){
     return true;
   }catch{dialog?.remove();return false;}
 }
-export async function shareTransport(normalizedData,{forceCopy=false,promptFallback=true,locale="en"}={}) {
+export async function shareTransport(normalizedData,{forceCopy=false,promptFallback=true,locale="en",selectionField}={}) {
   if (!forceCopy && canUseNativeShare(normalizedData)) {
     try {await navigator.share(normalizedData);return {ok:true,method:'shared'};}
     catch(error){if(error?.name==='AbortError')return {ok:false,method:'cancelled'};}
   }
   const copyText=[String(normalizedData.text||'').trim(),String(normalizedData.url||'').trim()].filter(Boolean).join('\n\n');
-  if(await copyWithClipboard(copyText)||copyWithSelection(copyText))return {ok:true,method:'copied'};
+  if(await copyWithClipboard(copyText)||copyWithSelection(copyText,selectionField))return {ok:true,method:'copied'};
   // An explicit, selectable manual field stays available even in in-app browsers
   // that suppress blocking prompts. Manual display never confirms a copy.
   if(promptFallback){

@@ -120,7 +120,7 @@ test('entry scripts and shared locale/content modules use consistent versioned U
   for (const [page, entry] of [['index.html', 'app'], ['test/index.html', 'test-list'],
     ['game/index.html', 'game-list'], ['vote/index.html', 'balance-app'], ['my/index.html', 'my-app']]) {
     const html = await readFile(new URL(`../src/site/${page}`, import.meta.url), 'utf8');
-    const entryVersion = ['app', 'balance-app'].includes(entry) ? '?v=share-20261228-1' : localeVersion;
+    const entryVersion = ['app', 'balance-app'].includes(entry) ? '?v=share-menu-20261228-2' : localeVersion;
     assert.ok(html.includes(`${entry}.js${entryVersion}`), `${page} entry must use its current revision`);
   }
 });

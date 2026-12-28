@@ -3,7 +3,7 @@ import {brandCharacterArt,testCharacterArt,balanceCharacterArt,gameCharacterArt}
 import {awardReward} from './reward-service.js';
 import {renderRewardPanel,funLabels} from './fun-ui.js';
 import {soundEnabled,setSoundEnabled,playEffect} from './fun-sound.js';
-import { shareOrCopy, shareStatusMessage } from './share-service.js?v=share-20261228-1';
+import { shareOrCopy, shareStatusMessage } from './share-service.js?v=share-menu-20261228-2';
 import { isLiveServiceHost } from './runtime-host.js';
 import { getFirebaseServices } from './firebase-client.js?v=qa-host-20261227-1';
 import { hasScheduledDailyContent, normalizeDailyContent, selectDailyContentItem } from './daily-content-engine.js';

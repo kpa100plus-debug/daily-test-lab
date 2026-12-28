@@ -19,7 +19,7 @@ const circ=(x,y,r,fill=accent,stroke='none',sw=1)=>'<circle cx="'+x+'" cy="'+y+'
 const rect=(x,y,w,h,fill,rx=5,stroke='none',sw=1)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+rx+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+sw+'"/>';
 const text=(x,y,t,c=fg,size=11,anchor='start')=>'<text x="'+x+'" y="'+y+'" style="fill:'+c+';font-size:'+size+'px" text-anchor="'+anchor+'">'+esc(t)+'</text>';
 const poly=(points,c=accent,w=3,dash='')=>'<polyline points="'+points.map(p=>p.map(x=>rnd(x,2)).join(',')).join(' ')+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round" '+(dash?'stroke-dasharray="'+dash+'"':'')+'/>';
-const svg=(body,desc='조작 결과를 보여주는 게임 보드')=>'<svg viewBox="0 0 360 210" aria-label="'+esc(desc)+'" role="img"><defs><pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#49606b" stroke-opacity=".28"/></pattern></defs><rect width="360" height="210" rx="12" fill="#172b39"/><rect x="10" y="10" width="340" height="190" rx="9" fill="url(#grid)"/>'+body+'</svg>';
+const svg=(body,desc='조작 결과를 보여주는 게임 보드')=>'<svg viewBox="0 0 360 210" aria-label="'+esc(desc)+'" role="img"><defs><pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#49606b" stroke-opacity=".28"/></pattern></defs><rect width="360" height="210" rx="12" fill="#172b39"/><rect x="10" y="10" width="340" height="190" rx="9" fill="url(#grid)"/>'+body+motionSprite(s)+'</svg>';
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function range(name,label,min,max,step,v,unit=''){return '<label class="control"><span>'+esc(label)+'</span><input type="range" name="'+name+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+v+'" aria-label="'+esc(label)+'" data-unit="'+esc(unit)+'"><output id="v-'+name+'">'+v+unit+'</output></label>'}
 function button(act,label,cls='',attr=''){return '<button type="button" data-act="'+act+'" class="'+cls+'" '+attr+'>'+label+'</button>'}
@@ -28,29 +28,46 @@ function chart(caption,raw){return svg(raw,caption)+'<p class="caption">'+esc(ca
 function getBest(){try{return Math.max(0,Number(localStorage.getItem(key))||0)}catch{return 0}}
 let score=0,level=1,best=getBest(),s={},status='active',attempts=0,ticker=0,message='';
 function stopTimer(){if(ticker){cancelAnimationFrame(ticker);ticker=0}}
+function moving(s){return !!s.motion}
+function animateMotion(s,points,duration,done,options={}){
+ if(s.motion||points.length<2)return false;
+ s.motion={points,duration:Math.max(400,duration),start:performance.now(),pos:[...points[0]],done,reveal:options.reveal||null,kind:options.kind||'ball',progress:0};if(s.motion.reveal)s[s.motion.reveal]=[[...points[0]]];$('game').dataset.motion='active';$('game').dataset.motionProgress='0';feedback('이동 중…');return true;
+}
+function stepMotion(s,t){
+ let m=s.motion;if(!m)return false;let q=clamp((t-m.start)/m.duration,0,1),z=q*(m.points.length-1),i=Math.min(m.points.length-2,Math.floor(z)),f=z-i,a=m.points[i],b=m.points[i+1];m.progress=q;m.pos=[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f];if(m.reveal)s[m.reveal]=[...m.points.slice(0,i+1),m.pos];$('game').dataset.motionProgress=String(rnd(q,3));
+ if(q===1){let done=m.done;s.lastMotion={pos:m.pos,kind:m.kind};s.motion=null;$('game').dataset.motion='idle';done();if(status==='active')paint(true)}return true;
+}
+function motionSprite(s){
+ const m=s.motion;if(!m||m.kind==='balance'||m.kind==='fill')return '';let [x,y]=m.pos;const a=' data-dtl-motion="'+m.kind+'" data-x="'+rnd(x,2)+'" data-y="'+rnd(y,2)+'"';
+ if(m.kind==='ring')return '<circle'+a+' cx="'+x+'" cy="'+y+'" r="11" fill="none" stroke="'+accent+'" stroke-width="4"/>';
+ if(m.kind==='plane')return '<g'+a+' transform="translate('+x+' '+y+')"><path d="M-12 -6L12 0L-8 7L-4 0Z" fill="'+accent+'" stroke="'+fg+'"/></g>';
+ if(['vehicle','boat','train','animal','parcel','item'].includes(m.kind)){let icon={vehicle:'▣',boat:'⛵',train:'▰',animal:'●',parcel:'◆',item:'✦'}[m.kind];return '<g'+a+' transform="translate('+x+' '+y+')">'+rect(-12,-9,24,18,accent,5,fg,1)+text(0,5,icon,'#142333',12,'middle')+'</g>'}
+ return '<circle'+a+' cx="'+x+'" cy="'+y+'" r="7" fill="'+(m.kind==='water'?water:m.kind==='pulse'?green:accent)+'" stroke="'+fg+'" stroke-width="2"/>';
+}
 const game={
 intro:'가장 효율적인 배송 순서를 직접 정하세요. 모든 상점을 한 번씩 방문하고 시장으로 돌아와야 합니다.',
 create(l){let p=l%2?[[0,0],[1,1],[2,4],[4,4],[4,1]]:[[0,0],[1,3],[4,1],[3,4],[2,1]];const dist=(a,b)=>Math.abs(p[a][0]-p[b][0])+Math.abs(p[a][1]-p[b][1]);let best=Infinity;const walk=(vis,left,d)=>{if(!left.length){best=Math.min(best,d+dist(vis,0));return}for(let i of left)walk(i,left.filter(x=>x!==i),d+dist(vis,i))};walk(0,[1,2,3,4],0);return{p,order:[],budget:best+2}},
 dist(s,a,b){return Math.abs(s.p[a][0]-s.p[b][0])+Math.abs(s.p[a][1]-s.p[b][1])},
 total(s,ret=false){let order=[0,...s.order];if(ret&&s.order.length===4)order.push(0);return order.slice(1).reduce((n,x,i)=>n+this.dist(s,order[i],x),0)},
+routePoints(s){let nodes=[0,...s.order];if(s.order.length===4)nodes.push(0);let pts=[],xy=p=>[45+p[0]*65,27+p[1]*40],a=[...s.p[0]];pts.push(xy(a));for(let i of nodes.slice(1)){let b=s.p[i];while(a[0]!==b[0]){a[0]+=Math.sign(b[0]-a[0]);pts.push(xy(a))}while(a[1]!==b[1]){a[1]+=Math.sign(b[1]-a[1]);pts.push(xy(a))}}if(pts.length<2)pts.push(pts[0]);return pts},
 hint(s){return '배송 순서 '+(s.order.map(x=>'ABCD'[x-1]).join(' → ')||'선택 전')+' · 현재 거리 '+this.total(s,true)+' / 제한 '+s.budget},
 controls(s){return '<div class="row">'+[1,2,3,4].map(i=>button('shop-'+i,'상점 '+('ABCD'[i-1])+(s.order.includes(i)?' · '+(s.order.indexOf(i)+1)+'번째':''),s.order.includes(i)?'done':'',s.order.includes(i)?'disabled':'')).join('')+'</div>'+button('undo','마지막 상점 취소')+button('ship','배송 경로 확인','launch')},
-draw(s){let xy=i=>[45+s.p[i][0]*65,27+s.p[i][1]*40],b='';for(let i=0;i<5;i++){let [x,y]=xy(i);b+=rect(x-16,y-13,32,26,i===0?'#8c713f':'#3f6c66',5)+text(x,y+4,i===0?'시장':'ABCD'[i-1],fg,11,'middle')}let nodes=[0,...s.order];if(s.order.length===4)nodes.push(0);b+=poly(nodes.map(xy),accent,3,'5 3');return svg(b,'상점별 위치, 배송 순서와 시장 복귀 경로')},
-act(s,a){if(a==='undo'){s.order.pop();return}if(a==='ship'){let d=this.total(s,true),ok=s.order.length===4&&d<=s.budget;result(ok,ok?'거리 '+d+'으로 모든 배송을 마쳤습니다.':s.order.length!==4?'모든 상점을 선택해야 합니다.':'配送 거리 '+d+'가 제한을 넘습니다.',130-(d-10)*3);return}let i=+a.split('-')[1];if(i>=1&&i<=4&&!s.order.includes(i)){s.order.push(i);feedback('배송 '+s.order.length+'/4 곳을 계획했습니다.')}}
+draw(s){let xy=i=>[45+s.p[i][0]*65,27+s.p[i][1]*40],b='';for(let i=0;i<5;i++){let [x,y]=xy(i);b+=rect(x-16,y-13,32,26,i===0?'#8c713f':'#3f6c66',5)+text(x,y+4,i===0?'시장':'ABCD'[i-1],fg,11,'middle')}let nodes=[0,...s.order];if(s.order.length===4)nodes.push(0);b+=poly(this.routePoints(s),accent,3,'5 3');return svg(b,'상점별 위치, 배송 순서와 시장 복귀 경로')},
+act(s,a){if(a==='undo'){s.order.pop();return}if(a==='ship'){let d=this.total(s,true),ok=s.order.length===4&&d<=s.budget;let pts=this.routePoints(s);animateMotion(s,pts,Math.max(650,(pts.length-1)*150),()=>result(ok,ok?'거리 '+d+'으로 모든 배송을 마쳤습니다.':s.order.length!==4?'모든 상점을 선택해야 합니다.':'배송 거리 '+d+'가 제한을 넘습니다.',130-(d-10)*3),{kind:'parcel'});return}let i=+a.split('-')[1];if(i>=1&&i<=4&&!s.order.includes(i)){s.order.push(i);feedback('배송 '+s.order.length+'/4 곳을 계획했습니다.')}}
 };
 function feedback(t,mode=''){message=t;$('feedback').textContent=t;$('feedback').className='feedback '+mode}
 function updateStats(){$('score').textContent=score;$('stage').textContent=level;$('best').textContent=best;$('game').dataset.status=status}
-function paint(rebuild=false){$('scene').innerHTML=game.draw(s,level);$('hint').textContent=game.hint(s,level);if(rebuild){const focus=document.activeElement,act=$('controls').contains(focus)?focus.dataset.act:null;$('controls').innerHTML=game.controls(s,level);if(act){const same=[...$('controls').querySelectorAll('button[data-act]')].find(x=>x.dataset.act===act&&!x.disabled);if(same)same.focus({preventScroll:true})}}if(status!=='active')for(const el of $('controls').querySelectorAll('button,input'))el.disabled=true;updateStats()}
+function paint(rebuild=false){$('scene').innerHTML=game.draw(s,level);$('hint').textContent=game.hint(s,level);if(rebuild){const focus=document.activeElement,act=$('controls').contains(focus)?focus.dataset.act:null;$('controls').innerHTML=game.controls(s,level);if(act){const same=[...$('controls').querySelectorAll('button[data-act]')].find(x=>x.dataset.act===act&&!x.disabled);if(same)same.focus({preventScroll:true})}}if(status!=='active'||moving(s))for(const el of $('controls').querySelectorAll('button,input'))el.disabled=true;updateStats()}
 function result(ok,msg,points=100){
  if(status!=='active')return;
  if(ok){status='success';stopTimer();score+=Math.max(1,Math.round(points));if(score>best){best=score;try{localStorage.setItem(key,String(best))}catch{}}feedback('성공! '+msg+' · +'+Math.max(1,Math.round(points))+'점','success');$('next').hidden=false;$('next').textContent='다음 도전 →';$('share').hidden=false;if(location.protocol==='https:'||location.protocol==='http:'){try{parent.postMessage({type:'dtl100-score',id,score,completed:true},location.origin)}catch{}}}
  else{attempts++;feedback('아쉬워요. '+msg+(attempts>=3?' · 다시 도전하세요.':' · 남은 기회 '+(3-attempts)+'회'),'failure');if(attempts>=3){status='failure';stopTimer();$('next').hidden=false;$('next').textContent='이번 단계 다시 도전';}}
  paint(true);
 }
-function begin(reset=false){stopTimer();if(reset){score=0;level=1}attempts=0;status='active';s=game.create(level);$('next').hidden=true;$('share').hidden=true;feedback(game.intro||'조작해서 목표를 달성하세요.');paint(true);if(game.tick&&!reduced){let last=0;const tick=t=>{if(status!=='active')return;if(!last||t-last>=35){game.tick(s,t,last);last=t;if(status==='active')paint(false)}ticker=requestAnimationFrame(tick)};ticker=requestAnimationFrame(tick)}}
-$('controls').addEventListener('input',e=>{const el=e.target;if(status!=='active'||el.type!=='range')return;s[el.name]=+el.value;const out=$('v-'+el.name);if(out)out.textContent=el.value+(el.dataset.unit||'');if(game.change)game.change(s,el.name);paint(false)});
-$('controls').addEventListener('click',e=>{const el=e.target.closest('button[data-act]');if(!el||status!=='active'||el.disabled)return;game.act(s,el.dataset.act,level);if(status==='active')paint(true)});
-document.addEventListener('keydown',e=>{if(status!=='active'||!game.key||e.target.tagName==='INPUT'||e.target.tagName==='BUTTON')return;if(game.key(s,e.key,level)){e.preventDefault();if(status==='active')paint(true)}});
+function begin(reset=false){stopTimer();if(reset){score=0;level=1}attempts=0;status='active';s=game.create(level);$('game').dataset.motion='idle';$('game').dataset.motionProgress='0';$('next').hidden=true;$('share').hidden=true;feedback(game.intro||'조작해서 목표를 달성하세요.');paint(true);let last=0;const tick=t=>{if(status!=='active')return;if(!last||t-last>=32){let changed=false;if(game.tick)changed=game.tick(s,t,last)!==false;changed=stepMotion(s,t)||changed;last=t;if(status==='active'&&changed)paint(false)}if(status==='active')ticker=requestAnimationFrame(tick)};ticker=requestAnimationFrame(tick)}
+$('controls').addEventListener('input',e=>{const el=e.target;if(status!=='active'||moving(s)||el.type!=='range')return;s[el.name]=+el.value;const out=$('v-'+el.name);if(out)out.textContent=el.value+(el.dataset.unit||'');if(game.change)game.change(s,el.name);paint(false)});
+$('controls').addEventListener('click',e=>{const el=e.target.closest('button[data-act]');if(!el||status!=='active'||moving(s)||el.disabled)return;game.act(s,el.dataset.act,level);if(status==='active')paint(true)});
+document.addEventListener('keydown',e=>{if(status!=='active'||moving(s)||!game.key||e.target.tagName==='INPUT'||e.target.tagName==='BUTTON')return;if(game.key(s,e.key,level)){e.preventDefault();if(status==='active')paint(true)}});
 $('reset').onclick=()=>begin(true);$('next').onclick=()=>{if(status==='success')level++;begin(false)};
 $('share').onclick=async()=>{if(status!=='success')return;const link=location.protocol==='http:'||location.protocol==='https:'?location.origin+'/arcade/'+id+'/':'';const data={title,text:title+' · 데일리테스트랩 '+score+'점'+(link?' '+link:'')};await window.dtlArcadeShare(data,id,feedback,score)};
 begin(true);

@@ -1,0 +1,2801 @@
+{
+  "scope": "Isolated browser gameplay and user-visible movement; no real visitor, ad request, or external share sent. Responsive motion uses CSS/WAAPI/rAF as appropriate, not idle animation for every puzzle. Native handoff/cancel simulated; clipboard verified with actual API readback.",
+  "source_sha256": [
+    {
+      "id": "game-001",
+      "sha256": "9716143bfa9409d0eb3346b3b240ea7e4757d58ce54256d6c4d1a67e84970987"
+    },
+    {
+      "id": "game-002",
+      "sha256": "eb2f4b56f7d9bceb056789e59ba0bef4c5ffb41367ed27a93c80b0fdd4b74140"
+    },
+    {
+      "id": "game-003",
+      "sha256": "859ae749f76f992be64275cf23000407d05c9878b410a7b6cd6e2aa574da0c71"
+    },
+    {
+      "id": "game-004",
+      "sha256": "c2ec659ceafde89c3f5d9cb6b50a21185694e9c9837471baeb446f57dd5d08f1"
+    },
+    {
+      "id": "game-005",
+      "sha256": "b7406da286c9f435362cfdaffa7e1cfa8a50d9fd2388686416c580ec2020259a"
+    },
+    {
+      "id": "game-006",
+      "sha256": "8564a567f2fbdcaeb04b4a6746c54c41d18c336c9e6e4914f3e9c7bee1949a7c"
+    },
+    {
+      "id": "game-007",
+      "sha256": "e027242d06e921b19db393ad2fd1105276abf13d95205e3711e8b610b0289c23"
+    },
+    {
+      "id": "game-008",
+      "sha256": "be6cfb43d5e336ee8adb51de17d2e353cf6f17f92a49cdaf3038d865e012aceb"
+    },
+    {
+      "id": "game-009",
+      "sha256": "bafe559244ff5c3060fbcc1fddca35a4351538a6a9ec147ab8d731802e00a2ad"
+    },
+    {
+      "id": "game-010",
+      "sha256": "0e27a755831c650c701637d38ad910099c017f313d780d39874bfb2cdb5bb2c6"
+    },
+    {
+      "id": "game-011",
+      "sha256": "988fd53904944ac9bffc99699ffce49d8eabf1eef9e51c0569e99b9d14b0cede"
+    },
+    {
+      "id": "game-012",
+      "sha256": "af1c957cb396f2bea2f4afe30514f94b25cffad6a1bcff87ecf663e744c2af7c"
+    },
+    {
+      "id": "game-013",
+      "sha256": "95b1460df641968b804efea320d120791ee8ba686d1cb1771a021fe329997763"
+    },
+    {
+      "id": "game-014",
+      "sha256": "b8c6314855b4fe2670b53ad5d116eccd4f48532145707a95ee145d0bc9ae6b8a"
+    },
+    {
+      "id": "game-015",
+      "sha256": "506d60dc20f617b1c4b079c613fcadc927e9256347e49d12d3e8a727af687ccb"
+    },
+    {
+      "id": "game-016",
+      "sha256": "11a7ca14d993b260004000583a58b1ba91286ee7c13de4f6df8954364ed4539f"
+    },
+    {
+      "id": "game-017",
+      "sha256": "6689fa3d264cb65862c22220fea8b6645f0ba52f57c9fa4dcecda27f69ce99d8"
+    },
+    {
+      "id": "game-018",
+      "sha256": "42fec07d0998652438f19ec42f065cd9bd093f45a6218f9d2b6f35594ca7634a"
+    },
+    {
+      "id": "game-019",
+      "sha256": "150726632b271a93c2e553aa20a69ba179a0663e5010ba840302774d16727b28"
+    },
+    {
+      "id": "game-020",
+      "sha256": "d1496531d68be1e02918309c7dac7108114f0f06d5ce102a401438c3b26d5311"
+    },
+    {
+      "id": "game-021",
+      "sha256": "c8355b7e1e8138a877cec4cc8e5126c5a6ea76e01280ae9efcda03b3feb3e145"
+    },
+    {
+      "id": "game-022",
+      "sha256": "c0580f6379e117041162024fc18da653c8e7d52229f1d31d4c37f0a3f8030917"
+    },
+    {
+      "id": "game-023",
+      "sha256": "7e6134745f00369a3f078986dba4cff3b92a0057fdc043faa9fcec5206f93091"
+    },
+    {
+      "id": "game-024",
+      "sha256": "09db6ac60851ce24be1b4da7f9f93c3005d9790c67f584c8361f07268176619f"
+    },
+    {
+      "id": "game-025",
+      "sha256": "2124c67a55869519f87beb9b68c2d121569228ab2f66972cfcf85c95ca0e28ce"
+    },
+    {
+      "id": "game-026",
+      "sha256": "d29d3b43178b79559e82f8a0b9c6033da4e5b7f10706bba871c016c13f2013b9"
+    },
+    {
+      "id": "game-027",
+      "sha256": "1e5ff94581634e1f293f3828afb9ba0771cf77f78c3241d65dac6acee3ddca5d"
+    },
+    {
+      "id": "game-028",
+      "sha256": "dd7bbc1af8b82e4d0059b30d9c1f9836f9677b2cd00906f810f4571dcdba5698"
+    },
+    {
+      "id": "game-029",
+      "sha256": "00cde112618b3a3147c747c14ba0cf50a5c18147ebb92b02037101376efca943"
+    },
+    {
+      "id": "game-030",
+      "sha256": "e6a4dad8c3e9e067800bfe44e17349dd4c5c262d1890efe346a6aaa6234ff25f"
+    },
+    {
+      "id": "game-031",
+      "sha256": "918709eaffb0c9e977271e7eae6d4d2db4a767440ad77b61d0a435173952a187"
+    },
+    {
+      "id": "game-032",
+      "sha256": "4e47a2fbfe8020e13afc664c157256523ed48f3a6bb9f44d99d5aca7382fc987"
+    },
+    {
+      "id": "game-033",
+      "sha256": "6eef0c669f823233512edc59db48a704cd8bddb003c008fe3b93e17d4fcf3597"
+    },
+    {
+      "id": "game-034",
+      "sha256": "84f6a057355ac3261d0ff1e06e8036fd1b89f1aabdc7ff8378732dfcde04981e"
+    },
+    {
+      "id": "game-035",
+      "sha256": "5871f3d46c75298120a4d5bdd48f5bd693ebc3b7dc25455b48427774109a0536"
+    },
+    {
+      "id": "game-036",
+      "sha256": "e0aaffa610db9d0abcc28ec309be5ccf537c5356de12607fdb5a4796692a5498"
+    },
+    {
+      "id": "game-037",
+      "sha256": "dde08c608c611680f705d875a33ebc85eabcec6fff5b866a19f8c97cfa4d9a71"
+    },
+    {
+      "id": "game-038",
+      "sha256": "7f050149fe642547f16d8d126bde033479ca18d6853c6412d3a6f938abac387a"
+    },
+    {
+      "id": "game-039",
+      "sha256": "5c0fcf5533e4984497dd6014a36d6aaddea13f934865dd903e7dbd14d56ead74"
+    },
+    {
+      "id": "game-040",
+      "sha256": "8f700eb461442c7348446d421d2ee2f11c4ea97eaf5e5d944a8d015c67cb92ea"
+    },
+    {
+      "id": "game-041",
+      "sha256": "c9d79eda113f29b773a045ff1bf581a2d1d476930216a18c91988c46305ad8ce"
+    },
+    {
+      "id": "game-042",
+      "sha256": "c208882421738681dee0669cedd42f090666b6b00c65892348bb6f6cd6780d78"
+    },
+    {
+      "id": "game-043",
+      "sha256": "bef38ed8944b569f83202b1508826c65222684ea17c0f939ebc45b723b55d993"
+    },
+    {
+      "id": "game-044",
+      "sha256": "6a82fa4f690594b8e37c00f84bee130f22ebadd32aa49e57dfa29a121c61d91c"
+    },
+    {
+      "id": "game-045",
+      "sha256": "068c29b12d39cf5714886b4ca2797140fc14b3a6526c8d2b9d75d2649118c374"
+    },
+    {
+      "id": "game-046",
+      "sha256": "bffe540b0f342e12bdac8e1831bab3c717a186673fbad7a23a08f6542643c7ed"
+    },
+    {
+      "id": "game-047",
+      "sha256": "14b0dac4fd58615588a52f44f1e07c59e58af16fdfe5214e25aa448f6f6da5c4"
+    },
+    {
+      "id": "game-048",
+      "sha256": "3cb8557f876fb414cbda1a95b64cd92bca8af64ed0076b1a720d0d7ca77fedbd"
+    },
+    {
+      "id": "game-049",
+      "sha256": "5ddf9879dc513b2276987e6098b038ca8c90e3715c05eacb52f50802d6ed5144"
+    },
+    {
+      "id": "game-050",
+      "sha256": "7887aed4949fb1d2de4841180c7fc877a1aca8a93d0030fe5f5df64ab44ff802"
+    },
+    {
+      "id": "game-051",
+      "sha256": "43f01343d0f4bf2d36712aadab733721dc7bbf823438d79ac0e4242a6f1ee4b2"
+    },
+    {
+      "id": "game-052",
+      "sha256": "70ec55dbdbdbc64fe7779676aaa6200ea964443336b1707e3f7a9687a7d7f0fe"
+    },
+    {
+      "id": "game-053",
+      "sha256": "e66ef7637496ff9ef17c87b4099393bba25a76f62be699b32ead66a608da661b"
+    },
+    {
+      "id": "game-054",
+      "sha256": "83dcee984399b2da4a82705df7fb5b238e196c41073f1a540522ba496282f635"
+    },
+    {
+      "id": "game-055",
+      "sha256": "02702048e27ddc3e76bddf453c757311bdffe7bd8cd75a2d0ff86108d89859ea"
+    },
+    {
+      "id": "game-056",
+      "sha256": "7807e708b0c8d1201fd22a599fc9f93c90eee523a01363c758149014255982bc"
+    },
+    {
+      "id": "game-057",
+      "sha256": "969d1c9d603c15b965751425375646574aa787e4eef7bc515d849ab7a98a5e28"
+    },
+    {
+      "id": "game-058",
+      "sha256": "59d8b0d88514b2829eb49f8a5ee5b980fa8625f40a9c332777340e046145cdab"
+    },
+    {
+      "id": "game-059",
+      "sha256": "c2239d3ac69c35b7bf6b0f80e2121fd90ce160d4fa93894483b710b90c00ec3e"
+    },
+    {
+      "id": "game-060",
+      "sha256": "8df6664dcdde4d0b3ddaea06d60fac404b5d001f3bbd047530bc9379207b9b44"
+    },
+    {
+      "id": "game-061",
+      "sha256": "12671c180d8f42592a5688d32dadba8b8f00265ac8220df9e7061109b7545920"
+    },
+    {
+      "id": "game-062",
+      "sha256": "24dc5ecbe3c18a2297e17558cf6771aed820f86acb75e69463e6e5d3e5fa53a3"
+    },
+    {
+      "id": "game-063",
+      "sha256": "38d2d2b4285a9fd44d75ca7bc6c07078198da08a54fca4f5739bd6154e08b737"
+    },
+    {
+      "id": "game-064",
+      "sha256": "ee345927a8f2d5eb83a4cbabd8ae687d0ee05dee944a044f72120dd4a651c7d4"
+    },
+    {
+      "id": "game-065",
+      "sha256": "171910fbfee4cc3d8840622d5a7707870161c0946d82ef6966d4bd8ae2347d72"
+    },
+    {
+      "id": "game-066",
+      "sha256": "151f101e131882b6c5933604d3775f02e396791c5598d004325a0b8b9662f35b"
+    },
+    {
+      "id": "game-067",
+      "sha256": "8ada79671440ff52c2d2c61fa54438fe6397ad2041ff3360937afe029ff22a26"
+    },
+    {
+      "id": "game-068",
+      "sha256": "428def506d9915ddb5a6c8dafa253f88b8deb65acaac396aa43f20d38c15a8bd"
+    },
+    {
+      "id": "game-069",
+      "sha256": "276c214ea3cc962e27be81c23bd7251e16c318c7e7539e59a86638bc70cb5adf"
+    },
+    {
+      "id": "game-070",
+      "sha256": "d77e4a02cebd85c6168054167592d8a21a2a6074a0e4171d0ede2c896889d4cc"
+    },
+    {
+      "id": "game-071",
+      "sha256": "44e679111e778c0155ec866e0823cb105fba938af3efb1774d033da70f2de38a"
+    },
+    {
+      "id": "game-072",
+      "sha256": "1785d37f18036cf66ad1713be3baf3acace07592f466a7d13a5863bbc70127d1"
+    },
+    {
+      "id": "game-073",
+      "sha256": "f6fefdfa150a1a9fc2c4cbf336129a4697a24357428735f67f0e465907f30e19"
+    },
+    {
+      "id": "game-074",
+      "sha256": "e973d74430d03e600a7cdb7b40d75e1fede8bfe8f7c9e4c423b881e9b677203e"
+    },
+    {
+      "id": "game-075",
+      "sha256": "0dd87b932372ce05d3f458b1834d82c10a1c7564caf40e77e4f367bc85d7fc41"
+    },
+    {
+      "id": "game-076",
+      "sha256": "4a0ca95cee51f9006dcf94fdc34696f8fe9bdac2ab938b59d65415801087fffa"
+    },
+    {
+      "id": "game-077",
+      "sha256": "a7e8049de66d89a1e81c22533435b9e814913a1718b7143fbd008d2fe8635cee"
+    },
+    {
+      "id": "game-078",
+      "sha256": "e1e4ed2a49c9404136c61e6d0a142cc871460ffc62d0cd627a7b04c7253c5e3e"
+    },
+    {
+      "id": "game-079",
+      "sha256": "18fa72eca1238b8fdf593ccd662a0c1000999b4b1f3bee10bb12beaf90f66f99"
+    },
+    {
+      "id": "game-080",
+      "sha256": "615a8ea268fca79b7a8e3f02970392a579a5f73530b6003626d1387f4f67619e"
+    },
+    {
+      "id": "game-081",
+      "sha256": "a5ee8861abf91fe658053f87723a759a86a49b6a17178dfa131e33bd755f5722"
+    },
+    {
+      "id": "game-082",
+      "sha256": "87db1d4fb0bd8e73a1333f65d5e5c57302555cf9509cab321cec20e178a8a0f4"
+    },
+    {
+      "id": "game-083",
+      "sha256": "e2056cdbe5541fb1df2b935b3f6fa532dd5511d88975f10ed7cec611ee824970"
+    },
+    {
+      "id": "game-084",
+      "sha256": "52d2d262712c813065bc6230c623643f7c48c1323bbe6b3b812bcb0df6d5232d"
+    },
+    {
+      "id": "game-085",
+      "sha256": "bb5e7cc629d2c4e1400942282d4bca820d1feab9bde7e640cefdafc4a4f323ee"
+    },
+    {
+      "id": "game-086",
+      "sha256": "5cc71b8ba40da0306ce437af2b050ead1964b8009db51540839f58bea2150c8c"
+    },
+    {
+      "id": "game-087",
+      "sha256": "3faeebbcc74d8bc146b08db4ae8ea87f77803f5c53b3de15eff502d06282f2de"
+    },
+    {
+      "id": "game-088",
+      "sha256": "8cfbf1e9b41e4076fe1ff274f8914d8f13d45d1649b44fc0a348da51ee9d15c3"
+    },
+    {
+      "id": "game-089",
+      "sha256": "6624380fe6befc71536bbba7d775569e3bab7ca9fefe54ddf36bbe9daa981f2a"
+    },
+    {
+      "id": "game-090",
+      "sha256": "b013fb167f414da20f1fa0eb5a474e9a8ba8ddb127c080926e34fe46fd321b17"
+    },
+    {
+      "id": "game-091",
+      "sha256": "ed71252d1b7914b1592a038a9c64498d0fae0e667ae18ffce47def574be0529b"
+    },
+    {
+      "id": "game-092",
+      "sha256": "0dd0c1869c9f394bc5482210bd3458a6aa0545996e3821a46eecaf50735e41d7"
+    },
+    {
+      "id": "game-093",
+      "sha256": "01090968b559bb50d8afe8a14a44e77c26f79f166cba90a2abae99ce490faa73"
+    },
+    {
+      "id": "game-094",
+      "sha256": "5b9574d760dddccd703739a51c6ac71ba4f116741e6b94cc949554c59ed991ea"
+    },
+    {
+      "id": "game-095",
+      "sha256": "200b2eba6ef7abd1de0792a2d4cfe81207b5e53959f8698a1cd9aeb724f85fff"
+    },
+    {
+      "id": "game-096",
+      "sha256": "d9f50ab56fbd92d4d7f3c8b9e3f1292f301294036b15b3e8275ec4077ba0e889"
+    },
+    {
+      "id": "game-097",
+      "sha256": "cf972df0c0c692d3fc3d74b2e2de4986078d48a75ab0823fb02f73717f8a0733"
+    },
+    {
+      "id": "game-098",
+      "sha256": "4be80c4d249133602bd09d0b052ca32e40075650da48a9c9028dc6faa1ecda3b"
+    },
+    {
+      "id": "game-099",
+      "sha256": "27cca139901b2b7473b23d96adce04f4c53c2c5a4a147008386a0871578ea05b"
+    },
+    {
+      "id": "game-100",
+      "sha256": "12269610b2d5f3d2abb3abd5b60eb3f1ddbe4ad0c085b52a86fe9a2ff071d778"
+    }
+  ],
+  "gameplay_groups": {
+    "001-020": [
+      {
+        "game": 1,
+        "success": true,
+        "score": 3402,
+        "status": "성공! 5회 반응 기록 완성!",
+        "errors": [],
+        "external": [],
+        "reset": true
+      },
+      {
+        "game": 2,
+        "success": true,
+        "score": 800,
+        "status": "성공! 방패 훈련 성공!",
+        "errors": [],
+        "external": [],
+        "reset": true
+      },
+      {
+        "game": 3,
+        "success": true,
+        "score": 1000,
+        "status": "성공! 10개의 혜성을 피했어요!",
+        "errors": [],
+        "external": [],
+        "reset": true
+      },
+      {
+        "game": 4,
+        "success": true,
+        "score": 600,
+        "status": "성공! 레이스 완주!",
+        "errors": [],
+        "external": [],
+        "reset": true
+      },
+      {
+        "game": 5,
+        "success": true,
+        "score": 300,
+        "status": "성공! 정지선 3회 성공!",
+        "errors": [],
+        "external": [],
+        "reset": true
+      },
+      {
+        "game": 6,
+        "success": true,
+        "score": 500,
+        "status": "성공! 5개의 틈을 넘었어요!",
+        "errors": [],
+        "external": [],
+        "reset": true
+      },
+      {
+        "game": 7,
+        "success": true,
+        "score": 800,
+        "status": "성공! 8/8 정답",
+        "errors": [],
+        "external": [],
+        "reset": true
+      },
+      {
+        "game": 8,
+        "success": true,
+        "score": 600,
+        "status": "성공! 과일 6개 수집",
+        "errors": [],
+        "external": [],
+        "reset": true
+      },
+      {
+        "game": 9,
+        "success": true,
+        "score": 400,
+        "status": "성공! 궤도 맞추기 성공!",
+        "errors": [],
+        "external": [],
+        "reset": true
+      },
+      {
+        "game": 10,
+        "success": true,
+        "score": 1200,
+        "status": "성공! 12개 목표 완료!",
+        "errors": [],
+        "external": [],
+        "reset": true
+      },
+      {
+        "game": 15,
+        "solver_moves": 54,
+        "success": true,
+        "score": 752,
+        "status": "성공! 128 달성!",
+        "errors": [],
+        "external": [],
+        "reset": true
+      },
+      {
+        "game": 11,
+        "success": true,
+        "status": "시작 버튼을 눌러 도전하세요.",
+        "animations": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "score": 80,
+        "reset": true,
+        "errors": []
+      },
+      {
+        "game": 12,
+        "success": true,
+        "status": "시작 버튼을 눌러 도전하세요.",
+        "animations": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "score": 40,
+        "reset": true,
+        "errors": []
+      },
+      {
+        "game": 13,
+        "success": true,
+        "status": "시작 버튼을 눌러 도전하세요.",
+        "animations": [
+          5,
+          5,
+          5
+        ],
+        "score": 30,
+        "reset": true,
+        "errors": []
+      },
+      {
+        "game": 14,
+        "success": true,
+        "status": "시작 버튼을 눌러 도전하세요.",
+        "animations": [
+          4,
+          4,
+          4,
+          4
+        ],
+        "score": 400,
+        "reset": true,
+        "errors": []
+      },
+      {
+        "game": 16,
+        "success": true,
+        "status": "시작 버튼을 눌러 도전하세요.",
+        "animations": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "score": 70,
+        "reset": true,
+        "errors": []
+      },
+      {
+        "game": 17,
+        "success": true,
+        "status": "시작 버튼을 눌러 도전하세요.",
+        "animations": [
+          3,
+          3
+        ],
+        "score": 40,
+        "reset": true,
+        "errors": []
+      },
+      {
+        "game": 18,
+        "success": true,
+        "status": "시작 버튼을 눌러 도전하세요.",
+        "animations": [
+          0,
+          2,
+          0,
+          2,
+          0,
+          2,
+          0,
+          2
+        ],
+        "score": 80,
+        "reset": true,
+        "errors": []
+      },
+      {
+        "game": 19,
+        "success": true,
+        "status": "시작 버튼을 눌러 도전하세요.",
+        "animations": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "score": 600,
+        "reset": true,
+        "errors": []
+      },
+      {
+        "game": 20,
+        "success": true,
+        "status": "시작 버튼을 눌러 도전하세요.",
+        "animations": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "score": 80,
+        "reset": true,
+        "errors": []
+      }
+    ],
+    "021-040": [
+      {
+        "id": 21,
+        "verified": true,
+        "score": 600,
+        "geometry": [
+          320,
+          390,
+          430,
+          768,
+          1280
+        ],
+        "restart": true,
+        "recordPersist": true,
+        "external": 0,
+        "exceptions": 0
+      },
+      {
+        "id": 22,
+        "verified": true,
+        "score": 100,
+        "geometry": [
+          320,
+          390,
+          430,
+          768,
+          1280
+        ],
+        "restart": true,
+        "recordPersist": true,
+        "external": 0,
+        "exceptions": 0
+      },
+      {
+        "id": 23,
+        "verified": true,
+        "score": 100,
+        "geometry": [
+          320,
+          390,
+          430,
+          768,
+          1280
+        ],
+        "restart": true,
+        "recordPersist": true,
+        "external": 0,
+        "exceptions": 0
+      },
+      {
+        "id": 24,
+        "verified": true,
+        "score": 100,
+        "geometry": [
+          320,
+          390,
+          430,
+          768,
+          1280
+        ],
+        "restart": true,
+        "recordPersist": true,
+        "external": 0,
+        "exceptions": 0
+      },
+      {
+        "id": 25,
+        "verified": true,
+        "score": 100,
+        "geometry": [
+          320,
+          390,
+          430,
+          768,
+          1280
+        ],
+        "restart": true,
+        "recordPersist": true,
+        "external": 0,
+        "exceptions": 0
+      },
+      {
+        "id": 26,
+        "verified": true,
+        "score": 100,
+        "geometry": [
+          320,
+          390,
+          430,
+          768,
+          1280
+        ],
+        "restart": true,
+        "recordPersist": true,
+        "external": 0,
+        "exceptions": 0
+      },
+      {
+        "id": 27,
+        "verified": true,
+        "score": 100,
+        "geometry": [
+          320,
+          390,
+          430,
+          768,
+          1280
+        ],
+        "restart": true,
+        "recordPersist": true,
+        "external": 0,
+        "exceptions": 0
+      },
+      {
+        "id": 28,
+        "verified": true,
+        "score": 100,
+        "geometry": [
+          320,
+          390,
+          430,
+          768,
+          1280
+        ],
+        "restart": true,
+        "recordPersist": true,
+        "external": 0,
+        "exceptions": 0
+      },
+      {
+        "id": 29,
+        "verified": true,
+        "score": 100,
+        "geometry": [
+          320,
+          390,
+          430,
+          768,
+          1280
+        ],
+        "restart": true,
+        "recordPersist": true,
+        "external": 0,
+        "exceptions": 0
+      },
+      {
+        "id": 30,
+        "verified": true,
+        "score": 100,
+        "geometry": [
+          320,
+          390,
+          430,
+          768,
+          1280
+        ],
+        "restart": true,
+        "recordPersist": true,
+        "external": 0,
+        "exceptions": 0
+      },
+      {
+        "id": 31,
+        "verified": true,
+        "score": 100,
+        "geometry": [
+          320,
+          390,
+          430,
+          768,
+          1280
+        ],
+        "restart": true,
+        "recordPersist": true,
+        "external": 0,
+        "exceptions": 0
+      },
+      {
+        "id": 32,
+        "verified": true,
+        "score": 100,
+        "geometry": [
+          320,
+          390,
+          430,
+          768,
+          1280
+        ],
+        "restart": true,
+        "recordPersist": true,
+        "external": 0,
+        "exceptions": 0
+      },
+      {
+        "id": 33,
+        "verified": true,
+        "score": 100,
+        "geometry": [
+          320,
+          390,
+          430,
+          768,
+          1280
+        ],
+        "restart": true,
+        "recordPersist": true,
+        "external": 0,
+        "exceptions": 0
+      },
+      {
+        "id": 34,
+        "verified": true,
+        "score": 100,
+        "geometry": [
+          320,
+          390,
+          430,
+          768,
+          1280
+        ],
+        "restart": true,
+        "recordPersist": true,
+        "external": 0,
+        "exceptions": 0
+      },
+      {
+        "id": 35,
+        "verified": true,
+        "score": 100,
+        "geometry": [
+          320,
+          390,
+          430,
+          768,
+          1280
+        ],
+        "restart": true,
+        "recordPersist": true,
+        "external": 0,
+        "exceptions": 0
+      },
+      {
+        "id": 36,
+        "verified": true,
+        "score": 100,
+        "geometry": [
+          320,
+          390,
+          430,
+          768,
+          1280
+        ],
+        "restart": true,
+        "recordPersist": true,
+        "external": 0,
+        "exceptions": 0
+      },
+      {
+        "id": 37,
+        "verified": true,
+        "score": 100,
+        "geometry": [
+          320,
+          390,
+          430,
+          768,
+          1280
+        ],
+        "restart": true,
+        "recordPersist": true,
+        "external": 0,
+        "exceptions": 0
+      },
+      {
+        "id": 38,
+        "verified": true,
+        "score": 100,
+        "geometry": [
+          320,
+          390,
+          430,
+          768,
+          1280
+        ],
+        "restart": true,
+        "recordPersist": true,
+        "external": 0,
+        "exceptions": 0
+      },
+      {
+        "id": 39,
+        "verified": true,
+        "score": 100,
+        "geometry": [
+          320,
+          390,
+          430,
+          768,
+          1280
+        ],
+        "restart": true,
+        "recordPersist": true,
+        "external": 0,
+        "exceptions": 0
+      },
+      {
+        "id": 40,
+        "verified": true,
+        "score": 100,
+        "geometry": [
+          320,
+          390,
+          430,
+          768,
+          1280
+        ],
+        "restart": true,
+        "recordPersist": true,
+        "external": 0,
+        "exceptions": 0
+      }
+    ],
+    "041-060": [
+      {
+        "index": 41,
+        "id": "game-041",
+        "name": "낱말 공방",
+        "category": "한글 단어",
+        "mechanic": "힌트에 맞는 글자 조합",
+        "html": "game-041.html",
+        "rounds": 5,
+        "score": 500,
+        "all_rounds_completed": true,
+        "reset_verified": true,
+        "reload_record_verified": true,
+        "viewport": {
+          "320": {
+            "viewport": 320,
+            "scroll": 320
+          },
+          "390": {
+            "viewport": 390,
+            "scroll": 390
+          },
+          "430": {
+            "viewport": 430,
+            "scroll": 430
+          },
+          "1024": {
+            "viewport": 1024,
+            "scroll": 1024
+          }
+        },
+        "errors": [],
+        "result": "PASS",
+        "screenshot": "game-041.png"
+      },
+      {
+        "index": 42,
+        "id": "game-042",
+        "name": "초성 신호",
+        "category": "한글 단어",
+        "mechanic": "초성 힌트에서 가능한 낱말 찾기",
+        "html": "game-042.html",
+        "rounds": 5,
+        "score": 500,
+        "all_rounds_completed": true,
+        "reset_verified": true,
+        "reload_record_verified": true,
+        "viewport": {
+          "320": {
+            "viewport": 320,
+            "scroll": 320
+          },
+          "390": {
+            "viewport": 390,
+            "scroll": 390
+          },
+          "430": {
+            "viewport": 430,
+            "scroll": 430
+          },
+          "1024": {
+            "viewport": 1024,
+            "scroll": 1024
+          }
+        },
+        "errors": [],
+        "result": "PASS",
+        "screenshot": "game-042.png"
+      },
+      {
+        "index": 43,
+        "id": "game-043",
+        "name": "한글 미로",
+        "category": "한글 단어",
+        "mechanic": "격자 안 글자를 연결해 숨은 단어 발견",
+        "html": "game-043.html",
+        "rounds": 5,
+        "score": 500,
+        "all_rounds_completed": true,
+        "reset_verified": true,
+        "reload_record_verified": true,
+        "viewport": {
+          "320": {
+            "viewport": 320,
+            "scroll": 320
+          },
+          "390": {
+            "viewport": 390,
+            "scroll": 390
+          },
+          "430": {
+            "viewport": 430,
+            "scroll": 430
+          },
+          "1024": {
+            "viewport": 1024,
+            "scroll": 1024
+          }
+        },
+        "errors": [],
+        "result": "PASS",
+        "screenshot": "game-043.png"
+      },
+      {
+        "index": 44,
+        "id": "game-044",
+        "name": "이어말 공작소",
+        "category": "한글 단어",
+        "mechanic": "앞 단어의 끝음절로 새 단어 완성",
+        "html": "game-044.html",
+        "rounds": 5,
+        "score": 500,
+        "all_rounds_completed": true,
+        "reset_verified": true,
+        "reload_record_verified": true,
+        "viewport": {
+          "320": {
+            "viewport": 320,
+            "scroll": 320
+          },
+          "390": {
+            "viewport": 390,
+            "scroll": 390
+          },
+          "430": {
+            "viewport": 430,
+            "scroll": 430
+          },
+          "1024": {
+            "viewport": 1024,
+            "scroll": 1024
+          }
+        },
+        "errors": [],
+        "result": "PASS",
+        "screenshot": "game-044.png"
+      },
+      {
+        "index": 45,
+        "id": "game-045",
+        "name": "반대말 다리",
+        "category": "한글 단어",
+        "mechanic": "서로 반대되는 의미의 단어 연결",
+        "html": "game-045.html",
+        "rounds": 5,
+        "score": 500,
+        "all_rounds_completed": true,
+        "reset_verified": true,
+        "reload_record_verified": true,
+        "viewport": {
+          "320": {
+            "viewport": 320,
+            "scroll": 320
+          },
+          "390": {
+            "viewport": 390,
+            "scroll": 390
+          },
+          "430": {
+            "viewport": 430,
+            "scroll": 430
+          },
+          "1024": {
+            "viewport": 1024,
+            "scroll": 1024
+          }
+        },
+        "errors": [],
+        "result": "PASS",
+        "screenshot": "game-045.png"
+      },
+      {
+        "index": 46,
+        "id": "game-046",
+        "name": "비슷한 말 모으기",
+        "category": "한글 단어",
+        "mechanic": "유사한 뜻의 낱말을 묶기",
+        "html": "game-046.html",
+        "rounds": 5,
+        "score": 500,
+        "all_rounds_completed": true,
+        "reset_verified": true,
+        "reload_record_verified": true,
+        "viewport": {
+          "320": {
+            "viewport": 320,
+            "scroll": 320
+          },
+          "390": {
+            "viewport": 390,
+            "scroll": 390
+          },
+          "430": {
+            "viewport": 430,
+            "scroll": 430
+          },
+          "1024": {
+            "viewport": 1024,
+            "scroll": 1024
+          }
+        },
+        "errors": [],
+        "result": "PASS",
+        "screenshot": "game-046.png"
+      },
+      {
+        "index": 47,
+        "id": "game-047",
+        "name": "빈칸 우체통",
+        "category": "한글 단어",
+        "mechanic": "문장에 어울리는 빠진 낱말 채우기",
+        "html": "game-047.html",
+        "rounds": 5,
+        "score": 500,
+        "all_rounds_completed": true,
+        "reset_verified": true,
+        "reload_record_verified": true,
+        "viewport": {
+          "320": {
+            "viewport": 320,
+            "scroll": 320
+          },
+          "390": {
+            "viewport": 390,
+            "scroll": 390
+          },
+          "430": {
+            "viewport": 430,
+            "scroll": 430
+          },
+          "1024": {
+            "viewport": 1024,
+            "scroll": 1024
+          }
+        },
+        "errors": [],
+        "result": "PASS",
+        "screenshot": "game-047.png"
+      },
+      {
+        "index": 48,
+        "id": "game-048",
+        "name": "띄어쓰기 공원",
+        "category": "한글 단어",
+        "mechanic": "붙은 문장의 올바른 어절 경계 선택",
+        "html": "game-048.html",
+        "rounds": 5,
+        "score": 500,
+        "all_rounds_completed": true,
+        "reset_verified": true,
+        "reload_record_verified": true,
+        "viewport": {
+          "320": {
+            "viewport": 320,
+            "scroll": 320
+          },
+          "390": {
+            "viewport": 390,
+            "scroll": 390
+          },
+          "430": {
+            "viewport": 430,
+            "scroll": 430
+          },
+          "1024": {
+            "viewport": 1024,
+            "scroll": 1024
+          }
+        },
+        "errors": [],
+        "result": "PASS",
+        "screenshot": "game-048.png"
+      },
+      {
+        "index": 49,
+        "id": "game-049",
+        "name": "합성어 조립",
+        "category": "한글 단어",
+        "mechanic": "두 낱말을 연결해 의미 있는 합성어 완성",
+        "html": "game-049.html",
+        "rounds": 5,
+        "score": 500,
+        "all_rounds_completed": true,
+        "reset_verified": true,
+        "reload_record_verified": true,
+        "viewport": {
+          "320": {
+            "viewport": 320,
+            "scroll": 320
+          },
+          "390": {
+            "viewport": 390,
+            "scroll": 390
+          },
+          "430": {
+            "viewport": 430,
+            "scroll": 430
+          },
+          "1024": {
+            "viewport": 1024,
+            "scroll": 1024
+          }
+        },
+        "errors": [],
+        "result": "PASS",
+        "screenshot": "game-049.png"
+      },
+      {
+        "index": 50,
+        "id": "game-050",
+        "name": "음절 탐정",
+        "category": "한글 단어",
+        "mechanic": "한 음절만 바꿔 목표 뜻에 도달",
+        "html": "game-050.html",
+        "rounds": 5,
+        "score": 500,
+        "all_rounds_completed": true,
+        "reset_verified": true,
+        "reload_record_verified": true,
+        "viewport": {
+          "320": {
+            "viewport": 320,
+            "scroll": 320
+          },
+          "390": {
+            "viewport": 390,
+            "scroll": 390
+          },
+          "430": {
+            "viewport": 430,
+            "scroll": 430
+          },
+          "1024": {
+            "viewport": 1024,
+            "scroll": 1024
+          }
+        },
+        "errors": [],
+        "result": "PASS",
+        "screenshot": "game-050.png"
+      },
+      {
+        "index": 51,
+        "id": "game-051",
+        "name": "수열 금고",
+        "category": "수리·논리",
+        "mechanic": "수열 규칙을 찾아 다음 값 고르기",
+        "html": "game-051.html",
+        "rounds": 5,
+        "score": 500,
+        "all_rounds_completed": true,
+        "reset_verified": true,
+        "reload_record_verified": true,
+        "viewport": {
+          "320": {
+            "viewport": 320,
+            "scroll": 320
+          },
+          "390": {
+            "viewport": 390,
+            "scroll": 390
+          },
+          "430": {
+            "viewport": 430,
+            "scroll": 430
+          },
+          "1024": {
+            "viewport": 1024,
+            "scroll": 1024
+          }
+        },
+        "errors": [],
+        "result": "PASS",
+        "screenshot": "game-051.png"
+      },
+      {
+        "index": 52,
+        "id": "game-052",
+        "name": "수수께끼 저울",
+        "category": "수리·논리",
+        "mechanic": "양쪽 값을 계산해 균형 맞추기",
+        "html": "game-052.html",
+        "rounds": 5,
+        "score": 500,
+        "all_rounds_completed": true,
+        "reset_verified": true,
+        "reload_record_verified": true,
+        "viewport": {
+          "320": {
+            "viewport": 320,
+            "scroll": 320
+          },
+          "390": {
+            "viewport": 390,
+            "scroll": 390
+          },
+          "430": {
+            "viewport": 430,
+            "scroll": 430
+          },
+          "1024": {
+            "viewport": 1024,
+            "scroll": 1024
+          }
+        },
+        "errors": [],
+        "result": "PASS",
+        "screenshot": "game-052.png"
+      },
+      {
+        "index": 53,
+        "id": "game-053",
+        "name": "숫자 격자실",
+        "category": "수리·논리",
+        "mechanic": "행·열에 같은 숫자가 없도록 채우기",
+        "html": "game-053.html",
+        "rounds": 5,
+        "score": 500,
+        "all_rounds_completed": true,
+        "reset_verified": true,
+        "reload_record_verified": true,
+        "viewport": {
+          "320": {
+            "viewport": 320,
+            "scroll": 320
+          },
+          "390": {
+            "viewport": 390,
+            "scroll": 390
+          },
+          "430": {
+            "viewport": 430,
+            "scroll": 430
+          },
+          "1024": {
+            "viewport": 1024,
+            "scroll": 1024
+          }
+        },
+        "errors": [],
+        "result": "PASS",
+        "screenshot": "game-053.png"
+      },
+      {
+        "index": 54,
+        "id": "game-054",
+        "name": "참과 거짓",
+        "category": "수리·논리",
+        "mechanic": "단서의 논리 관계로 정답 후보 제거",
+        "html": "game-054.html",
+        "rounds": 5,
+        "score": 500,
+        "all_rounds_completed": true,
+        "reset_verified": true,
+        "reload_record_verified": true,
+        "viewport": {
+          "320": {
+            "viewport": 320,
+            "scroll": 320
+          },
+          "390": {
+            "viewport": 390,
+            "scroll": 390
+          },
+          "430": {
+            "viewport": 430,
+            "scroll": 430
+          },
+          "1024": {
+            "viewport": 1024,
+            "scroll": 1024
+          }
+        },
+        "errors": [],
+        "result": "PASS",
+        "screenshot": "game-054.png"
+      },
+      {
+        "index": 55,
+        "id": "game-055",
+        "name": "약속 자리표",
+        "category": "수리·논리",
+        "mechanic": "조건에 맞추어 사람의 자리 배치",
+        "html": "game-055.html",
+        "rounds": 5,
+        "score": 500,
+        "all_rounds_completed": true,
+        "reset_verified": true,
+        "reload_record_verified": true,
+        "viewport": {
+          "320": {
+            "viewport": 320,
+            "scroll": 320
+          },
+          "390": {
+            "viewport": 390,
+            "scroll": 390
+          },
+          "430": {
+            "viewport": 430,
+            "scroll": 430
+          },
+          "1024": {
+            "viewport": 1024,
+            "scroll": 1024
+          }
+        },
+        "errors": [],
+        "result": "PASS",
+        "screenshot": "game-055.png"
+      },
+      {
+        "index": 56,
+        "id": "game-056",
+        "name": "조각 분수",
+        "category": "수리·논리",
+        "mechanic": "분수 크기와 대응 도형 연결",
+        "html": "game-056.html",
+        "rounds": 5,
+        "score": 500,
+        "all_rounds_completed": true,
+        "reset_verified": true,
+        "reload_record_verified": true,
+        "viewport": {
+          "320": {
+            "viewport": 320,
+            "scroll": 320
+          },
+          "390": {
+            "viewport": 390,
+            "scroll": 390
+          },
+          "430": {
+            "viewport": 430,
+            "scroll": 430
+          },
+          "1024": {
+            "viewport": 1024,
+            "scroll": 1024
+          }
+        },
+        "errors": [],
+        "result": "PASS",
+        "screenshot": "game-056.png"
+      },
+      {
+        "index": 57,
+        "id": "game-057",
+        "name": "좌표 보물길",
+        "category": "수리·논리",
+        "mechanic": "좌표와 방향 지시를 계산해 이동",
+        "html": "game-057.html",
+        "rounds": 5,
+        "score": 500,
+        "all_rounds_completed": true,
+        "reset_verified": true,
+        "reload_record_verified": true,
+        "viewport": {
+          "320": {
+            "viewport": 320,
+            "scroll": 320
+          },
+          "390": {
+            "viewport": 390,
+            "scroll": 390
+          },
+          "430": {
+            "viewport": 430,
+            "scroll": 430
+          },
+          "1024": {
+            "viewport": 1024,
+            "scroll": 1024
+          }
+        },
+        "errors": [],
+        "result": "PASS",
+        "screenshot": "game-057.png"
+      },
+      {
+        "index": 58,
+        "id": "game-058",
+        "name": "장바구니 계산",
+        "category": "수리·논리",
+        "mechanic": "예산 안에서 원하는 물건 조합",
+        "html": "game-058.html",
+        "rounds": 5,
+        "score": 500,
+        "all_rounds_completed": true,
+        "reset_verified": true,
+        "reload_record_verified": true,
+        "viewport": {
+          "320": {
+            "viewport": 320,
+            "scroll": 320
+          },
+          "390": {
+            "viewport": 390,
+            "scroll": 390
+          },
+          "430": {
+            "viewport": 430,
+            "scroll": 430
+          },
+          "1024": {
+            "viewport": 1024,
+            "scroll": 1024
+          }
+        },
+        "errors": [],
+        "result": "PASS",
+        "screenshot": "game-058.png"
+      },
+      {
+        "index": 59,
+        "id": "game-059",
+        "name": "동전 계산소",
+        "category": "수리·논리",
+        "mechanic": "최소한의 동전으로 정확한 합 만들기",
+        "html": "game-059.html",
+        "rounds": 5,
+        "score": 500,
+        "all_rounds_completed": true,
+        "reset_verified": true,
+        "reload_record_verified": true,
+        "viewport": {
+          "320": {
+            "viewport": 320,
+            "scroll": 320
+          },
+          "390": {
+            "viewport": 390,
+            "scroll": 390
+          },
+          "430": {
+            "viewport": 430,
+            "scroll": 430
+          },
+          "1024": {
+            "viewport": 1024,
+            "scroll": 1024
+          }
+        },
+        "errors": [],
+        "result": "PASS",
+        "screenshot": "game-059.png"
+      },
+      {
+        "index": 60,
+        "id": "game-060",
+        "name": "확률 주머니",
+        "category": "수리·논리",
+        "mechanic": "조건에 맞는 뽑기 확률 비교",
+        "html": "game-060.html",
+        "rounds": 5,
+        "score": 500,
+        "all_rounds_completed": true,
+        "reset_verified": true,
+        "reload_record_verified": true,
+        "viewport": {
+          "320": {
+            "viewport": 320,
+            "scroll": 320
+          },
+          "390": {
+            "viewport": 390,
+            "scroll": 390
+          },
+          "430": {
+            "viewport": 430,
+            "scroll": 430
+          },
+          "1024": {
+            "viewport": 1024,
+            "scroll": 1024
+          }
+        },
+        "errors": [],
+        "result": "PASS",
+        "screenshot": "game-060.png"
+      }
+    ],
+    "061-080": [
+      {
+        "id": 61,
+        "failure": "아쉬워요. 목표와 71만큼 차이가 납니다. · 남은 기회 2회",
+        "positions": [
+          [
+            "44.64",
+            "166.27",
+            null
+          ],
+          [
+            "62.47",
+            "155.96",
+            null
+          ],
+          [
+            "75.83",
+            "148.66",
+            null
+          ]
+        ],
+        "score": 112,
+        "success": "성공! 별을 통과했습니다. · +112점",
+        "widths": [
+          320,
+          390,
+          430
+        ],
+        "errors": [],
+        "blocked": [],
+        "pass_": true,
+        "reset": true
+      },
+      {
+        "id": 62,
+        "failure": "아쉬워요. 목표 오차 106 · 반사 1회 · 남은 기회 2회",
+        "positions": [
+          [
+            "41.02",
+            "96.52",
+            null
+          ],
+          [
+            "67.17",
+            "78.88",
+            null
+          ],
+          [
+            "86.78",
+            "65.65",
+            null
+          ]
+        ],
+        "score": 115,
+        "success": "성공! 벽 반사 1회로 목표에 도착. · +115점",
+        "widths": [
+          320,
+          390,
+          430
+        ],
+        "errors": [],
+        "blocked": [],
+        "pass_": true,
+        "reset": true
+      },
+      {
+        "id": 63,
+        "failure": "아쉬워요. 이동판 중심에서 184만큼 벗어났습니다. · 남은 기회 2회",
+        "positions": [
+          [
+            "126",
+            "35.84",
+            null
+          ],
+          [
+            "126",
+            "45.29",
+            null
+          ],
+          [
+            "126",
+            "57.65",
+            null
+          ]
+        ],
+        "score": 118,
+        "success": "성공! 낙하 위치와 이동판이 만났습니다. · +118점",
+        "widths": [
+          320,
+          390,
+          430
+        ],
+        "errors": [],
+        "blocked": [],
+        "pass_": true,
+        "reset": true
+      },
+      {
+        "id": 64,
+        "failure": "아쉬워요. 도착 오차 126 · 남은 기회 2회",
+        "positions": [
+          [
+            "45.62",
+            "104.39",
+            null
+          ],
+          [
+            "63.82",
+            "102.78",
+            null
+          ],
+          [
+            "91.53",
+            "98.11",
+            null
+          ]
+        ],
+        "score": 110,
+        "success": "성공! 자석의 힘으로 목표에 도착했습니다. · +110점",
+        "widths": [
+          320,
+          390,
+          430
+        ],
+        "errors": [],
+        "blocked": [],
+        "pass_": true,
+        "reset": true
+      },
+      {
+        "id": 65,
+        "failure": "아쉬워요. 정지 목표 오차 152 · 남은 기회 2회",
+        "positions": [
+          [
+            "53.49",
+            "107",
+            null
+          ],
+          [
+            "86.25",
+            "107",
+            null
+          ],
+          [
+            "108.84",
+            "107",
+            null
+          ]
+        ],
+        "score": 125,
+        "success": "성공! 정지 원 안에 알맞게 멈췄습니다. · +125점",
+        "widths": [
+          320,
+          390,
+          430
+        ],
+        "errors": [],
+        "blocked": [],
+        "pass_": true,
+        "reset": true
+      },
+      {
+        "id": 66,
+        "failure": "아쉬워요. 높이 오차 80 · 거리와 곡선 조절 · 남은 기회 2회",
+        "positions": [
+          [
+            "34.7",
+            "160.25",
+            null
+          ],
+          [
+            "50.69",
+            "142.74",
+            null
+          ],
+          [
+            "62.69",
+            "131.18",
+            null
+          ]
+        ],
+        "score": 112,
+        "success": "성공! 고리가 내려오며 막대에 들어갔습니다. · +112점",
+        "widths": [
+          320,
+          390,
+          430
+        ],
+        "errors": [],
+        "blocked": [],
+        "pass_": true,
+        "reset": true
+      },
+      {
+        "id": 67,
+        "failure": "아쉬워요. 착지 목표 오차 142 · 남은 기회 2회",
+        "positions": [
+          [
+            "37.55",
+            "35.79",
+            "translate(37.55155271841178 35.79026419149586)"
+          ],
+          [
+            "47.36",
+            "39.57",
+            "translate(47.356892015065874 39.56652386614461)"
+          ],
+          [
+            "60.56",
+            "45.04",
+            "translate(60.56324251972518 45.03523460299938)"
+          ]
+        ],
+        "score": 120,
+        "success": "성공! 안전하게 착지했습니다. · +120점",
+        "widths": [
+          320,
+          390,
+          430
+        ],
+        "errors": [],
+        "blocked": [],
+        "pass_": true,
+        "reset": true
+      },
+      {
+        "id": 68,
+        "failure": "아쉬워요. 토크 차이 6 · 남은 기회 2회",
+        "positions": [
+          [
+            "4.0822254392429285",
+            null,
+            "rotate(4.0822254392429285 180 105)"
+          ],
+          [
+            "3.2367234478407747",
+            null,
+            "rotate(3.2367234478407747 180 105)"
+          ],
+          [
+            "-1.7877829263977274",
+            null,
+            "rotate(-1.7877829263977274 180 105)"
+          ]
+        ],
+        "score": 120,
+        "success": "성공! 좌우 토크가 정확히 같습니다. · +120점",
+        "widths": [
+          320,
+          390,
+          430
+        ],
+        "errors": [],
+        "blocked": [],
+        "pass_": true,
+        "reset": true
+      },
+      {
+        "id": 69,
+        "failure": "아쉬워요. 물방울 180 / 컵 217 · 모든 수로를 기울여 보세요. · 남은 기회 2회",
+        "positions": [
+          [
+            "180",
+            "28.04",
+            null
+          ],
+          [
+            "180",
+            "43.87",
+            null
+          ],
+          [
+            "192.88",
+            "49.48",
+            null
+          ]
+        ],
+        "score": 117,
+        "success": "성공! 세 수로를 통과해 컵에 모았습니다. · +117점",
+        "widths": [
+          320,
+          390,
+          430
+        ],
+        "errors": [],
+        "blocked": [],
+        "pass_": true,
+        "reset": true
+      },
+      {
+        "id": 70,
+        "failure": "아쉬워요. 이동 제한 또는 왼쪽 끝에 도달했습니다. · 남은 기회 2회",
+        "positions": [
+          [
+            "27.396865176842642",
+            "95.02894351069929",
+            null
+          ],
+          [
+            "28.071422077380397",
+            "95.27243991321694",
+            null
+          ],
+          [
+            "29.429682486922744",
+            "95.74659343228174",
+            null
+          ]
+        ],
+        "score": 122,
+        "success": "성공! 세 물결 구간을 모두 통과했습니다. · +122점",
+        "widths": [
+          320,
+          390,
+          430
+        ],
+        "errors": [],
+        "blocked": [],
+        "pass_": true,
+        "reset": true
+      },
+      {
+        "id": 71,
+        "failure": "아쉬워요. 에너지가 모두 소진되었습니다. 이번 단계에서 다시 출발합니다. · 남은 기회 2회",
+        "positions": [
+          [
+            "75.33",
+            "45",
+            "translate(75.32596153992306 45)"
+          ],
+          [
+            "91.66",
+            "45",
+            "translate(91.65576923223068 45)"
+          ],
+          [
+            "108",
+            "45",
+            "translate(108.00192307838454 45)"
+          ]
+        ],
+        "score": 112,
+        "success": "성공! 세 보급품을 모두 부두로 운반했습니다. · +112점",
+        "widths": [
+          320,
+          390,
+          430
+        ],
+        "errors": [],
+        "blocked": [],
+        "pass_": true,
+        "reset": true
+      },
+      {
+        "id": 72,
+        "failure": "아쉬워요. 창고까지 이어지는 실제 도로가 필요합니다. · 남은 기회 2회",
+        "positions": [
+          [
+            "70.95",
+            "35",
+            "translate(70.94657894665475 35)"
+          ],
+          [
+            "102.89",
+            "35",
+            "translate(102.89236842033893 35)"
+          ],
+          [
+            "126.82",
+            "35",
+            "translate(126.81578947297054 35)"
+          ]
+        ],
+        "score": 100,
+        "success": "성공! 정해진 도로로 창고까지 연결했습니다. · +100점",
+        "widths": [
+          320,
+          390,
+          430
+        ],
+        "errors": [],
+        "blocked": [],
+        "pass_": true,
+        "reset": true
+      },
+      {
+        "id": 73,
+        "failure": "아쉬워요. 꽃과 잎 각각 2곳, 연못과 연결된 모든 구역이 필요합니다. · 남은 기회 2회",
+        "positions": [
+          [
+            "139",
+            "84.91",
+            null
+          ],
+          [
+            "139",
+            "51.52",
+            null
+          ],
+          [
+            "139",
+            "61.54",
+            null
+          ]
+        ],
+        "score": 108,
+        "success": "성공! 모든 식물 구역에 물길이 이어졌습니다. · +108점",
+        "widths": [
+          320,
+          390,
+          430
+        ],
+        "errors": [],
+        "blocked": [],
+        "pass_": true,
+        "reset": true
+      },
+      {
+        "id": 74,
+        "failure": "아쉬워요. 수용 인원, 건강실, 통로 연결을 확인하세요. · 남은 기회 2회",
+        "positions": [
+          [
+            "177",
+            "53.82",
+            "translate(177 53.81818181745935)"
+          ],
+          [
+            "177",
+            "78.64",
+            "translate(177 78.64242424314673)"
+          ],
+          [
+            "165.87",
+            "104",
+            "translate(165.8678787867228 104)"
+          ]
+        ],
+        "score": 105,
+        "success": "성공! 동물들이 모두 이용할 수 있는 쉼터가 열렸습니다. · +105점",
+        "widths": [
+          320,
+          390,
+          430
+        ],
+        "errors": [],
+        "blocked": [],
+        "pass_": true,
+        "reset": true
+      },
+      {
+        "id": 75,
+        "failure": "아쉬워요. 교차로 점유 시각이 겹칩니다. · 남은 기회 2회",
+        "positions": [
+          [
+            "0.32",
+            "0",
+            null
+          ],
+          [
+            "0.72",
+            "0",
+            null
+          ],
+          [
+            "73.75515151540439",
+            null,
+            "translate(73.75515151540439 56)"
+          ]
+        ],
+        "score": 118,
+        "success": "성공! 충돌 없이 세 열차를 통과시켰습니다. · +118점",
+        "widths": [
+          320,
+          390,
+          430
+        ],
+        "errors": [],
+        "blocked": [],
+        "pass_": true,
+        "reset": true
+      },
+      {
+        "id": 76,
+        "failure": "아쉬워요. 출발섬 A에서 도착섬 F까지 이어지지 않습니다. · 남은 기회 2회",
+        "positions": [
+          [
+            "57.79",
+            "98.63",
+            "translate(57.793600000882144 98.62959999927283)"
+          ],
+          [
+            "77.54",
+            "82.35",
+            "translate(77.53680000088215 82.35479999927281)"
+          ],
+          [
+            "92.34",
+            "70.15",
+            "translate(92.33680000088216 70.15479999927283)"
+          ]
+        ],
+        "score": 100,
+        "success": "성공! 연결한 다리로 강을 건넜습니다. · +100점",
+        "widths": [
+          320,
+          390,
+          430
+        ],
+        "errors": [],
+        "blocked": [],
+        "pass_": true,
+        "reset": true
+      },
+      {
+        "id": 77,
+        "failure": "아쉬워요. 전력이 닿지 않는 주택을 연결하세요. · 남은 기회 2회",
+        "positions": [
+          [
+            "121.39",
+            "32",
+            null
+          ],
+          [
+            "153.3",
+            "32",
+            null
+          ],
+          [
+            "185.18",
+            "32",
+            null
+          ]
+        ],
+        "score": 100,
+        "success": "성공! 세 주택에 모두 전력을 공급했습니다. · +100점",
+        "widths": [
+          320,
+          390,
+          430
+        ],
+        "errors": [],
+        "blocked": [],
+        "pass_": true,
+        "reset": true
+      },
+      {
+        "id": 78,
+        "failure": "아쉬워요. 모든 상점을 선택해야 합니다. · 남은 기회 2회",
+        "positions": [
+          [
+            "89.29",
+            "27",
+            "translate(89.28666666537524 27)"
+          ],
+          [
+            "110",
+            "40.95",
+            "translate(110 40.94666666587193)"
+          ],
+          [
+            "125.38",
+            "67",
+            "translate(125.38333333204191 67)"
+          ]
+        ],
+        "score": 112,
+        "success": "성공! 거리 16으로 모든 배송을 마쳤습니다. · +112점",
+        "widths": [
+          320,
+          390,
+          430
+        ],
+        "errors": [],
+        "blocked": [],
+        "pass_": true,
+        "reset": true
+      },
+      {
+        "id": 79,
+        "failure": "아쉬워요. 최소 필요량을 충족하지 못한 구역이 있습니다. · 남은 기회 2회",
+        "positions": [
+          [
+            "5.702400000286106",
+            null,
+            null
+          ],
+          [
+            "12.105600000286111",
+            null,
+            null
+          ],
+          [
+            "16.90560000028611",
+            null,
+            null
+          ]
+        ],
+        "score": 130,
+        "success": "성공! 모든 구역이 필요한 물을 공급받았습니다. · +130점",
+        "widths": [
+          320,
+          390,
+          430
+        ],
+        "errors": [],
+        "blocked": [],
+        "pass_": true,
+        "reset": true
+      },
+      {
+        "id": 80,
+        "failure": "아쉬워요. 물·식사와 목표 활용도를 함께 충족해야 합니다. · 남은 기회 2회",
+        "positions": [
+          [
+            "58.12",
+            "98.93",
+            "translate(58.11567708024753 98.93052083481103)"
+          ],
+          [
+            "92.62",
+            "82.41",
+            "translate(92.62093749691425 82.40687500147769)"
+          ],
+          [
+            "93.49",
+            "81.99",
+            "translate(93.49364583641909 81.98895833185564)"
+          ]
+        ],
+        "score": 117,
+        "success": "성공! 필수품과 활용도 높은 물건을 챙겼습니다. · +117점",
+        "widths": [
+          320,
+          390,
+          430
+        ],
+        "errors": [],
+        "blocked": [],
+        "pass_": true,
+        "reset": true
+      }
+    ],
+    "081-100": [
+      {
+        "id": "game-081",
+        "overflow": {
+          "320": true,
+          "390": true,
+          "430": true,
+          "768": true
+        },
+        "frameChanged": true,
+        "animationCount": 2,
+        "progress": "성공",
+        "score": 552,
+        "share_enabled": true,
+        "restart": true,
+        "best_persisted": true,
+        "passed": true,
+        "errors": []
+      },
+      {
+        "id": "game-082",
+        "overflow": {
+          "320": true,
+          "390": true,
+          "430": true,
+          "768": true
+        },
+        "frameChanged": true,
+        "animationCount": 0,
+        "progress": "성공",
+        "score": 670,
+        "share_enabled": true,
+        "restart": true,
+        "best_persisted": true,
+        "passed": true,
+        "errors": []
+      },
+      {
+        "id": "game-083",
+        "overflow": {
+          "320": true,
+          "390": true,
+          "430": true,
+          "768": true
+        },
+        "frameChanged": true,
+        "animationCount": 0,
+        "progress": "성공",
+        "score": 444,
+        "share_enabled": true,
+        "restart": true,
+        "best_persisted": true,
+        "passed": true,
+        "errors": []
+      },
+      {
+        "id": "game-084",
+        "overflow": {
+          "320": true,
+          "390": true,
+          "430": true,
+          "768": true
+        },
+        "frameChanged": true,
+        "animationCount": 0,
+        "progress": "성공",
+        "score": 564,
+        "share_enabled": true,
+        "restart": true,
+        "best_persisted": true,
+        "passed": true,
+        "errors": []
+      },
+      {
+        "id": "game-085",
+        "overflow": {
+          "320": true,
+          "390": true,
+          "430": true,
+          "768": true
+        },
+        "frameChanged": true,
+        "animationCount": 0,
+        "progress": "성공",
+        "score": 586,
+        "share_enabled": true,
+        "restart": true,
+        "best_persisted": true,
+        "passed": true,
+        "errors": []
+      },
+      {
+        "id": "game-086",
+        "overflow": {
+          "320": true,
+          "390": true,
+          "430": true,
+          "768": true
+        },
+        "frameChanged": true,
+        "animationCount": 1,
+        "progress": "성공",
+        "score": 500,
+        "share_enabled": true,
+        "restart": true,
+        "best_persisted": true,
+        "passed": true,
+        "errors": []
+      },
+      {
+        "id": "game-087",
+        "overflow": {
+          "320": true,
+          "390": true,
+          "430": true,
+          "768": true
+        },
+        "frameChanged": true,
+        "animationCount": 0,
+        "progress": "성공",
+        "score": 636,
+        "share_enabled": true,
+        "restart": true,
+        "best_persisted": true,
+        "passed": true,
+        "errors": []
+      },
+      {
+        "id": "game-088",
+        "overflow": {
+          "320": true,
+          "390": true,
+          "430": true,
+          "768": true
+        },
+        "frameChanged": true,
+        "animationCount": 0,
+        "progress": "성공",
+        "score": 652,
+        "share_enabled": true,
+        "restart": true,
+        "best_persisted": true,
+        "passed": true,
+        "errors": []
+      },
+      {
+        "id": "game-089",
+        "overflow": {
+          "320": true,
+          "390": true,
+          "430": true,
+          "768": true
+        },
+        "frameChanged": true,
+        "animationCount": 0,
+        "progress": "성공",
+        "score": 668,
+        "share_enabled": true,
+        "restart": true,
+        "best_persisted": true,
+        "passed": true,
+        "errors": []
+      },
+      {
+        "id": "game-090",
+        "overflow": {
+          "320": true,
+          "390": true,
+          "430": true,
+          "768": true
+        },
+        "frameChanged": true,
+        "animationCount": 1,
+        "progress": "성공",
+        "score": 500,
+        "share_enabled": true,
+        "restart": true,
+        "best_persisted": true,
+        "passed": true,
+        "errors": []
+      },
+      {
+        "id": "game-091",
+        "overflow": {
+          "320": true,
+          "390": true,
+          "430": true,
+          "768": true
+        },
+        "frameChanged": true,
+        "animationCount": 0,
+        "progress": "성공",
+        "score": 525,
+        "share_enabled": true,
+        "restart": true,
+        "best_persisted": true,
+        "passed": true,
+        "errors": []
+      },
+      {
+        "id": "game-092",
+        "overflow": {
+          "320": true,
+          "390": true,
+          "430": true,
+          "768": true
+        },
+        "frameChanged": true,
+        "animationCount": 0,
+        "progress": "성공",
+        "score": 500,
+        "share_enabled": true,
+        "restart": true,
+        "best_persisted": true,
+        "passed": true,
+        "errors": []
+      },
+      {
+        "id": "game-093",
+        "overflow": {
+          "320": true,
+          "390": true,
+          "430": true,
+          "768": true
+        },
+        "frameChanged": true,
+        "animationCount": 5,
+        "progress": "성공",
+        "score": 240,
+        "share_enabled": true,
+        "restart": true,
+        "best_persisted": true,
+        "passed": true,
+        "errors": []
+      },
+      {
+        "id": "game-094",
+        "overflow": {
+          "320": true,
+          "390": true,
+          "430": true,
+          "768": true
+        },
+        "frameChanged": true,
+        "animationCount": 0,
+        "progress": "성공",
+        "score": 525,
+        "share_enabled": true,
+        "restart": true,
+        "best_persisted": true,
+        "passed": true,
+        "errors": []
+      },
+      {
+        "id": "game-095",
+        "overflow": {
+          "320": true,
+          "390": true,
+          "430": true,
+          "768": true
+        },
+        "frameChanged": true,
+        "animationCount": 8,
+        "progress": "성공",
+        "score": 500,
+        "share_enabled": true,
+        "restart": true,
+        "best_persisted": true,
+        "passed": true,
+        "errors": []
+      },
+      {
+        "id": "game-096",
+        "overflow": {
+          "320": true,
+          "390": true,
+          "430": true,
+          "768": true
+        },
+        "frameChanged": true,
+        "animationCount": 0,
+        "progress": "성공",
+        "score": 450,
+        "share_enabled": true,
+        "restart": true,
+        "best_persisted": true,
+        "passed": true,
+        "errors": []
+      },
+      {
+        "id": "game-097",
+        "overflow": {
+          "320": true,
+          "390": true,
+          "430": true,
+          "768": true
+        },
+        "frameChanged": true,
+        "animationCount": 0,
+        "progress": "성공",
+        "score": 500,
+        "share_enabled": true,
+        "restart": true,
+        "best_persisted": true,
+        "passed": true,
+        "errors": []
+      },
+      {
+        "id": "game-098",
+        "overflow": {
+          "320": true,
+          "390": true,
+          "430": true,
+          "768": true
+        },
+        "frameChanged": true,
+        "animationCount": 4,
+        "progress": "성공",
+        "score": 600,
+        "share_enabled": true,
+        "restart": true,
+        "best_persisted": true,
+        "passed": true,
+        "errors": []
+      },
+      {
+        "id": "game-099",
+        "overflow": {
+          "320": true,
+          "390": true,
+          "430": true,
+          "768": true
+        },
+        "frameChanged": true,
+        "animationCount": 0,
+        "progress": "성공",
+        "score": 610,
+        "share_enabled": true,
+        "restart": true,
+        "best_persisted": true,
+        "passed": true,
+        "errors": []
+      },
+      {
+        "id": "game-100",
+        "overflow": {
+          "320": true,
+          "390": true,
+          "430": true,
+          "768": true
+        },
+        "frameChanged": true,
+        "animationCount": 0,
+        "progress": "성공",
+        "score": 400,
+        "share_enabled": true,
+        "restart": true,
+        "best_persisted": true,
+        "passed": true,
+        "errors": []
+      }
+    ]
+  },
+  "share_menu": [
+    {
+      "mode": "desktop",
+      "route": "/test/hidden-energy/result/?type=wave&lang=ko",
+      "menu": "나는 진심을 나눌수록 충전되는 교감 순환형! 친구 결과도 궁금하다면?\n\nhttp://127.0.0.1:18765/test/hidden-energy/result/?type=wave&lang=ko",
+      "clipboard": "나는 진심을 나눌수록 충전되는 교감 순환형! 친구 결과도 궁금하다면?\n\nhttp://127.0.0.1:18765/test/hidden-energy/result/?type=wave&lang=ko",
+      "ok": true
+    },
+    {
+      "mode": "desktop",
+      "route": "/vote/coffee-vs-dessert/?lang=ko",
+      "menu": "평생 커피 무료 vs 평생 디저트 무료, 당신의 선택은? 나는 “커피” 선택!\n\nhttp://127.0.0.1:18765/vote/coffee-vs-dessert/?pick=a&lang=ko",
+      "clipboard": "평생 커피 무료 vs 평생 디저트 무료, 당신의 선택은? 나는 “커피” 선택!\n\nhttp://127.0.0.1:18765/vote/coffee-vs-dessert/?pick=a&lang=ko",
+      "ok": true
+    },
+    {
+      "mode": "desktop",
+      "route": "/arcade/game-051/?lang=ko",
+      "menu": "http://127.0.0.1:18765/arcade/game-051/?lang=ko",
+      "clipboard": "http://127.0.0.1:18765/arcade/game-051/?lang=ko",
+      "ok": true
+    },
+    {
+      "mode": "desktop",
+      "route": "/game/reaction-speed/?lang=ko",
+      "menu": "내 반응속도 기록에 도전해 보세요! 내 기록은 330ms!\n\nhttp://127.0.0.1:18765/game/reaction-speed/?lang=ko",
+      "clipboard": "내 반응속도 기록에 도전해 보세요! 내 기록은 330ms!\n\nhttp://127.0.0.1:18765/game/reaction-speed/?lang=ko",
+      "ok": true
+    },
+    {
+      "mode": "desktop",
+      "route": "/arcade/game-001/?lang=ja",
+      "menu": "Neon Flash · My score: 3211 points! Try the challenge.\n\nhttp://127.0.0.1:18765/arcade/game-001/?lang=ja",
+      "clipboard": "Neon Flash · My score: 3211 points! Try the challenge.\n\nhttp://127.0.0.1:18765/arcade/game-001/?lang=ja",
+      "ok": true
+    },
+    {
+      "mode": "desktop",
+      "blocked_external": [],
+      "errors": []
+    },
+    {
+      "mode": "denied",
+      "route": "/test/hidden-energy/result/?type=wave&lang=ko",
+      "menu": "나는 진심을 나눌수록 충전되는 교감 순환형! 친구 결과도 궁금하다면?\n\nhttp://127.0.0.1:18765/test/hidden-energy/result/?type=wave&lang=ko",
+      "manual": true,
+      "ok": true
+    },
+    {
+      "mode": "denied",
+      "route": "/vote/coffee-vs-dessert/?lang=ko",
+      "menu": "평생 커피 무료 vs 평생 디저트 무료, 당신의 선택은? 나는 “커피” 선택!\n\nhttp://127.0.0.1:18765/vote/coffee-vs-dessert/?pick=a&lang=ko",
+      "manual": true,
+      "ok": true
+    },
+    {
+      "mode": "denied",
+      "route": "/arcade/game-051/?lang=ko",
+      "menu": "http://127.0.0.1:18765/arcade/game-051/?lang=ko",
+      "manual": true,
+      "ok": true
+    },
+    {
+      "mode": "denied",
+      "route": "/game/reaction-speed/?lang=ko",
+      "menu": "내 반응속도 기록에 도전해 보세요! 내 기록은 310ms!\n\nhttp://127.0.0.1:18765/game/reaction-speed/?lang=ko",
+      "manual": true,
+      "ok": true
+    },
+    {
+      "mode": "denied",
+      "route": "/arcade/game-001/?lang=ja",
+      "menu": "Neon Flash · My score: 3339 points! Try the challenge.\n\nhttp://127.0.0.1:18765/arcade/game-001/?lang=ja",
+      "manual": true,
+      "ok": true
+    },
+    {
+      "mode": "denied",
+      "blocked_external": [],
+      "errors": []
+    },
+    {
+      "mode": "hung",
+      "route": "/test/hidden-energy/result/?type=wave&lang=ko",
+      "menu": "나는 진심을 나눌수록 충전되는 교감 순환형! 친구 결과도 궁금하다면?\n\nhttp://127.0.0.1:18765/test/hidden-energy/result/?type=wave&lang=ko",
+      "manual": true,
+      "ok": true
+    },
+    {
+      "mode": "hung",
+      "blocked_external": [],
+      "errors": []
+    },
+    {
+      "mode": "cancel",
+      "route": "/test/hidden-energy/result/?type=wave&lang=ko",
+      "menu": "나는 진심을 나눌수록 충전되는 교감 순환형! 친구 결과도 궁금하다면?\n\nhttp://127.0.0.1:18765/test/hidden-energy/result/?type=wave&lang=ko",
+      "ok": true
+    },
+    {
+      "mode": "cancel",
+      "blocked_external": [],
+      "errors": []
+    },
+    {
+      "mode": "native",
+      "route": "/test/hidden-energy/result/?type=wave&lang=ko",
+      "menu": "나는 진심을 나눌수록 충전되는 교감 순환형! 친구 결과도 궁금하다면?\n\nhttp://127.0.0.1:18765/test/hidden-energy/result/?type=wave&lang=ko",
+      "ok": true
+    },
+    {
+      "mode": "native",
+      "blocked_external": [],
+      "errors": []
+    },
+    {
+      "mode": "blocked-popup",
+      "route": "/test/hidden-energy/result/?type=wave&lang=ko",
+      "menu": "나는 진심을 나눌수록 충전되는 교감 순환형! 친구 결과도 궁금하다면?\n\nhttp://127.0.0.1:18765/test/hidden-energy/result/?type=wave&lang=ko",
+      "ok": true
+    },
+    {
+      "mode": "blocked-popup",
+      "blocked_external": [],
+      "errors": []
+    },
+    {
+      "mode": "sns-click",
+      "route": "/test/hidden-energy/result/?type=wave&lang=ko",
+      "menu": "나는 진심을 나눌수록 충전되는 교감 순환형! 친구 결과도 궁금하다면?\n\nhttp://127.0.0.1:18765/test/hidden-energy/result/?type=wave&lang=ko",
+      "requested_url_blocked_by_qa": "https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2F127.0.0.1%3A18765%2Ftest%2Fhidden-energy%2Fresult%2F%3Ftype%3Dwave%26lang%3Dko",
+      "ok": true
+    },
+    {
+      "mode": "sns-click",
+      "blocked_external": [
+        "https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2F127.0.0.1%3A18765%2Ftest%2Fhidden-energy%2Fresult%2F%3Ftype%3Dwave%26lang%3Dko"
+      ],
+      "errors": []
+    }
+  ]
+}

@@ -19,7 +19,7 @@ const circ=(x,y,r,fill=accent,stroke='none',sw=1)=>'<circle cx="'+x+'" cy="'+y+'
 const rect=(x,y,w,h,fill,rx=5,stroke='none',sw=1)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+rx+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+sw+'"/>';
 const text=(x,y,t,c=fg,size=11,anchor='start')=>'<text x="'+x+'" y="'+y+'" style="fill:'+c+';font-size:'+size+'px" text-anchor="'+anchor+'">'+esc(t)+'</text>';
 const poly=(points,c=accent,w=3,dash='')=>'<polyline points="'+points.map(p=>p.map(x=>rnd(x,2)).join(',')).join(' ')+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round" '+(dash?'stroke-dasharray="'+dash+'"':'')+'/>';
-const svg=(body,desc='조작 결과를 보여주는 게임 보드')=>'<svg viewBox="0 0 360 210" aria-label="'+esc(desc)+'" role="img"><defs><pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#49606b" stroke-opacity=".28"/></pattern></defs><rect width="360" height="210" rx="12" fill="#172b39"/><rect x="10" y="10" width="340" height="190" rx="9" fill="url(#grid)"/>'+body+'</svg>';
+const svg=(body,desc='조작 결과를 보여주는 게임 보드')=>'<svg viewBox="0 0 360 210" aria-label="'+esc(desc)+'" role="img"><defs><pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#49606b" stroke-opacity=".28"/></pattern></defs><rect width="360" height="210" rx="12" fill="#172b39"/><rect x="10" y="10" width="340" height="190" rx="9" fill="url(#grid)"/>'+body+motionSprite(s)+'</svg>';
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function range(name,label,min,max,step,v,unit=''){return '<label class="control"><span>'+esc(label)+'</span><input type="range" name="'+name+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+v+'" aria-label="'+esc(label)+'" data-unit="'+esc(unit)+'"><output id="v-'+name+'">'+v+unit+'</output></label>'}
 function button(act,label,cls='',attr=''){return '<button type="button" data-act="'+act+'" class="'+cls+'" '+attr+'>'+label+'</button>'}
@@ -28,28 +28,45 @@ function chart(caption,raw){return svg(raw,caption)+'<p class="caption">'+esc(ca
 function getBest(){try{return Math.max(0,Number(localStorage.getItem(key))||0)}catch{return 0}}
 let score=0,level=1,best=getBest(),s={},status='active',attempts=0,ticker=0,message='';
 function stopTimer(){if(ticker){cancelAnimationFrame(ticker);ticker=0}}
+function moving(s){return !!s.motion}
+function animateMotion(s,points,duration,done,options={}){
+ if(s.motion||points.length<2)return false;
+ s.motion={points,duration:Math.max(400,duration),start:performance.now(),pos:[...points[0]],done,reveal:options.reveal||null,kind:options.kind||'ball',progress:0};if(s.motion.reveal)s[s.motion.reveal]=[[...points[0]]];$('game').dataset.motion='active';$('game').dataset.motionProgress='0';feedback('이동 중…');return true;
+}
+function stepMotion(s,t){
+ let m=s.motion;if(!m)return false;let q=clamp((t-m.start)/m.duration,0,1),z=q*(m.points.length-1),i=Math.min(m.points.length-2,Math.floor(z)),f=z-i,a=m.points[i],b=m.points[i+1];m.progress=q;m.pos=[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f];if(m.reveal)s[m.reveal]=[...m.points.slice(0,i+1),m.pos];$('game').dataset.motionProgress=String(rnd(q,3));
+ if(q===1){let done=m.done;s.lastMotion={pos:m.pos,kind:m.kind};s.motion=null;$('game').dataset.motion='idle';done();if(status==='active')paint(true)}return true;
+}
+function motionSprite(s){
+ const m=s.motion;if(!m||m.kind==='balance'||m.kind==='fill')return '';let [x,y]=m.pos;const a=' data-dtl-motion="'+m.kind+'" data-x="'+rnd(x,2)+'" data-y="'+rnd(y,2)+'"';
+ if(m.kind==='ring')return '<circle'+a+' cx="'+x+'" cy="'+y+'" r="11" fill="none" stroke="'+accent+'" stroke-width="4"/>';
+ if(m.kind==='plane')return '<g'+a+' transform="translate('+x+' '+y+')"><path d="M-12 -6L12 0L-8 7L-4 0Z" fill="'+accent+'" stroke="'+fg+'"/></g>';
+ if(['vehicle','boat','train','animal','parcel','item'].includes(m.kind)){let icon={vehicle:'▣',boat:'⛵',train:'▰',animal:'●',parcel:'◆',item:'✦'}[m.kind];return '<g'+a+' transform="translate('+x+' '+y+')">'+rect(-12,-9,24,18,accent,5,fg,1)+text(0,5,icon,'#142333',12,'middle')+'</g>'}
+ return '<circle'+a+' cx="'+x+'" cy="'+y+'" r="7" fill="'+(m.kind==='water'?water:m.kind==='pulse'?green:accent)+'" stroke="'+fg+'" stroke-width="2"/>';
+}
 const game={
 intro:'각도와 힘을 조절한 뒤 별을 통과시키세요. 목표는 별 중심 반경 12 안입니다.',
 create(l){let a=32+(l-1)%4*4,p=68+(l-1)%5*4,x=208+(l-1)%3*19;return{angle:25,power:42,x,targetY:this.y(x,a,p),path:[]}},
+trajectory(s){let out=[[32,174]];for(let x=36;x<s.x;x+=4){let y=this.y(x,s.angle,s.power);out.push([x,y]);if(y>=174&&x>44)return out}out.push([s.x,this.y(s.x,s.angle,s.power)]);return out},
 y(x,a,p){let dx=x-32,v=p*.95;return 174-dx*Math.tan(rad(a))+3.2*dx*dx/(v*v*Math.cos(rad(a))**2)},
 hint(s){return '목표 지점 '+s.x+' · 발사대에서 각도와 힘을 바꾸세요.'},
 controls(s){return range('angle','각도',15,75,1,s.angle,'°')+range('power','힘',30,100,1,s.power,'%')+button('launch','별빛 발사','launch')},
-draw(s){let b=line(22,174,340,174,muted)+line(s.x,12,s.x,190,'#617888',1,'5 4')+circ(s.x,s.targetY,16,'none',accent,2)+circ(s.x,s.targetY,7,accent)+line(32,174,32+36*Math.cos(rad(s.angle)),174-36*Math.sin(rad(s.angle)),fg,6)+rect(18,174,28,12,'#50687d')+text(18,201,'출발')+text(s.x,s.targetY-20,'별빛 목표',accent,10,'middle');if(s.path.length)b+=poly(s.path,accent,2)+circ(s.path.at(-1)[0],s.path.at(-1)[1],5,green);return svg(b,'별빛 목표와 발사 궤적')},
-act(s,a){if(a!=='launch')return;s.path=[];for(let x=32;x<=s.x;x+=4)s.path.push([x,this.y(x,s.angle,s.power)]);s.path.push([s.x,this.y(s.x,s.angle,s.power)]);let err=Math.abs(s.path.at(-1)[1]-s.targetY);result(err<=12,err<=12?'별을 통과했습니다.':'목표와 '+rnd(err,0)+'만큼 차이가 납니다.',100+Math.max(0,12-rnd(err,0)))}
+draw(s){let b=line(22,174,340,174,muted)+line(s.x,12,s.x,190,'#617888',1,'5 4')+circ(s.x,s.targetY,16,'none',accent,2)+circ(s.x,s.targetY,7,accent)+line(32,174,32+36*Math.cos(rad(s.angle)),174-36*Math.sin(rad(s.angle)),fg,6)+rect(18,174,28,12,'#50687d')+text(18,201,'출발')+text(s.x,s.targetY-20,'별빛 목표',accent,10,'middle');b+=poly(this.trajectory(s),muted,1.5,'5 5');if(s.path.length)b+=poly(s.path,accent,2)+(moving(s)?'':circ(s.path.at(-1)[0],s.path.at(-1)[1],5,green));return svg(b,'별빛 목표와 발사 궤적')},
+act(s,a){if(a!=='launch')return;let path=this.trajectory(s),last=path.at(-1),err=Math.hypot(last[0]-s.x,last[1]-s.targetY);animateMotion(s,path,clamp((last[0]-32)/(s.power*.95*Math.cos(rad(s.angle)))*410,900,2400),()=>result(err<=12,err<=12?'별을 통과했습니다.':'목표와 '+rnd(err,0)+'만큼 차이가 납니다.',100+Math.max(0,12-rnd(err,0))),{reveal:'path'})}
 };
 function feedback(t,mode=''){message=t;$('feedback').textContent=t;$('feedback').className='feedback '+mode}
 function updateStats(){$('score').textContent=score;$('stage').textContent=level;$('best').textContent=best;$('game').dataset.status=status}
-function paint(rebuild=false){$('scene').innerHTML=game.draw(s,level);$('hint').textContent=game.hint(s,level);if(rebuild){const focus=document.activeElement,act=$('controls').contains(focus)?focus.dataset.act:null;$('controls').innerHTML=game.controls(s,level);if(act){const same=[...$('controls').querySelectorAll('button[data-act]')].find(x=>x.dataset.act===act&&!x.disabled);if(same)same.focus({preventScroll:true})}}if(status!=='active')for(const el of $('controls').querySelectorAll('button,input'))el.disabled=true;updateStats()}
+function paint(rebuild=false){$('scene').innerHTML=game.draw(s,level);$('hint').textContent=game.hint(s,level);if(rebuild){const focus=document.activeElement,act=$('controls').contains(focus)?focus.dataset.act:null;$('controls').innerHTML=game.controls(s,level);if(act){const same=[...$('controls').querySelectorAll('button[data-act]')].find(x=>x.dataset.act===act&&!x.disabled);if(same)same.focus({preventScroll:true})}}if(status!=='active'||moving(s))for(const el of $('controls').querySelectorAll('button,input'))el.disabled=true;updateStats()}
 function result(ok,msg,points=100){
  if(status!=='active')return;
  if(ok){status='success';stopTimer();score+=Math.max(1,Math.round(points));if(score>best){best=score;try{localStorage.setItem(key,String(best))}catch{}}feedback('성공! '+msg+' · +'+Math.max(1,Math.round(points))+'점','success');$('next').hidden=false;$('next').textContent='다음 도전 →';$('share').hidden=false;if(location.protocol==='https:'||location.protocol==='http:'){try{parent.postMessage({type:'dtl100-score',id,score,completed:true},location.origin)}catch{}}}
  else{attempts++;feedback('아쉬워요. '+msg+(attempts>=3?' · 다시 도전하세요.':' · 남은 기회 '+(3-attempts)+'회'),'failure');if(attempts>=3){status='failure';stopTimer();$('next').hidden=false;$('next').textContent='이번 단계 다시 도전';}}
  paint(true);
 }
-function begin(reset=false){stopTimer();if(reset){score=0;level=1}attempts=0;status='active';s=game.create(level);$('next').hidden=true;$('share').hidden=true;feedback(game.intro||'조작해서 목표를 달성하세요.');paint(true);if(game.tick&&!reduced){let last=0;const tick=t=>{if(status!=='active')return;if(!last||t-last>=35){game.tick(s,t,last);last=t;if(status==='active')paint(false)}ticker=requestAnimationFrame(tick)};ticker=requestAnimationFrame(tick)}}
-$('controls').addEventListener('input',e=>{const el=e.target;if(status!=='active'||el.type!=='range')return;s[el.name]=+el.value;const out=$('v-'+el.name);if(out)out.textContent=el.value+(el.dataset.unit||'');if(game.change)game.change(s,el.name);paint(false)});
-$('controls').addEventListener('click',e=>{const el=e.target.closest('button[data-act]');if(!el||status!=='active'||el.disabled)return;game.act(s,el.dataset.act,level);if(status==='active')paint(true)});
-document.addEventListener('keydown',e=>{if(status!=='active'||!game.key||e.target.tagName==='INPUT'||e.target.tagName==='BUTTON')return;if(game.key(s,e.key,level)){e.preventDefault();if(status==='active')paint(true)}});
+function begin(reset=false){stopTimer();if(reset){score=0;level=1}attempts=0;status='active';s=game.create(level);$('game').dataset.motion='idle';$('game').dataset.motionProgress='0';$('next').hidden=true;$('share').hidden=true;feedback(game.intro||'조작해서 목표를 달성하세요.');paint(true);let last=0;const tick=t=>{if(status!=='active')return;if(!last||t-last>=32){let changed=false;if(game.tick)changed=game.tick(s,t,last)!==false;changed=stepMotion(s,t)||changed;last=t;if(status==='active'&&changed)paint(false)}if(status==='active')ticker=requestAnimationFrame(tick)};ticker=requestAnimationFrame(tick)}
+$('controls').addEventListener('input',e=>{const el=e.target;if(status!=='active'||moving(s)||el.type!=='range')return;s[el.name]=+el.value;const out=$('v-'+el.name);if(out)out.textContent=el.value+(el.dataset.unit||'');if(game.change)game.change(s,el.name);paint(false)});
+$('controls').addEventListener('click',e=>{const el=e.target.closest('button[data-act]');if(!el||status!=='active'||moving(s)||el.disabled)return;game.act(s,el.dataset.act,level);if(status==='active')paint(true)});
+document.addEventListener('keydown',e=>{if(status!=='active'||moving(s)||!game.key||e.target.tagName==='INPUT'||e.target.tagName==='BUTTON')return;if(game.key(s,e.key,level)){e.preventDefault();if(status==='active')paint(true)}});
 $('reset').onclick=()=>begin(true);$('next').onclick=()=>{if(status==='success')level++;begin(false)};
 $('share').onclick=async()=>{if(status!=='success')return;const link=location.protocol==='http:'||location.protocol==='https:'?location.origin+'/arcade/'+id+'/':'';const data={title,text:title+' · 데일리테스트랩 '+score+'점'+(link?' '+link:'')};await window.dtlArcadeShare(data,id,feedback,score)};
 begin(true);

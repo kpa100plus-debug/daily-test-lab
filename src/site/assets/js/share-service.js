@@ -1,5 +1,6 @@
 import { getCurrentLocale, getMessage, translatePhraseWithDictionary, withLocaleUrl } from './locale.js?v=i18n-20261226-8';
-import {canUseNativeShare,manualShareLabels,shareTransport} from './share-transport.js?v=share-20261228-1';
+import {canUseNativeShare,manualShareLabels,shareTransport} from './share-transport.js?v=share-menu-20261228-2';
+import {showShareMenu,socialShareLinks,shareMenuLabels} from './share-menu.js?v=share-menu-20261228-2';
 
 // The content text is already localized by the content repository. Use the
 // same existing locale phrase and score-unit translations for the dynamic portion.
@@ -45,6 +46,8 @@ export function shareStatusMessage(method, locale = getCurrentLocale()) {
   if (method === 'download-requested') return resultShareLabels(locale).downloaded;
   if (method === 'failed') return resultShareLabels(locale).failed;
   if(method === 'manual') return manualShareLabels(locale)[0];
+  if(method === 'social-open-requested') return shareMenuLabels(locale)[7];
+  if(method === 'native-unavailable') return shareMenuLabels(locale)[8];
   const key = {copied:'shareCopied',cancelled:'shareCancelled'}[method];
   return key ? getMessage(locale,key) : '';
 }
@@ -56,20 +59,11 @@ export function normalizeShareData(shareData,locale=getCurrentLocale(),base=loca
   if (!['http:','https:'].includes(resolved.protocol) || resolved.origin!==new URL(base).origin) throw new Error('Invalid share URL');
   return { title:String(shareData?.title || '').trim(),text:String(shareData?.text || '').trim(), url:withLocaleUrl(resolved.href,locale,base) };
 }
-export function buildSocialShareLinks(shareData) {
-  const {url,text}=shareData;
-  const encodedUrl=encodeURIComponent(url), encodedText=encodeURIComponent(text);
-  return [
-    {name:'X',url:`https://twitter.com/intent/tweet?text=${encodedText}&url=${encodedUrl}`},
-    {name:'Facebook',url:`https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`},
-    {name:'WhatsApp',url:`https://wa.me/?text=${encodeURIComponent(buildShareText(shareData))}`},
-    {name:'Telegram',url:`https://t.me/share/url?url=${encodedUrl}&text=${encodedText}`}
-  ];
-}
+export function buildSocialShareLinks(shareData) {return socialShareLinks(shareData);}
 export async function shareOrCopy(shareData,{forceCopy=false,promptFallback=true,locale=getCurrentLocale()}={}) {
   let normalizedData;
   try {normalizedData=normalizeShareData(shareData,locale);} catch {return {ok:false,method:'failed'};}
-  return shareTransport(normalizedData,{forceCopy,promptFallback,locale});
+  return forceCopy ? shareTransport(normalizedData,{forceCopy,promptFallback,locale}) : showShareMenu(normalizedData,{locale});
 }
 // Pure local PNG generation. Only user-visible titles, result text and the public
 // URL are included: raw answers, IDs, sign-in state and analytics never enter it.

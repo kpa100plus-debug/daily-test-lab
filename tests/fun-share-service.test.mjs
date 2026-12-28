@@ -3,6 +3,9 @@ import test from 'node:test';
 import {readFileSync} from 'node:fs';
 import {supportedLocales} from '../src/site/assets/js/locale.js';
 import {shareOrCopy,normalizeShareData,buildSocialShareLinks,resultShareLabels,shareStatusMessage,createResultCardImage,downloadResultCard,shareResultCardImage} from '../src/site/assets/js/share-service.js';
+import {shareTransport} from '../src/site/assets/js/share-transport.js';
+import {shareMenuLabels,socialShareLinks} from '../src/site/assets/js/share-menu.js';
+const direct=(data,opts={})=>shareTransport(normalizeShareData(data),{locale:'ko',...opts});
 const url='https://dtl-fixture.invalid/vote/coffee-vs-dessert/?pick=b&lang=ja';
 const shareData={title:'Example',text:'Dessert B',url};
 const keys=['document','location','navigator','window','Image'];
@@ -22,17 +25,17 @@ const harness=async(options,fn)=>{
 };
 test('web share resolved is handoff only with correct result language and choice URL',async()=>{
  let passed;await harness({navigator:{canShare:()=>true,share:async data=>{passed=data}}},async h=>{
-  assert.deepEqual(await shareOrCopy(shareData),{ok:true,method:'shared'});assert.equal(new URL(passed.url).searchParams.get('pick'),'b');assert.match(shareStatusMessage('shared','ko'),/실제 발송 여부/);assert.equal(h.stats().commands,0);
+  assert.deepEqual(await direct(shareData),{ok:true,method:'shared'});assert.equal(new URL(passed.url).searchParams.get('pick'),'b');assert.match(shareStatusMessage('shared','ko'),/실제 발송 여부/);assert.equal(h.stats().commands,0);
  });
 });
 test('native cancellation never falls through to clipboard or prompt',async()=>{
  await harness({navigator:{share:async()=>{throw Object.assign(Error('cancel'),{name:'AbortError'})}},clipboard:'yes',execResult:true},async h=>{
-  assert.deepEqual(await shareOrCopy(shareData),{ok:false,method:'cancelled'});assert.equal(h.stats().clipboard.length,0);assert.equal(h.stats().commands,0);assert.equal(h.stats().prompts.length,0);
+  assert.deepEqual(await direct(shareData),{ok:false,method:'cancelled'});assert.equal(h.stats().clipboard.length,0);assert.equal(h.stats().commands,0);assert.equal(h.stats().prompts.length,0);
  });
 });
 test('unsupported or denied native share reports actual clipboard, never sent',async()=>{
  await harness({navigator:{share:async()=>{throw Object.assign(Error('denied'),{name:'NotAllowedError'})}},clipboard:'yes'},async h=>{
-  assert.deepEqual(await shareOrCopy(shareData),{ok:true,method:'copied'});assert.equal(h.stats().clipboard.length,1);assert.match(h.stats().clipboard[0],/pick=b/);
+  assert.deepEqual(await direct(shareData),{ok:true,method:'copied'});assert.equal(h.stats().clipboard.length,1);assert.match(h.stats().clipboard[0],/pick=b/);
  });
 });
 test('explicit copy bypasses native share and confirms selection fallback, restores focus',async()=>{
@@ -42,8 +45,8 @@ test('explicit copy bypasses native share and confirms selection fallback, resto
 });
 test('manual fallback or both clipboard failures cannot be treated as success',async()=>{
  await harness({clipboard:'deny',execThrow:true},async h=>{
-  assert.deepEqual(await shareOrCopy(shareData),{ok:false,method:'manual'});assert.equal(h.stats().prompts.length,1);
-  assert.deepEqual(await shareOrCopy(shareData,{promptFallback:false}),{ok:false,method:'failed'});assert.equal(h.stats().prompts.length,1);
+  assert.deepEqual(await shareOrCopy(shareData,{forceCopy:true}),{ok:false,method:'manual'});assert.equal(h.stats().prompts.length,1);
+  assert.deepEqual(await shareOrCopy(shareData,{promptFallback:false,forceCopy:true}),{ok:false,method:'failed'});assert.equal(h.stats().prompts.length,1);
  });
 });
 test('only same-origin http(S) links are normalized, including exact test result, choice and mode state',()=>{
@@ -98,4 +101,32 @@ test('embedded 100 game handlers use one offline share transport and preserve ou
  assert.match(transport,/field\.setSelectionRange\(0,field\.value\.length\)/);
  assert.match(transport,/method:'manual'/);
  assert.doesNotMatch(transport,/\b(?:fetch|XMLHttpRequest|WebSocket|EventSource)\s*\(/);
+});
+
+test('primary share always opens the visible menu, explicit copy uses transport, all menu labels localized',()=>{
+ const service=readFileSync('src/site/assets/js/share-service.js','utf8');
+ assert.match(service,/return forceCopy \? shareTransport\(normalizedData[\s\S]*?: showShareMenu\(normalizedData/);
+ const menu=readFileSync('src/site/assets/js/share-menu.js','utf8');
+ assert.match(menu,/dialog\.dataset\.dtlShareMenu='true'/);
+ assert.match(menu,/field\.readOnly=true/);
+ assert.match(menu,/copyBtn\.onclick=async/);
+ assert.match(menu,/nativeBtn\.onclick=async/);
+ assert.match(menu,/a\.rel='noopener noreferrer'/);
+ assert.doesNotMatch(menu,/\b(?:fetch|XMLHttpRequest|WebSocket|EventSource)\s*\(/);
+ for(const language of supportedLocales){const labels=shareMenuLabels(language);assert.equal(labels.length,10);if(language!=='ko')for(const l of labels)assert.doesNotMatch(l,/[가-힣]/u);}
+ for(const item of socialShareLinks(shareData))assert.ok(decodeURIComponent(item.url).includes(shareData.url));
+});
+test('embedded completed challenge includes bounded score and opener treats it as self-reported only',()=>{
+ const bridge=readFileSync('src/site/assets/js/arcade-share-bridge.js','utf8');
+ const outer=readFileSync('src/site/assets/js/arcade.js','utf8');
+ assert.match(bridge,/Number\.isFinite\(score\)&&score>=0&&score<=1e9/);
+ assert.match(bridge,/url\.searchParams\.set\('challenge',String\(challenge\)\)/);
+ assert.match(outer,/Number\.isSafeInteger\(data\?\.challenge\)/);
+ const start=outer.indexOf('function renderSharedChallenge()');
+ const end=outer.indexOf('async function share(copy)',start);
+ const view=outer.slice(start,end);
+ assert.match(view,/getAll\('challenge'\)/);
+ assert.match(view,/amount>1e9/);
+ assert.doesNotMatch(view,/localStorage|saveRecord|postMessage|awardReward/);
+ assert.match(outer,/친구가 공유한 도전 기록/);
 });

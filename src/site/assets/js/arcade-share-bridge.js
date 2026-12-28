@@ -1,4 +1,5 @@
-import {shareTransport,manualShareLabels} from './share-transport.js?v=share-20261228-1';
+import {manualShareLabels} from './share-transport.js?v=share-menu-20261228-2';
+import {showShareMenu,shareMenuLabels} from './share-menu.js?v=share-menu-20261228-2';
 const messages={
  ko:{shared:'공유 앱으로 전달했어요. 실제 발송 여부는 앱에서 확인해 주세요.',copied:'내용·주소 복사됨',cancelled:'공유를 취소했어요.',failed:'공유하지 못했어요. 다시 시도해 주세요.'},
  en:{shared:'Handed to the share app. Check there to confirm delivery.',copied:'Text and link copied',cancelled:'Sharing cancelled.',failed:'Sharing failed. Please try again.'}
@@ -18,7 +19,12 @@ window.dtlArcadeShare=async(data,gameId,feedback,score)=>{
  const title=document.querySelector('h1')?.textContent?.trim()||String(data.title||'');
  const originalText=String(data.text||'').trim().replace(/\s*·?\s*https?:\/\/[^\s]+\s*$/,'').trim();
  const text=Number.isFinite(score)?(locale==='ko'?title+' · 내 기록 '+score+'점! 같이 도전해 보세요.':title+' · My score: '+score+' points! Try the challenge.'):originalText;
- const outcome=await shareTransport({title,text,url:url.href},{locale});
- feedback(outcome.method==='manual'?manualShareLabels(locale)[0]:messages[locale][outcome.method]||messages[locale].failed,outcome.ok?'success':'failure');
+ const challenge=Number.isFinite(score)&&score>=0&&score<=1e9?Math.round(score):null;
+ if(challenge!==null)url.searchParams.set('challenge',String(challenge));
+ const payload={title,text,url:url.href,challenge};
+ let outcome;
+ try{if(parent!==window&&parent.location.origin===location.origin&&typeof parent.dtlOpenArcadeShare==='function')outcome=await parent.dtlOpenArcadeShare(payload,gameId);}catch{}
+ if(!outcome)outcome=await showShareMenu(payload,{locale});
+ feedback(outcome.method==='manual'?manualShareLabels(locale)[0]:outcome.method==='social-open-requested'?shareMenuLabels(locale)[7]:outcome.method==='native-unavailable'?shareMenuLabels(locale)[8]:messages[locale][outcome.method]||messages[locale].failed,outcome.ok?'success':'failure');
  return outcome;
 };

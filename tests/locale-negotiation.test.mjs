@@ -64,13 +64,14 @@ test('actual common share function carries current locale to all five internal d
     set('location',new URL(base));
     set('window',{isSecureContext:true});
     set('navigator',{canShare:()=>true,share:async data=>{delivered=data}});
-    const { shareOrCopy }=await import('../src/site/assets/js/share-service.js?v=locale-test-harness');
+    const { shareOrCopy,normalizeShareData }=await import('../src/site/assets/js/share-service.js?v=locale-test-harness');
+    const { shareTransport }=await import('../src/site/assets/js/share-transport.js');
     const routes=['/test/hidden-energy/result/?type=wave','/vote/coffee-vs-dessert/','/game/number-order/?mode=hard','/game/observation/?mode=daily','/test/friend-view/'];
     for (const locale of ['ja','ar']) {
       html.dataset.locale=locale; html.lang=locale;
       for (const route of routes) {
         const url=new URL(route,base);
-        assert.deepEqual(await shareOrCopy({title:'Title',text:'Share text',url:url.href}),{ok:true,method:'shared'});
+        assert.deepEqual(await shareTransport(normalizeShareData({title:'Title',text:'Share text',url:url.href},locale)),{ok:true,method:'shared'});
         const shared=new URL(delivered.url);
         assert.equal(shared.pathname,url.pathname); assert.equal(shared.searchParams.get('mode'),url.searchParams.get('mode'));
         assert.equal(shared.searchParams.get('type'),url.searchParams.get('type')); assert.equal(shared.searchParams.get('lang'),locale);
@@ -79,7 +80,7 @@ test('actual common share function carries current locale to all five internal d
     }
     // No native sharing; same language survives the clipboard route.
     set('navigator',{clipboard:{writeText:async value=>{clipboard=value}}});
-    assert.deepEqual(await shareOrCopy({text:'Share text',url:new URL(routes[0],base).href}),{ok:true,method:'copied'});
+    assert.deepEqual(await shareOrCopy({text:'Share text',url:new URL(routes[0],base).href},{forceCopy:true}),{ok:true,method:'copied'});
     const copiedUrl=new URL(clipboard.split('\n\n').at(-1));
     assert.equal(copiedUrl.searchParams.get('lang'),'ar');
     assert.equal(copiedUrl.searchParams.get('type'),'wave');
