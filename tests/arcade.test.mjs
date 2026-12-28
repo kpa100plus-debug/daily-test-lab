@@ -49,3 +49,23 @@ test('SEO pages exactly match approved game routes and embedded games cannot con
   assert.doesNotMatch(inner,/google-adsense-account|adsbygoogle|googletagmanager|gtag\(/);
  }
 });
+
+test('recipient forwards the exact validated challenge, without arbitrary parameters or ambiguous scores',async()=>{
+ const {readSharedChallenge,arcadeChallengeUrl}=await import('../src/site/assets/js/arcade-challenge.js');
+ const {normalizeShareData}=await import('../src/site/assets/js/share-service.js');
+ const fixture='https://dtl.test/arcade/game-061/?challenge=112&lang=ko&tracking=private#irrelevant';
+ for(const lang of ['ko','en']){
+  const forwarded=normalizeShareData({url:arcadeChallengeUrl('game-061',fixture)},lang,fixture).url;
+  assert.equal(forwarded,'https://dtl.test/arcade/game-061/?challenge=112&lang='+lang);
+  assert.equal(readSharedChallenge(new URL(forwarded).search),112);
+ }
+ for(const bad of ['','?challenge=-1','?challenge=1.5','?challenge=1000000001','?challenge=112&challenge=112','?challenge=NaN','?challenge=','?challenge=1e3']){
+  assert.equal(readSharedChallenge(bad),null);
+  assert.equal(arcadeChallengeUrl('game-061','https://dtl.test/arcade/game-061/'+bad),'https://dtl.test/arcade/game-061/');
+ }
+ assert.equal(readSharedChallenge('?challenge=0'),0);
+ assert.equal(readSharedChallenge('?challenge=1000000000'),1000000000);
+ assert.throws(()=>arcadeChallengeUrl('../other',fixture));
+ const script=await readFile('src/site/assets/js/arcade.js','utf8');
+ assert.match(script,/url:frame\?arcadeChallengeUrl\(frame.dataset.gameId,location.href\)/);
+});

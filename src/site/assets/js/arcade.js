@@ -1,5 +1,6 @@
 import {getCurrentLocale,getMessage} from './locale.js?v=i18n-20261226-8';
 import {shareOrCopy,shareStatusMessage} from './share-service.js?v=share-menu-20261228-2';
+import {readSharedChallenge,arcadeChallengeUrl} from './arcade-challenge.js?v=challenge-20261229-1';
 const recordKey='dtl100:completed:v1';
 function records(){try{const data=JSON.parse(localStorage.getItem(recordKey)||'{}');return data&&typeof data==='object'&&!Array.isArray(data)?data:{}}catch{return {}}}
 function saveRecord(id,score){try{const data=records();data[id]={score:Math.max(Number(data[id]?.score)||0,score),date:new Date().toISOString().slice(0,10)};localStorage.setItem(recordKey,JSON.stringify(data));return true}catch{return false}}
@@ -95,9 +96,7 @@ const challengeLabels={
 };
 function renderSharedChallenge(){
  if(!frame)return;
- const query=new URLSearchParams(location.search),values=query.getAll('challenge');
- if(values.length!==1||!/^\d{1,10}$/.test(values[0]))return;
- const amount=Number(values[0]);if(!Number.isSafeInteger(amount)||amount<0||amount>1e9)return;
+ const amount=readSharedChallenge(location.search);if(amount===null)return;
  const labels=challengeLabels[getCurrentLocale()]||challengeLabels.en;
  let badge=document.querySelector('[data-dtl-shared-challenge]');
  if(!badge){
@@ -113,7 +112,7 @@ function renderSharedChallenge(){
 }
 renderSharedChallenge();
 new MutationObserver(renderSharedChallenge).observe(document.documentElement,{attributes:true,attributeFilter:['data-locale','lang']});
-async function share(copy){const status=document.querySelector('#arcade-share-status');const result=await shareOrCopy({title:document.querySelector('h1')?.textContent||'DAILY TEST LAB',url:new URL(location.pathname,location.origin).href},{forceCopy:copy});status.textContent=shareStatusMessage(result.method,getCurrentLocale())||'공유할 수 없습니다.'}
+async function share(copy){const status=document.querySelector('#arcade-share-status');const result=await shareOrCopy({title:document.querySelector('h1')?.textContent||'DAILY TEST LAB',url:frame?arcadeChallengeUrl(frame.dataset.gameId,location.href):new URL(location.pathname,location.origin).href},{forceCopy:copy});status.textContent=shareStatusMessage(result.method,getCurrentLocale())||'공유할 수 없습니다.'}
 document.querySelector('#arcade-share')?.addEventListener('click',()=>share(false));document.querySelector('#arcade-copy')?.addEventListener('click',()=>share(true));
 const editable=el=>el instanceof Element&&!!el.closest('input,textarea,select,[contenteditable="true"]');
 document.addEventListener('contextmenu',e=>{if(!editable(e.target))e.preventDefault()});document.addEventListener('dragstart',e=>{if(!editable(e.target))e.preventDefault()});

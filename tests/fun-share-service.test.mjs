@@ -125,8 +125,11 @@ test('embedded completed challenge includes bounded score and opener treats it a
  const start=outer.indexOf('function renderSharedChallenge()');
  const end=outer.indexOf('async function share(copy)',start);
  const view=outer.slice(start,end);
- assert.match(view,/getAll\('challenge'\)/);
- assert.match(view,/amount>1e9/);
+ const reader=readFileSync('src/site/assets/js/arcade-challenge.js','utf8');
+ assert.match(view,/readSharedChallenge\(location.search\)/);
+ assert.match(reader,/getAll\('challenge'\)/);
+ assert.match(reader,/amount <= 1e9/);
+ assert.doesNotMatch(reader,/localStorage|saveRecord|postMessage|awardReward/);
  assert.doesNotMatch(view,/localStorage|saveRecord|postMessage|awardReward/);
  assert.match(outer,/친구가 공유한 도전 기록/);
 });
