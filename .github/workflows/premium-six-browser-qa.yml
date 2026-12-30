@@ -18,6 +18,12 @@ jobs:
           node-version: '22'
       - name: Install pinned browser test library without browser downloads
         run: npm install --prefix "$RUNNER_TEMP/dtl-browser" --ignore-scripts --no-audit --no-fund --no-package-lock playwright-core@1.56.1
+      - name: Install free Korean glyph coverage on test runner
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends fonts-noto-cjk
+          fc-match 'Noto Sans CJK KR:lang=ko'
+          fc-list :lang=ko | head -5
       - name: Build isolated no-network fixture
         run: node scripts/build.mjs --isolated-qa
       - name: Chrome QA
