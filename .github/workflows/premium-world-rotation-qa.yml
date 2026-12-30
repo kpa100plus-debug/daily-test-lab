@@ -1,7 +1,7 @@
-name: Premium twelve scene rotation QA (branch only)
+name: Premium twenty scene rotation QA (branch only)
 on:
   push:
-    branches: ['work/dtl-world-rotation-after-shell-20261230']
+    branches: ['work/dtl-twenty-worlds-20261230']
 permissions:
   contents: read
 concurrency:
@@ -10,11 +10,11 @@ concurrency:
 jobs:
   browser:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
-        suite: [rotation, first-six, second-six, common-shell]
+        suite: [rotation, first-six, second-six, third-eight, common-shell]
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
@@ -44,6 +44,7 @@ jobs:
             rotation) node scripts/premium-world-browser-qa.mjs ;;
             first-six) QA_WORLD_ART=1 node scripts/premium-browser-qa.mjs; QA_ROTATION_STAGE=1 node scripts/premium-browser-terminal-qa.mjs ;;
             second-six) QA_ROTATION_STAGE=1 node scripts/premium-next-browser-qa.mjs ;;
+            third-eight) node scripts/premium-third-browser-qa.mjs ;;
             common-shell) node scripts/unified-layout-browser-qa.mjs ;;
           esac
       - name: Retain isolated gameplay and scene screenshots
@@ -55,6 +56,7 @@ jobs:
             qa-worlds/
             qa-browser/
             qa-next/
+            qa-third/
             qa-unified/
           retention-days: 1
           if-no-files-found: ignore

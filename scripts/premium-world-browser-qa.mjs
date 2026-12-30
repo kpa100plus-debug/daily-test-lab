@@ -4,7 +4,7 @@ import {createRequire} from 'node:module';
 const {chromium}=createRequire(import.meta.url)(process.env.QA_PLAYWRIGHT||'playwright-core');
 const base='http://127.0.0.1:4173',out='qa-worlds';await mkdir(out,{recursive:true});
 const browser=await chromium.launch({executablePath:'/usr/bin/google-chrome',headless:true,args:['--no-sandbox']});
-const first=['062','006','063','014','021','061'],next=['012','031','041','071','081','092'],ids=[...first,...next],passed=[],failed=[];
+const first=['062','006','063','014','021','061'],next=['012','031','041','071','081','092'],third=['003','015','034','052','055','070','075','093'],ids=[...first,...next,...third],passed=[],failed=[];
 for(const width of [320,390,430,768,1366]){
  const mobile=width<500,c=await browser.newContext({viewport:{width,height:mobile?844:900},deviceScaleFactor:1,isMobile:mobile,hasTouch:mobile,locale:'ko-KR',permissions:['clipboard-read','clipboard-write']});
  await c.route('**/*',r=>r.request().url().startsWith(base+'/')?r.continue():r.abort());
@@ -30,6 +30,15 @@ for(const width of [320,390,430,768,1366]){
     else if(id==='071'){await action(f.locator('.bridge').first());assert.equal(await f.locator('.bridge').first().getAttribute('aria-pressed'),'true');}
     else if(id==='081'){for(const dir of [2,3]){await action(f.locator('[data-direction="'+dir+'"]'));if(await f.locator('#maze').getAttribute('data-player')!=='0')break;}assert.notEqual(await f.locator('#maze').getAttribute('data-player'),'0');}
     else if(id==='092'){const before=await f.locator('#rhythm').innerHTML();await p.waitForTimeout(250);assert.notEqual(await f.locator('#rhythm').innerHTML(),before);}
+    else if(id==='003'){const m=f.locator('#map');const before=await m.locator('svg').evaluate(el=>[...el.querySelectorAll('g[transform]')].at(-1).getAttribute('transform'));await action(m,{position:{x:30,y:60}});await p.waitForTimeout(230);assert.notEqual(await m.locator('svg').evaluate(el=>[...el.querySelectorAll('g[transform]')].at(-1).getAttribute('transform')),before);}
+    else if(id==='015'){const read=()=>f.locator('.number-tile').evaluateAll(ns=>ns.map(n=>n.dataset.value).join(',')),before=await read();for(const dir of [0,1,2,3]){await action(f.locator('[data-direction="'+dir+'"]'));if(await read()!==before)break;}assert.notEqual(await read(),before);}
+    else if(id==='034'){const before=await f.locator('#scene-info').textContent(),goal=await f.locator('#progress-text').textContent();await action(f.locator('.shadow-choice').first());assert(before!==await f.locator('#scene-info').textContent()||goal!==await f.locator('#progress-text').textContent());}
+    else if(id==='052'){const b=f.locator('.weight').first();await action(b);assert.equal(await b.getAttribute('aria-pressed'),'true');}
+    else if(id==='055'){const b=f.locator('.person').nth(1),person=await b.getAttribute('data-person');await action(b);await action(f.locator('.seat').first());assert.equal(await f.locator('.seat').first().getAttribute('data-occupant'),person);}
+    else if(id==='070'){const angle=()=>f.locator('#map svg').evaluate(el=>+el.querySelector('g[transform]').getAttribute('transform').split('rotate(')[1].split(')')[0]),before=await angle();await f.locator('#scene').focus();await p.keyboard.down('ArrowLeft');await p.waitForTimeout(300);await p.keyboard.up('ArrowLeft');assert.notEqual(await angle(),before);}
+    else if(id==='075'){const m=f.locator('#map svg'),before=await m.innerHTML();await action(f.locator('[data-track="1"]'));assert.equal(await f.locator('[data-track="1"]').getAttribute('aria-pressed'),'true');await p.waitForTimeout(350);assert.notEqual(await m.innerHTML(),before);}
+    else if(id==='093'){await action(f.locator('.color[data-color="1"]'));await action(f.locator('[data-pixel="0"]'));assert.equal(await f.locator('[data-pixel="0"]').getAttribute('data-value'),'1');assert.equal(await f.locator('[data-pixel="0"]').textContent(),'●');}
+
     if(width===390)await p.screenshot({path:out+'/'+id+'-scene-'+start+'.jpg',type:'jpeg',quality:72,fullPage:true});
     await action(f.locator('#pause'));assert.equal(await scene.getAttribute('data-world-index'),String(start));await action(f.locator('#restart'));}
   }

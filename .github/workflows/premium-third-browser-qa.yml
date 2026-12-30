@@ -1,0 +1,62 @@
+name: Premium stage20 browser QA (branch only)
+on:
+  push:
+    branches: ['work/dtl-quality-twenty-20261230']
+permissions:
+  contents: read
+concurrency:
+  group: premium-third-browser-qa
+  cancel-in-progress: true
+jobs:
+  browser:
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [new-eight, previous-twelve]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Install pinned browser test library and Korean glyphs
+        run: |
+          npm install --prefix "$RUNNER_TEMP/dtl-browser" --ignore-scripts --no-audit --no-fund --no-package-lock playwright-core@1.56.1
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends fonts-noto-cjk
+          fc-match 'Noto Sans CJK KR:lang=ko'
+      - name: Full nonbrowser regression
+        if: matrix.suite == 'new-eight'
+        run: npm test
+      - name: Build isolated local QA fixture
+        run: node scripts/build.mjs --isolated-qa
+      - name: Real Chrome gameplay/resize/share
+        env:
+          SUITE: ${{ matrix.suite }}
+        run: |
+          set -e
+          google-chrome --version
+          node scripts/dev-server.mjs --isolated-qa > /tmp/dtl-qa-server.log 2>&1 &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          for i in {1..30}; do curl --fail --silent http://127.0.0.1:4173/ >/dev/null && break; sleep 1; done
+          export QA_PLAYWRIGHT="$RUNNER_TEMP/dtl-browser/node_modules/playwright-core"
+          if [ "$SUITE" = "new-eight" ]; then
+            node scripts/premium-third-browser-qa.mjs
+          else
+            node scripts/premium-next-browser-qa.mjs
+            node scripts/premium-browser-qa.mjs
+            node scripts/premium-browser-terminal-qa.mjs
+          fi
+      - name: Retain isolated fixture screenshot evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: premium-stage20-${{ matrix.suite }}
+          path: |
+            qa-third/
+            qa-next/
+            qa-browser/
+          retention-days: 1
+          if-no-files-found: ignore
