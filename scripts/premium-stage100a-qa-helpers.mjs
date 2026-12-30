@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+export const groupAIds=['004','007','009','010','016','017','018','020','022','023'];
+export const status=f=>f.locator('#game').getAttribute('data-status');
+export async function playGroupAOne(p,f,id,click,mobile){
+ if(id==='004'){const side=+(await f.locator('#duet-board').getAttribute('data-side'));await click(f.locator('#duet-'+side));assert.notEqual(await f.locator('#duet-board').getAttribute('data-side'),String(side))}
+ else if(id==='007'){const m=f.locator('#switch-cargo'),before=await m.getAttribute('transform'),lane=+(await f.locator('#switch-map').getAttribute('data-lane'));await click(f.locator('#lane-'+lane));await p.waitForTimeout(140);assert.notEqual(await m.getAttribute('transform'),before)}
+ else if(id==='009'){const m=f.locator('#orbit-map'),before=await m.getAttribute('data-angle');await p.waitForTimeout(150);assert.notEqual(await m.getAttribute('data-angle'),before);await p.waitForFunction(()=>{const m=document.querySelector('iframe').contentDocument.querySelector('#orbit-map');return Math.abs(((+m.dataset.angle-+m.dataset.target+540)%360)-180)<7},null,{timeout:5000});await click(f.locator('#orbit-hit'));assert.notEqual(await f.locator('#score').textContent(),'0')}
+ else if(id==='010'){const g=f.locator('#sprint-board'),i=+(await g.getAttribute('data-target'));await click(f.locator('#sprint-'+i));assert.notEqual(await g.getAttribute('data-target'),String(i))}
+ else if(id==='016'){const v=(await f.locator('#garden-source').textContent()).trim().split(' ')[0],n=f.locator('.flower-choice').filter({hasText:v});await click(n);assert.equal(await f.locator('#garden-seq span').first().textContent(),v)}
+ else if(id==='017'){const n=f.locator('#ring-0'),v=+(await n.getAttribute('data-angle'));await click(n);assert.equal(+(await n.getAttribute('data-angle')),(v+1)%8)}
+ else if(id==='018'){const old=await f.locator('.flood-tile').first().getAttribute('data-color');await click(f.locator('[id^=flood-]:enabled').filter({hasText:/[◆●▲■✦]/}).first());assert.notEqual(await f.locator('.flood-tile').first().getAttribute('data-color'),old)}
+ else if(id==='020'){const n=f.locator('.stroke-tile').filter({hasText:/^2$/});await click(n);assert.equal(await n.getAttribute('aria-pressed'),'true')}
+ else if(id==='022'){const n=f.locator('#flash-seq'),digits=(await n.textContent()).trim().split(' ');await p.waitForFunction(()=>document.querySelector('iframe').contentDocument.querySelector('#flash-seq').dataset.phase==='recall');await click(f.locator('#digit-'+digits[0]));assert((await n.textContent()).startsWith(digits[0]))}
+ else if(id==='023'){const n=f.locator('#missing-objects'),shown=await n.locator('[data-value]').evaluateAll(a=>a.map(x=>x.dataset.value));await p.waitForFunction(()=>document.querySelector('iframe').contentDocument.querySelector('#missing-objects').dataset.phase==='recall');const remains=await n.locator('[data-value]').evaluateAll(a=>a.map(x=>x.dataset.value));const target=shown.find(x=>!remains.includes(x));await click(f.locator('#missing-options [data-value="'+target+'"]'));assert.notEqual(await f.locator('#score').textContent(),'0')}
+}
