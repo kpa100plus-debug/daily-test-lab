@@ -1,5 +1,6 @@
 import {IDS,createGame,start,tick,dateSeed,stats,pipeWet,turnPipe,chooseObject,wordLetter,wordUndo,wordSubmit,toggleBridge,checkNetwork,mazeMove,rhythmHit,bridgeCost} from './premium-next-engine.js?v=1';
-import {pipeGlyph,objectGlyph,hiddenBackdrop,islandMap,mazeMap,rhythmMap} from './premium-next-art.js?v=1';
+import {createSceneRotation,sceneUrl,preloadScene,safeWorldStorage} from './premium-world-rotation.js?v=1';
+import {pipeGlyph,objectGlyph,hiddenBackdrop,islandMap,mazeMap,rhythmMap} from './premium-next-art.js?v=worlds-20261230-1';
 import './arcade-share-bridge.js?v=quality-20261230-2';
 const $=id=>document.getElementById(id),gameId=document.body.dataset.gameId,type=IDS[gameId],lang=(new URLSearchParams(location.search).get('lang')||navigator.language||'ko').startsWith('ko')?'ko':'en';
 const ko=lang==='ko',tr=(a,b)=>ko?a:b;
@@ -22,23 +23,24 @@ let s,paused=false,daily=false,last=0,sound=read('dtl-premium-sound-v1')!==2,aud
 const make=(tag,c='',text='')=>{const n=document.createElement(tag);if(c)n.className=c;if(text)n.textContent=text;return n};
 const button=(css,label,act)=>{const b=make('button',css,label);b.type='button';b.onclick=act;return b};
 const scene=$('scene'),controls=$('controls');
+const worldRotation=createSceneRotation({id:gameId,count:5,storage:safeWorldStorage()});let worldIndex=null,worldPlayed=false;
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function message(text,result=''){$('message').textContent=text;$('message').dataset.result=result}
 function soundLabel(){$('sound').textContent=sound?tr('효과음 켜짐','Sound on'):tr('효과음 꺼짐','Sound off');$('sound').setAttribute('aria-pressed',String(sound))}
 function unlock(){if(!sound)return;try{audio??=new (window.AudioContext||window.webkitAudioContext)();if(audio.state==='suspended')audio.resume().catch(()=>{});}catch{}}
 function effect(kind){if(!sound||!audio)return;try{const n={tap:320,hit:680,win:880,miss:140,lose:95,start:430}[kind];if(!n)return;let os=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime;os.type='sine';os.frequency.value=n;g.gain.setValueAtTime(.025,t);g.gain.exponentialRampToValueAtTime(.001,t+.07);os.connect(g);g.connect(audio.destination);os.start(t);os.stop(t+.08)}catch{}}
 $('sound').onclick=()=>{sound=!sound;write('dtl-premium-sound-v1',sound?1:2);if(sound)unlock();soundLabel()};soundLabel();
-function started(){unlock();if(s.status==='ready'){start(s);message(words.playing);$('start').hidden=true;$('pause').hidden=false;last=0;if(document.activeElement===$('start')){scene.querySelector('button:not(:disabled)')?.focus({preventScroll:true});if(type==='maze'||type==='rhythm')scene.focus({preventScroll:true})}}}
+function started(){unlock();if(s.status==='ready'){start(s);worldPlayed=true;worldRotation.begin();message(words.playing);$('start').hidden=true;$('pause').hidden=false;last=0;if(document.activeElement===$('start')){scene.querySelector('button:not(:disabled)')?.focus({preventScroll:true});if(type==='maze'||type==='rhythm')scene.focus({preventScroll:true})}}}
 function allowed(){if(paused||!['ready','playing'].includes(s.status))return false;started();return true}
 function act(fn,...args){if(!allowed())return false;const ok=fn(s,...args);message(ok?words.playing:words.miss);paint(true);return ok}
-function prep(stage=1,score=0){s=createGame(type,stage,daily?dateSeed(today):Date.now(),lang,score);s.reduceMotion=reduced;paused=false;recorded=false;last=0;scene.replaceChildren();controls.replaceChildren();setup();message(words.ready);$('start').hidden=false;$('pause').hidden=true;$('next').hidden=true;$('share').hidden=true;$('pause').textContent=words.pause;paint(true)}
+function prep(stage=1,score=0){s=createGame(type,stage,daily?dateSeed(today):Date.now(),lang,score);s.reduceMotion=reduced;if(worldIndex===null)worldIndex=worldRotation.reserve();else if(worldPlayed)worldIndex=worldRotation.next();worldPlayed=false;s.worldIndex=worldIndex;scene.dataset.worldIndex=String(s.worldIndex);scene.style.setProperty('--world-bg','url('+sceneUrl(gameId,s.worldIndex)+')');preloadScene(gameId,s.worldIndex);preloadScene(gameId,worldRotation.peek());paused=false;recorded=false;last=0;scene.replaceChildren();controls.replaceChildren();setup();message(words.ready);$('start').hidden=false;$('pause').hidden=true;$('next').hidden=true;$('share').hidden=true;$('pause').textContent=words.pause;paint(true)}
 function setup(){
  scene.dataset.kind=type;scene.tabIndex=0;scene.setAttribute('aria-label',title);
  if(type==='pipes'){
  const grid=make('div','pipe-grid');grid.setAttribute('role','group');grid.setAttribute('aria-label',tr('배관 타일','Pipe tiles'));for(let i=0;i<25;i++){const b=button('pipe-tile','',()=>act(turnPipe,i));b.dataset.index=i;b.setAttribute('aria-label',tr('배관','Pipe')+' '+(i+1));grid.append(b)}scene.append(grid);
  }else if(type==='hidden'){
  const targets=make('div','target-row');targets.id='targets';scene.append(targets);
- const map=make('div','garden-map');map.id='garden';map.innerHTML=hiddenBackdrop();for(const o of s.objects){let b=button('hidden-object','',()=>act(chooseObject,o.id));b.dataset.object=o.id;b.style.left=o.x+'%';b.style.top=o.y+'%';b.innerHTML=objectGlyph(o.id);b.setAttribute('aria-label',o[lang]);map.append(b)}scene.append(map);
+ const map=make('div','garden-map');map.id='garden';map.innerHTML='<svg viewBox="0 0 480 320" aria-hidden="true"><rect width="480" height="320" fill="transparent"/></svg>';for(const o of s.objects){let b=button('hidden-object','',()=>act(chooseObject,o.id));b.dataset.object=o.id;b.style.left=o.x+'%';b.style.top=o.y+'%';b.innerHTML=objectGlyph(o.id);b.setAttribute('aria-label',o[lang]);map.append(b)}scene.append(map);
  }else if(type==='words'){
  const panel=make('div','word-panel');const clue=make('p','word-clue');clue.id='clue';const answer=make('div','answer-row');answer.id='answer';const tray=make('div','letter-tray');tray.id='letters';panel.append(clue,answer,tray);scene.append(panel);controls.append(button('secondary',tr('지우기','Undo'),()=>act(wordUndo)),button('primary',tr('정답 확인','Check answer'),()=>act(wordSubmit)));
  }else if(type==='islands'){

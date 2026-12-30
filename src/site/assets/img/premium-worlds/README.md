@@ -1,10 +1,3 @@
-# Isolated six-game visual asset review
-No production changes. Generated scenic background and separate gameplay sprite candidates. 
-062 Moonbounce: moonlit pond landscape + separate moon orb.
-006 Sunset Dash: warm forest trail + separate fox sprite.
-063 Crystal Breaker: crystal mine landscape + separate breakable crystal tile.
-014 Garden Blocks: illustrated courtyard + separate garden piece.
-021 Moonlit Memory: astronomy library + separate memory card back.
-061 Starlight Launcher: mountain observatory + separate launcher.
-Gameplay collision, controls, score, movement, targets, and timers remain live renderer layers; decorative scene images never substitute actual game mechanics. 
-All assets should be optimized WebP/PNG with visual QA and retained transparent sprite boundaries. Status: art candidate only pending user style selection.
+# DTL original game world art
+60 distinct scenic backgrounds, exactly 5 per each 12 approved premium games, plus 12 transparent game sprites and 12 distinct transparent hidden-object sprites. Original generated visual assets for the user's DTL project. No third-party logos, stock trademarks, or existing protected game characters. Scenes never own gameplay logic, scores, targets, collisions, button hit areas or timing.
+The cosmetic rotation is separate from game seeds, daily challenge identity and record keys. Current and one upcoming scene are preloaded; no scene rotation for pause, ready-state reset, language/mode toggle or a reload before actual play. Reduced motion controls decorative pan without disabling required gameplay.

@@ -1,0 +1,677 @@
+{
+  "version": "20261230-worlds-1",
+  "assets": [
+    {
+      "name": "game-006-bg-1.webp",
+      "sha256": "ff41ca5711a0ee216e6d4a3915b7611d97d5907c594dfac30788a0b67ea7f375",
+      "width": 760,
+      "height": 504,
+      "alpha": false,
+      "bytes": 112122
+    },
+    {
+      "name": "game-006-bg-2.webp",
+      "sha256": "d2416510fb448be68f9bdd78e4f536a5bc2bcb26a2012d52330e017647a111b9",
+      "width": 760,
+      "height": 504,
+      "alpha": false,
+      "bytes": 106024
+    },
+    {
+      "name": "game-006-bg-3.webp",
+      "sha256": "f6f58d6ec3585aba5584d4b7b17e133e5fc14f3af003498db9e0e54242f0a5ce",
+      "width": 760,
+      "height": 504,
+      "alpha": false,
+      "bytes": 109576
+    },
+    {
+      "name": "game-006-bg-4.webp",
+      "sha256": "49be42dd22aff7d81c380469907984e8ae8b5567b6f0c8e9306b916064e582c7",
+      "width": 760,
+      "height": 504,
+      "alpha": false,
+      "bytes": 116576
+    },
+    {
+      "name": "game-006-bg.webp",
+      "sha256": "fe5e3debec058efd641ac75621d09a607a0849d8cb734d6f198c98a618f4dc16",
+      "width": 1152,
+      "height": 384,
+      "alpha": false,
+      "bytes": 119586
+    },
+    {
+      "name": "game-006-sprite.webp",
+      "sha256": "4dba7eef5d17fc04c2ccf4d36b7d4f5828e2db40a90461664551506520efd926",
+      "width": 320,
+      "height": 254,
+      "alpha": true,
+      "bytes": 25350
+    },
+    {
+      "name": "game-012-bg-1.webp",
+      "sha256": "cf9ce556135259ae4e67df0cf2284d01b43d3b300da1d90cb3c5be71167ab23a",
+      "width": 504,
+      "height": 504,
+      "alpha": false,
+      "bytes": 65750
+    },
+    {
+      "name": "game-012-bg-2.webp",
+      "sha256": "dbed411b55dc9f16237a07874b988a139edf621b9fb105ef2da826ef190c4e10",
+      "width": 504,
+      "height": 504,
+      "alpha": false,
+      "bytes": 58816
+    },
+    {
+      "name": "game-012-bg-3.webp",
+      "sha256": "1b1681b6b5d6adbfbc1aa618fb73be61d89fb87b54b246de5b3d07daed5028eb",
+      "width": 504,
+      "height": 504,
+      "alpha": false,
+      "bytes": 50310
+    },
+    {
+      "name": "game-012-bg-4.webp",
+      "sha256": "bacc9ce5cea2c7a81bcf9accdd4630704613f053f306d3352397b160022e5d5f",
+      "width": 504,
+      "height": 504,
+      "alpha": false,
+      "bytes": 60736
+    },
+    {
+      "name": "game-012-bg.webp",
+      "sha256": "f126a7848a5834bba896d9eb31c0ce2a3fb49ab363d58f0b8e6fa29e9523ee74",
+      "width": 504,
+      "height": 504,
+      "alpha": false,
+      "bytes": 59654
+    },
+    {
+      "name": "game-012-sprite.webp",
+      "sha256": "04b04cf695260a107c14ad2b266ea30f2dc96e04edb0b9fd10bc1a559be3a61d",
+      "width": 320,
+      "height": 298,
+      "alpha": true,
+      "bytes": 35144
+    },
+    {
+      "name": "game-014-bg-1.webp",
+      "sha256": "0bb65dffde60c450f87515b99a7aae3502812ddf899b50ab84e0c9ffe11d2f25",
+      "width": 760,
+      "height": 504,
+      "alpha": false,
+      "bytes": 122836
+    },
+    {
+      "name": "game-014-bg-2.webp",
+      "sha256": "6bbe4e43778f328a3ceef99c19aea89faeafb87c2b5036e96f2cd01cc66b0c70",
+      "width": 760,
+      "height": 504,
+      "alpha": false,
+      "bytes": 122484
+    },
+    {
+      "name": "game-014-bg-3.webp",
+      "sha256": "6f6300e11ba51aaec6a060d1bfcb79c6b547c035ee78024b342043fdfef50531",
+      "width": 760,
+      "height": 504,
+      "alpha": false,
+      "bytes": 114756
+    },
+    {
+      "name": "game-014-bg-4.webp",
+      "sha256": "7b9d0df6788c75d7fa8c31e7cf0918c6b874c02db612222f3d47d1b59735a0f2",
+      "width": 760,
+      "height": 504,
+      "alpha": false,
+      "bytes": 123440
+    },
+    {
+      "name": "game-014-bg.webp",
+      "sha256": "543ba71910192969f3ab7531440f33ed36431ccb5513c8bd6ab43bf7a59d534a",
+      "width": 1152,
+      "height": 384,
+      "alpha": false,
+      "bytes": 146014
+    },
+    {
+      "name": "game-014-sprite.webp",
+      "sha256": "51cb21505a0043269b50e21ce57838513de1bfcaa2b5f1ef07d56252402e9e79",
+      "width": 320,
+      "height": 281,
+      "alpha": true,
+      "bytes": 27098
+    },
+    {
+      "name": "game-021-bg-1.webp",
+      "sha256": "2080732d9ee21a1b81d1d6ad5e81abc373aa26ceec04d7d2a7301e2cce09bcc3",
+      "width": 760,
+      "height": 504,
+      "alpha": false,
+      "bytes": 96412
+    },
+    {
+      "name": "game-021-bg-2.webp",
+      "sha256": "06beb36067562baccee9b7b9f072858f7657cf283bc389724803c8f637f77198",
+      "width": 760,
+      "height": 504,
+      "alpha": false,
+      "bytes": 110864
+    },
+    {
+      "name": "game-021-bg-3.webp",
+      "sha256": "dc1644777477828a33c1fa729adcd2ead20cef47f4fab25e90e053f6d72e97b5",
+      "width": 760,
+      "height": 504,
+      "alpha": false,
+      "bytes": 100316
+    },
+    {
+      "name": "game-021-bg-4.webp",
+      "sha256": "d528ca8cebce1f52535ad143ecccc93d686c258e0ffbadebc36ff2c265573e21",
+      "width": 760,
+      "height": 504,
+      "alpha": false,
+      "bytes": 104986
+    },
+    {
+      "name": "game-021-bg.webp",
+      "sha256": "8ca3462c7f4068ade09d3a7356008d08180411f440ce0b0afd4d32b04e4a871a",
+      "width": 1152,
+      "height": 384,
+      "alpha": false,
+      "bytes": 84190
+    },
+    {
+      "name": "game-021-sprite.webp",
+      "sha256": "1d219ba8139f028e47c6dc9a94f6ce9fb3f5e4fbb0505134ddf774b740a2c43c",
+      "width": 230,
+      "height": 320,
+      "alpha": true,
+      "bytes": 31548
+    },
+    {
+      "name": "game-031-bg-1.webp",
+      "sha256": "3a4d9c7dde260fcac33f8fe028fc8b8150dff5d5ac8ee37d98f64b02bc75fe9f",
+      "width": 504,
+      "height": 504,
+      "alpha": false,
+      "bytes": 87460
+    },
+    {
+      "name": "game-031-bg-2.webp",
+      "sha256": "3cdacda7ed447d1be3fc23ab4a5e3d2397c449af02f4370db161f25974b403db",
+      "width": 504,
+      "height": 504,
+      "alpha": false,
+      "bytes": 93146
+    },
+    {
+      "name": "game-031-bg-3.webp",
+      "sha256": "0cafc70d2f26a0bf04704d12677ccefce2087317fc5dc28c5e30d43d8132b7d8",
+      "width": 504,
+      "height": 504,
+      "alpha": false,
+      "bytes": 97172
+    },
+    {
+      "name": "game-031-bg-4.webp",
+      "sha256": "0b3c4b5c3db91b199c458b24bdb77059c06b8d230f35e297c5d0a749dd4a3c63",
+      "width": 504,
+      "height": 504,
+      "alpha": false,
+      "bytes": 98400
+    },
+    {
+      "name": "game-031-bg.webp",
+      "sha256": "35bc16e5d59b1c32e42f251a6604c166ce1cfa4b8cd52f2dd1ba047caed52fc8",
+      "width": 504,
+      "height": 504,
+      "alpha": false,
+      "bytes": 98378
+    },
+    {
+      "name": "game-031-sprite.webp",
+      "sha256": "60c5c6e28f25d8f89943ef19e39c48660a5ba8148b20fde68b5dee7ed065ce2f",
+      "width": 242,
+      "height": 320,
+      "alpha": true,
+      "bytes": 32964
+    },
+    {
+      "name": "game-041-bg-1.webp",
+      "sha256": "e69c6136c325fa1c6f2872db24e99ac49bbe6162a5a58e3790e7548456a14645",
+      "width": 504,
+      "height": 504,
+      "alpha": false,
+      "bytes": 63352
+    },
+    {
+      "name": "game-041-bg-2.webp",
+      "sha256": "a0f846f521e997d3b521359c19f606ee2e15792916048552b8f9b6f225df012e",
+      "width": 504,
+      "height": 504,
+      "alpha": false,
+      "bytes": 66206
+    },
+    {
+      "name": "game-041-bg-3.webp",
+      "sha256": "1b391a5abcf7a691e432de7e24ee22674343fbce7dae89a3a480c282f1a5b32e",
+      "width": 504,
+      "height": 504,
+      "alpha": false,
+      "bytes": 72388
+    },
+    {
+      "name": "game-041-bg-4.webp",
+      "sha256": "0ecb6db2ba08715e281c04171c2f410d5b0f550bc3e45cf60e8940293539553a",
+      "width": 504,
+      "height": 504,
+      "alpha": false,
+      "bytes": 37700
+    },
+    {
+      "name": "game-041-bg.webp",
+      "sha256": "49d2413f68ff7dd07c935ffaad5c63280f4a9aeac74d182c48739cee57401c2a",
+      "width": 504,
+      "height": 504,
+      "alpha": false,
+      "bytes": 63072
+    },
+    {
+      "name": "game-041-sprite.webp",
+      "sha256": "dbc1dbaefff069ea3574838e019417c750e0458254394fb269709ebae9871e5c",
+      "width": 317,
+      "height": 320,
+      "alpha": true,
+      "bytes": 22010
+    },
+    {
+      "name": "game-061-bg-1.webp",
+      "sha256": "5a1266fe87ba3cc89bd131a3954bc62f25193739846bbdf0950ad63cfd385da4",
+      "width": 760,
+      "height": 504,
+      "alpha": false,
+      "bytes": 42466
+    },
+    {
+      "name": "game-061-bg-2.webp",
+      "sha256": "93e47f5d6e1721e9e98a432d87e1f6ac794d13bc56a929a23c8caa4c08054d2a",
+      "width": 760,
+      "height": 504,
+      "alpha": false,
+      "bytes": 65628
+    },
+    {
+      "name": "game-061-bg-3.webp",
+      "sha256": "2fb8542f932a7086c4d11499047b4fac3e023c2e5e338c15191ed6bccba2f918",
+      "width": 760,
+      "height": 504,
+      "alpha": false,
+      "bytes": 47326
+    },
+    {
+      "name": "game-061-bg-4.webp",
+      "sha256": "ccda09492ea774c88fbd285def889c05b9a9fd625dc80931abd279e21244425b",
+      "width": 760,
+      "height": 504,
+      "alpha": false,
+      "bytes": 46758
+    },
+    {
+      "name": "game-061-bg.webp",
+      "sha256": "412a35b5a71001d340bca419b205e132ecb51b861f0621187b42dfd580a2d177",
+      "width": 1152,
+      "height": 384,
+      "alpha": false,
+      "bytes": 51118
+    },
+    {
+      "name": "game-061-sprite.webp",
+      "sha256": "5f8eb5098387298acadb3036fee67141588a89b55e4b57d2aad055d7330dd786",
+      "width": 281,
+      "height": 320,
+      "alpha": true,
+      "bytes": 32272
+    },
+    {
+      "name": "game-062-bg-1.webp",
+      "sha256": "c851afa1f3c4a843864d5410061a6234e7412ec0837ba835343b34b930ae9908",
+      "width": 760,
+      "height": 504,
+      "alpha": false,
+      "bytes": 101516
+    },
+    {
+      "name": "game-062-bg-2.webp",
+      "sha256": "35432eb09d25ab731e7568ec67aa28e350cff7a420c88a7b6e5cde8a7e110913",
+      "width": 760,
+      "height": 504,
+      "alpha": false,
+      "bytes": 101374
+    },
+    {
+      "name": "game-062-bg-3.webp",
+      "sha256": "0cb3a455b79aa3e2e296b1b1edd250839e06862be5483c90112414b386951fd0",
+      "width": 760,
+      "height": 504,
+      "alpha": false,
+      "bytes": 82492
+    },
+    {
+      "name": "game-062-bg-4.webp",
+      "sha256": "fbe2d0799990378b1b3d309fa0e25ebd0dc13152bdc07c381d4ca837f57c7a80",
+      "width": 760,
+      "height": 504,
+      "alpha": false,
+      "bytes": 99264
+    },
+    {
+      "name": "game-062-bg.webp",
+      "sha256": "59f0340fad25e06d54272b912dfa11323d22df55f7dd25108ebfa25da5f150d1",
+      "width": 1152,
+      "height": 384,
+      "alpha": false,
+      "bytes": 94498
+    },
+    {
+      "name": "game-062-sprite.webp",
+      "sha256": "8ca163e4c6777e44d28121ab07e4ae8f05ed7a23c2d9470e665daf6a98a47dbe",
+      "width": 318,
+      "height": 320,
+      "alpha": true,
+      "bytes": 28956
+    },
+    {
+      "name": "game-063-bg-1.webp",
+      "sha256": "8adbaa5b1009a15e6e826716db018ec3cd751db5b3bb86d2831f4ec3a27b6b59",
+      "width": 760,
+      "height": 504,
+      "alpha": false,
+      "bytes": 83374
+    },
+    {
+      "name": "game-063-bg-2.webp",
+      "sha256": "75115d7f177435ba363bed18b63bcf4099a26f5d38c14e1d0a1c3bb97e5d1cee",
+      "width": 760,
+      "height": 504,
+      "alpha": false,
+      "bytes": 81258
+    },
+    {
+      "name": "game-063-bg-3.webp",
+      "sha256": "579b87810f4ad8b2b50860eea35b3269ba0b40ceaff03139fd7b373beb961848",
+      "width": 760,
+      "height": 504,
+      "alpha": false,
+      "bytes": 81700
+    },
+    {
+      "name": "game-063-bg-4.webp",
+      "sha256": "7cd23f84ec81dae7bc803d73f06335d66e4d09369c34c5b5aa7c00b943cde788",
+      "width": 760,
+      "height": 504,
+      "alpha": false,
+      "bytes": 79750
+    },
+    {
+      "name": "game-063-bg.webp",
+      "sha256": "c7d9d3fa8b29921b362ccec40f41260b38ccedb4bc17d6aca9c19c42a1672b05",
+      "width": 1152,
+      "height": 384,
+      "alpha": false,
+      "bytes": 101612
+    },
+    {
+      "name": "game-063-sprite.webp",
+      "sha256": "6ff06922f9b21297a6a55397372daef46559f3aa2175979aa2b0bdeb0e8b911f",
+      "width": 320,
+      "height": 227,
+      "alpha": true,
+      "bytes": 21046
+    },
+    {
+      "name": "game-071-bg-1.webp",
+      "sha256": "02a924b64977e258bcf35f6381c06443eeda5f728f2898ee82b817befe263387",
+      "width": 504,
+      "height": 504,
+      "alpha": false,
+      "bytes": 47954
+    },
+    {
+      "name": "game-071-bg-2.webp",
+      "sha256": "c7edc674eff46cf1830d967cdc0342e5e9348a23e7ac838d20e7984f76b7dfd5",
+      "width": 504,
+      "height": 504,
+      "alpha": false,
+      "bytes": 44186
+    },
+    {
+      "name": "game-071-bg-3.webp",
+      "sha256": "621b121aa31f9cecdabb4badbd8019c9e216a23fe111f5a9cdabc2e3e44b051e",
+      "width": 504,
+      "height": 504,
+      "alpha": false,
+      "bytes": 61582
+    },
+    {
+      "name": "game-071-bg-4.webp",
+      "sha256": "d0e415617da48366e671f641a9d254fb2afcb1e37a7dabb164d0addc335240c5",
+      "width": 504,
+      "height": 504,
+      "alpha": false,
+      "bytes": 42444
+    },
+    {
+      "name": "game-071-bg.webp",
+      "sha256": "ceacddfc0d1f613c1b5dc88ef3a3cf419fbfc3ab95ceca8c7f143ac041196874",
+      "width": 504,
+      "height": 504,
+      "alpha": false,
+      "bytes": 52726
+    },
+    {
+      "name": "game-071-sprite.webp",
+      "sha256": "86d82f7a7ffa3cc89d9bb3c297eb6d444475e19142d526f2541894f1bbeb6c6b",
+      "width": 320,
+      "height": 317,
+      "alpha": true,
+      "bytes": 46316
+    },
+    {
+      "name": "game-081-bg-1.webp",
+      "sha256": "76c2dbbbfcfc1e9b370e567d0487a0e9a9ca9660650c697298002821d4281023",
+      "width": 504,
+      "height": 504,
+      "alpha": false,
+      "bytes": 85378
+    },
+    {
+      "name": "game-081-bg-2.webp",
+      "sha256": "92b4a613ffb8c03e3e4a61665bc9be2bc1841be18d03385fdfbad8227f5e966c",
+      "width": 504,
+      "height": 504,
+      "alpha": false,
+      "bytes": 82310
+    },
+    {
+      "name": "game-081-bg-3.webp",
+      "sha256": "e3456ef45f1746debc0befb9f0335e9e5836f7d7b9707ee08baff1c1b87798b9",
+      "width": 504,
+      "height": 504,
+      "alpha": false,
+      "bytes": 66116
+    },
+    {
+      "name": "game-081-bg-4.webp",
+      "sha256": "39a123afed47f2f261b94f975cce9725fb9503dcbceaf589415c5a2063dcf55b",
+      "width": 504,
+      "height": 504,
+      "alpha": false,
+      "bytes": 68938
+    },
+    {
+      "name": "game-081-bg.webp",
+      "sha256": "a247e6dfb029e5155560d61470ee98850f3372ec68c4f7c63331b5509093afb7",
+      "width": 504,
+      "height": 504,
+      "alpha": false,
+      "bytes": 84302
+    },
+    {
+      "name": "game-081-sprite.webp",
+      "sha256": "b190d64a7e783c9346c2dff1b058928488eac0f4677379e1ee074295ee36c0d6",
+      "width": 281,
+      "height": 320,
+      "alpha": true,
+      "bytes": 36342
+    },
+    {
+      "name": "game-092-bg-1.webp",
+      "sha256": "0a6eafc59acd657196c7d44746691cbd5864e94367af5fdee359c3e77254e94e",
+      "width": 504,
+      "height": 504,
+      "alpha": false,
+      "bytes": 44384
+    },
+    {
+      "name": "game-092-bg-2.webp",
+      "sha256": "a6249173f6d3deed51b109f2d0b14478869bcfb08ab5aa2239a3d2c53062b133",
+      "width": 504,
+      "height": 504,
+      "alpha": false,
+      "bytes": 45232
+    },
+    {
+      "name": "game-092-bg-3.webp",
+      "sha256": "193d329ede4bf3fb541ce2da7f9210f0c0048fe770183762449f11340460350f",
+      "width": 504,
+      "height": 504,
+      "alpha": false,
+      "bytes": 74606
+    },
+    {
+      "name": "game-092-bg-4.webp",
+      "sha256": "5a2ca2226f9f807d1e162e7229a310f6fcbfb8b087e8427cdd6b1b72d25c0f2b",
+      "width": 504,
+      "height": 504,
+      "alpha": false,
+      "bytes": 66930
+    },
+    {
+      "name": "game-092-bg.webp",
+      "sha256": "16b2fd6fd697a6901bf086a9f423972cb3a5ca5f40f35af6f32e750581ceca29",
+      "width": 504,
+      "height": 504,
+      "alpha": false,
+      "bytes": 30560
+    },
+    {
+      "name": "game-092-sprite.webp",
+      "sha256": "0cdd49b6c78898e53f56c1d208a927437cc23661813ccd012fa624eb69714673",
+      "width": 320,
+      "height": 203,
+      "alpha": true,
+      "bytes": 12440
+    },
+    {
+      "name": "hidden-apple.webp",
+      "sha256": "b065c8869c60f63788c76410939983e642cb3dc2188830b7fff0029c61f21579",
+      "width": 159,
+      "height": 160,
+      "alpha": true,
+      "bytes": 12028
+    },
+    {
+      "name": "hidden-bell.webp",
+      "sha256": "1028df8e96b89486e0c75f96a50f19a326fb768173d6c0c2a14e57bc4d746e4f",
+      "width": 108,
+      "height": 160,
+      "alpha": true,
+      "bytes": 7422
+    },
+    {
+      "name": "hidden-book.webp",
+      "sha256": "d6371e252860b66f40c48db1c431fbd233fef0b1f736874211660c11fba082d3",
+      "width": 151,
+      "height": 160,
+      "alpha": true,
+      "bytes": 12570
+    },
+    {
+      "name": "hidden-butterfly.webp",
+      "sha256": "05f5e33e6011d7cb521237d7f6c35316044dc3bdc703b4573e180eb07f279493",
+      "width": 160,
+      "height": 118,
+      "alpha": true,
+      "bytes": 11726
+    },
+    {
+      "name": "hidden-compass.webp",
+      "sha256": "6b7e192098722f55505996f21178052bbf8438808a76b6977e5e569e8c971113",
+      "width": 136,
+      "height": 160,
+      "alpha": true,
+      "bytes": 11708
+    },
+    {
+      "name": "hidden-feather.webp",
+      "sha256": "70b032651e86fcd411a103119e077b8804bcdc5c0b2f6312f40ddc8bf92f025d",
+      "width": 157,
+      "height": 160,
+      "alpha": true,
+      "bytes": 11192
+    },
+    {
+      "name": "hidden-key.webp",
+      "sha256": "77fe909482638b5c3faea57cbc57f519e4efdec24b990e85ae1cb4499e984638",
+      "width": 90,
+      "height": 160,
+      "alpha": true,
+      "bytes": 8608
+    },
+    {
+      "name": "hidden-lantern.webp",
+      "sha256": "59cc6404d842221cf70d60b1f5b37ca33e7a1ce74cc1222a3d49c068b4042c4a",
+      "width": 102,
+      "height": 160,
+      "alpha": true,
+      "bytes": 10838
+    },
+    {
+      "name": "hidden-leaf.webp",
+      "sha256": "f167fa9dffe921abf52e9fc6ff36db21342b98c6f0c4bb3c1386c75edc09c9d6",
+      "width": 160,
+      "height": 155,
+      "alpha": true,
+      "bytes": 11652
+    },
+    {
+      "name": "hidden-mushroom.webp",
+      "sha256": "54c39b1446da3ff3365f4f7c65e6ef1052f003d3aa8d3baf677f3acd8374fdda",
+      "width": 149,
+      "height": 160,
+      "alpha": true,
+      "bytes": 12812
+    },
+    {
+      "name": "hidden-shell.webp",
+      "sha256": "e7013eea5b2ae7b4bc693ed18d9a225608826c82a5a8d002e4302d5a23cf1e08",
+      "width": 160,
+      "height": 137,
+      "alpha": true,
+      "bytes": 11916
+    },
+    {
+      "name": "hidden-teapot.webp",
+      "sha256": "2b3aa59230235c7f5fc197e8170b5578789e23c439478cb748f3ccdbf2a57a0e",
+      "width": 160,
+      "height": 136,
+      "alpha": true,
+      "bytes": 11274
+    }
+  ]
+}

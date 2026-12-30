@@ -26,7 +26,7 @@ for(const width of [320,390,430,1366]){
    await status('ready');
    if(process.env.QA_WORLD_ART==='1'){
     if(['062','006','063','061'].includes(id))await canvas.locator('xpath=.').evaluate(el=>new Promise((resolve,reject)=>{let n=0;const check=()=>{if(el.dataset.worldArt==='ready')resolve(true);else if(++n>70)reject(Error('world art not loaded'));else setTimeout(check,100)};check()}));
-    else{const test=await frame.locator('#play').evaluate(el=>({background:el.ownerDocument.defaultView.getComputedStyle(el).backgroundImage,resources:el.ownerDocument.defaultView.performance.getEntriesByType('resource').map(x=>x.name)}));assert.ok(test.background.includes('/premium-worlds/game-'+id+'-bg.webp'));assert.ok(test.resources.some(x=>x.includes('/premium-worlds/game-'+id+'-bg.webp')));}
+    else{const test=await frame.locator('#play').evaluate(el=>({background:el.ownerDocument.defaultView.getComputedStyle(el).backgroundImage,resources:el.ownerDocument.defaultView.performance.getEntriesByType('resource').map(x=>x.name)}));assert.ok(test.background.includes('/premium-worlds/game-'+id+'-bg'));assert.ok(test.resources.some(x=>x.includes('/premium-worlds/game-'+id+'-bg')));}
    }
 
    assert.equal(await page.locator('iframe.arcade-play').getAttribute('data-edition'),'premium');
@@ -59,7 +59,7 @@ for(const width of [320,390,430,1366]){
    await click(frame.locator('#restart'));await status('ready');
    if(process.env.QA_WORLD_ART==='1'){
     if(['062','006','063','061'].includes(id))await canvas.locator('xpath=.').evaluate(el=>new Promise((resolve,reject)=>{let n=0;const check=()=>{if(el.dataset.worldArt==='ready')resolve(true);else if(++n>70)reject(Error('world art not loaded'));else setTimeout(check,100)};check()}));
-    else{const test=await frame.locator('#play').evaluate(el=>({background:el.ownerDocument.defaultView.getComputedStyle(el).backgroundImage,resources:el.ownerDocument.defaultView.performance.getEntriesByType('resource').map(x=>x.name)}));assert.ok(test.background.includes('/premium-worlds/game-'+id+'-bg.webp'));assert.ok(test.resources.some(x=>x.includes('/premium-worlds/game-'+id+'-bg.webp')));}
+    else{const test=await frame.locator('#play').evaluate(el=>({background:el.ownerDocument.defaultView.getComputedStyle(el).backgroundImage,resources:el.ownerDocument.defaultView.performance.getEntriesByType('resource').map(x=>x.name)}));assert.ok(test.background.includes('/premium-worlds/game-'+id+'-bg'));assert.ok(test.resources.some(x=>x.includes('/premium-worlds/game-'+id+'-bg')));}
    }
 assert.equal(await frame.locator('#score').textContent(),'0');
    await click(frame.locator('#daily'));assert.equal(await frame.locator('#daily').getAttribute('aria-pressed'),'true');

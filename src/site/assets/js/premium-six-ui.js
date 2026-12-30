@@ -1,5 +1,6 @@
 import {W,H,IDs,createGame,start,tick,key,movePaddle,jump,canPlace,place,flip,aim,fire,seedDate,clamp} from './premium-six-engine.js?v=1';
-import {drawScene,cardArt,tileColors} from './premium-six-art.js?v=art-review-20261230';
+import {drawScene,cardArt,tileColors} from './premium-six-art.js?v=worlds-20261230-1';
+import {createSceneRotation,sceneUrl,preloadScene,safeWorldStorage} from './premium-world-rotation.js?v=1';
 import {localeRows} from './premium-six-aim-locale.js';
 import './arcade-share-bridge.js?v=quality-20261230-2';
 const $=id=>document.getElementById(id),id=document.body.dataset.gameId,type=IDs[id];
@@ -26,10 +27,11 @@ function unlock(){if(!sound)return;try{audioCtx??=new(window.AudioContext||windo
 function soundLabel(){$('sound').textContent=sound?l.soundOn:l.soundOff;$('sound').setAttribute('aria-pressed',String(sound))}
 $('sound').onclick=()=>{sound=!sound;save(soundKey,sound?1:2);if(sound)unlock();soundLabel()};soundLabel();
 const canvas=$('canvas'),ctx=canvas.getContext('2d'),play=$('play'),control=$('controls'),board=$('board');
+const worldRotation=createSceneRotation({id,count:5,storage:safeWorldStorage()});let worldIndex=null,worldPlayed=false;
 canvas.setAttribute('aria-label',title);const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
 play.dataset.kind=type;
-function setGame(stage=1,score=0){s=createGame(type,stage,daily?seedDate(today):Date.now(),score);s.daily=daily;s.reduceMotion=reduceMotion;recorded=false;paused=false;last=0;focusCell=0;$('pause').textContent=l.pause;queued=null;setControls();paint(true);message(l.ready);$('start').hidden=false;$('next').hidden=true;$('share').hidden=true;$('pause').hidden=true;}
-function startNow(){if(s.status==='ready'){const startedByButton=document.activeElement===$('start');unlock();start(s);message(l.playing);if(startedByButton){if(canvas.hidden)board.querySelector('button')?.focus({preventScroll:true});else canvas.focus({preventScroll:true});}$('start').hidden=true;$('pause').hidden=false;last=0;}paint(true)}
+function setGame(stage=1,score=0){s=createGame(type,stage,daily?seedDate(today):Date.now(),score);s.daily=daily;s.reduceMotion=reduceMotion;if(worldIndex===null)worldIndex=worldRotation.reserve();else if(worldPlayed)worldIndex=worldRotation.next();worldPlayed=false;s.worldIndex=worldIndex;play.dataset.worldIndex=String(s.worldIndex);play.style.setProperty('--world-bg','url('+sceneUrl(id,s.worldIndex)+')');preloadScene(id,s.worldIndex);preloadScene(id,worldRotation.peek());recorded=false;paused=false;last=0;focusCell=0;$('pause').textContent=l.pause;queued=null;setControls();paint(true);message(l.ready);$('start').hidden=false;$('next').hidden=true;$('share').hidden=true;$('pause').hidden=true;}
+function startNow(){if(s.status==='ready'){const startedByButton=document.activeElement===$('start');unlock();start(s);worldPlayed=true;worldRotation.begin();message(l.playing);if(startedByButton){if(canvas.hidden)board.querySelector('button')?.focus({preventScroll:true});else canvas.focus({preventScroll:true});}$('start').hidden=true;$('pause').hidden=false;last=0;}paint(true)}
 function message(t,result=''){$('message').textContent=t;$('message').dataset.result=result}
 function progress(){if(type==='runner')return [Math.min(s.target,Math.floor(s.dist)),s.target];if(type==='brick')return [s.bricks.filter(b=>!b.alive).length,s.bricks.length];if(type==='bounce')return [s.bounces,s.target];if(type==='blocks')return [s.lines,s.target];if(type==='memory')return [s.matched.length/2,s.pairs];return [s.hits,s.goal]}
 function result(){if(recorded)return;recorded=true;$('start').hidden=true;$('pause').hidden=true;$('share').hidden=false;if(s.score>best){best=s.score;save(stateKey,best)}if(daily&&s.score>dailyBest){dailyBest=s.score;save(dailyKey+today,dailyBest)}

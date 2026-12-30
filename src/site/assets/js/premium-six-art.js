@@ -1,4 +1,5 @@
 import {W,H} from './premium-six-engine.js';
+import {sceneUrl} from './premium-world-rotation.js?v=1';
 const colors=['#76d8a7','#f3b76d','#78b9fb','#ef93b0','#b8a4f1'];
 export const tileColors=colors;
 const rr=(c,x,y,w,h,r=7)=>{c.beginPath();c.roundRect(x,y,w,h,r);};
@@ -41,11 +42,11 @@ function aim(c,s){backdrop(c,['#171d47','#20244f','#172e49'][s.stage-1],'#29395a
 }
 const worldIds={bounce:'062',runner:'006',brick:'063',aim:'061'};
 const worldImages=new Map();
-function worldAsset(type,kind){if(typeof Image==='undefined')return null;const id=worldIds[type];if(!id)return null;const key=id+kind;if(!worldImages.has(key)){const img=new Image();img.src='/assets/img/premium-worlds/game-'+id+'-'+kind+'.webp';worldImages.set(key,img);}const image=worldImages.get(key);return image.complete&&image.naturalWidth>0?image:null}
+function worldAsset(type,kind,index=0){if(typeof Image==='undefined')return null;const id=worldIds[type];if(!id)return null;const key=id+kind+(kind==='bg'?index:'');if(!worldImages.has(key)){const img=new Image();img.src=kind==='bg'?sceneUrl('game-'+id,index):'/assets/img/premium-worlds/game-'+id+'-'+kind+'.webp';worldImages.set(key,img);}const image=worldImages.get(key);return image.complete&&image.naturalWidth>0?image:null}
 function cover(c,image,x,y,w,h,focus=.5){const z=Math.max(w/image.naturalWidth,h/image.naturalHeight),sw=w/z,sh=h/z,sx=(image.naturalWidth-sw)*focus,sy=(image.naturalHeight-sh)*.5;c.drawImage(image,sx,sy,sw,sh,x,y,w,h)}
 function contain(c,image,x,y,w,h){const z=Math.min(w/image.naturalWidth,h/image.naturalHeight),dw=image.naturalWidth*z,dh=image.naturalHeight*z;c.drawImage(image,x+(w-dw)/2,y+(h-dh)/2,dw,dh)}
 function photoScene(c,s){
- const bg=worldAsset(s.type,'bg'),sprite=worldAsset(s.type,'sprite');if(!bg||!sprite)return false;
+ const bg=worldAsset(s.type,'bg',s.worldIndex||0),sprite=worldAsset(s.type,'sprite');if(!bg||!sprite)return false;
  c.save();const focus=s.type==='runner'&&!s.reduceMotion?.5+.16*Math.sin(s.dist/670):s.type==='aim'?.32:.5;cover(c,bg,0,0,W,H,focus);c.fillStyle=s.type==='runner'?'#0a112326':'#06102435';c.fillRect(0,0,W,H);
  if(s.type==='bounce'){
   const t=s.targetOrb;c.save();c.shadowBlur=17;c.shadowColor='#ffdf78';gem(c,t.x,t.y,t.r,'#ffda65');c.restore();
@@ -70,7 +71,7 @@ function photoScene(c,s){
  c.restore();return true;
 }
 
-export function drawScene(c,s){const artReady=photoScene(c,s);if(c.canvas?.dataset)c.canvas.dataset.worldArt=artReady?'ready':'fallback';if(!artReady){if(s.type==='bounce')bounce(c,s);else if(s.type==='runner')runner(c,s);else if(s.type==='brick')brick(c,s);else if(s.type==='aim')aim(c,s);}if(s.reduceMotion)return;for(const e of s.effects){if(e.kind!=='hit')continue;c.strokeStyle='rgba(255,247,185,'+Math.max(0,e.life*1.7)+')';c.lineWidth=2;for(let k=0;k<8;k++){const a=k*Math.PI/4,r=10+(1-e.life)*17;line(c,e.x+Math.cos(a)*r,e.y+Math.sin(a)*r,e.x+Math.cos(a)*(r+8),e.y+Math.sin(a)*(r+8),c.strokeStyle,2);}}}
+export function drawScene(c,s){const artReady=photoScene(c,s);if(c.canvas?.dataset){c.canvas.dataset.worldArt=artReady?'ready':'fallback';c.canvas.dataset.worldIndex=String(s.worldIndex||0);}if(!artReady){if(s.type==='bounce')bounce(c,s);else if(s.type==='runner')runner(c,s);else if(s.type==='brick')brick(c,s);else if(s.type==='aim')aim(c,s);}if(s.reduceMotion)return;for(const e of s.effects){if(e.kind!=='hit')continue;c.strokeStyle='rgba(255,247,185,'+Math.max(0,e.life*1.7)+')';c.lineWidth=2;for(let k=0;k<8;k++){const a=k*Math.PI/4,r=10+(1-e.life)*17;line(c,e.x+Math.cos(a)*r,e.y+Math.sin(a)*r,e.x+Math.cos(a)*(r+8),e.y+Math.sin(a)*(r+8),c.strokeStyle,2);}}}
 export function cardArt(i){const col=['#eaa248','#8b70d7','#59b9b1','#da7fa8','#719fe4','#dfb54e','#8aba66','#dc7963'][i%8];const paths=[
 '<circle cx="30" cy="30" r="16" fill="none" stroke="currentColor" stroke-width="5"/><path d="M30 5v10M30 45v10M5 30h10M45 30h10" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>',
 '<path d="M44 44A22 22 0 0 1 22 6a22 22 0 1 0 22 38Z" fill="currentColor"/>',
