@@ -13,7 +13,10 @@ for(const width of [320,390,430,768,1366]){
  const c=await ctx(width),mobile=width<=768,click=clickFor(mobile);
  for(const id of ids){const p=await c.newPage(),errors=[];p.on('pageerror',e=>errors.push(String(e)));
  try{const f=await ready(p,id);await layout(p,f);assert.equal(await p.locator('iframe').getAttribute('data-edition'),'premium');if(await f.locator('#sound').getAttribute('aria-pressed')==='true')await click(f.locator('#sound'));assert.equal(await f.locator('#sound').getAttribute('aria-pressed'),'false');
- await click(f.locator('#start'));assert.equal(await status(f),'playing');await playOne(p,f,id,click,mobile);await layout(p,f);await p.screenshot({path:out+'/'+width+'-'+id+'.jpg',type:'jpeg',quality:67,fullPage:true});
+ await click(f.locator('#start'));assert.equal(await status(f),'playing');await playOne(p,f,id,click,mobile);await layout(p,f);
+ if(id==='068'){const pairs=await f.locator('#pulley-prompt strong').evaluate(n=>{const t=n.firstChild,txt=t.textContent,groups=[...txt.matchAll(/(?:하중|로프|추)\u00a0\d+/g)];return groups.map(g=>{const r=n.ownerDocument.createRange();r.setStart(t,g.index);r.setEnd(t,g.index+g[0].length);return r.getClientRects().length})});assert.deepEqual(pairs,[1,1,1],'each pulley label/value pair stays on one line')}
+ if(id==='077'){const lines=await f.locator('.power-unit-watts').evaluateAll(ns=>ns.map(n=>{const r=n.ownerDocument.createRange();r.selectNodeContents(n);return[r.getClientRects().length,n.textContent]}));assert(lines.length>=3&&lines.every(([n,t])=>n===1&&/\d+\u00a0kW$/.test(t)),'each watt value/unit stays together')}
+ await p.screenshot({path:out+'/'+width+'-'+id+'.jpg',type:'jpeg',quality:67,fullPage:true});
  await click(f.locator('#pause'));assert.equal(await f.locator('#game').getAttribute('data-motion'),'idle');await click(f.locator('#pause'));await click(f.locator('#restart'));assert.equal(await status(f),'ready');assert.equal(await f.locator('#score').textContent(),'0');await click(f.locator('#daily'));assert.equal(await f.locator('#daily').getAttribute('aria-pressed'),'true');
  if(width===1366){await share(p,c,id,p.locator('#arcade-share'));passed.push(id+' actual direct clipboard + receiver')}
  assert.deepEqual(errors,[]);passed.push(width+'/'+id+' layout + controls + pause/restart/daily');

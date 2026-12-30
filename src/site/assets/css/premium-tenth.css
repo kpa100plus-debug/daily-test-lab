@@ -13,3 +13,8 @@
 
 .garden-plot .sprite{max-width:80%!important;max-height:80%!important;width:72%;height:auto;object-fit:contain}
 .garden-plot:disabled{opacity:1}.garden-plot[data-fixed=true]{opacity:.9}
+
+#power-gauge strong{white-space:nowrap;font-size:clamp(14px,4vw,21px)}
+.power-unit{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;line-height:1.2}
+.power-unit-title{font-size:clamp(10px,3vw,14px);white-space:nowrap}
+.power-unit-watts{font-size:clamp(13px,4vw,20px);white-space:nowrap;font-variant-numeric:tabular-nums}

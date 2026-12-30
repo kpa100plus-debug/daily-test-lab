@@ -1,5 +1,5 @@
 {
-  "method": "Cropped actual hosted Chrome gameplay boards, aspect preserved; prior and new mobile captures after real input, Orchard Catch uses actual 1366px fruit/basket frame during failed first QA round. No generated fake game UI. Stage50 uses real Chrome mobile gameplay crops and four desktop terminal boards after successful play. Stage100 remaining50 use actual hosted Chrome 390px gameplay after visible real input, aspect-preserved crops. All earlier50 provenance is unchanged. Selected stage100 terminal captures show completed cargo, digit recall, garden and visual-beat gameplay.",
+  "method": "Cropped actual hosted Chrome gameplay boards, aspect preserved; prior and new mobile captures after real input, Orchard Catch uses actual 1366px fruit/basket frame during failed first QA round. No generated fake game UI. Stage50 uses real Chrome mobile gameplay crops and four desktop terminal boards after successful play. Stage100 remaining50 use actual hosted Chrome 390px gameplay after visible real input, aspect-preserved crops. All earlier50 provenance is unchanged. Selected stage100 terminal captures show completed cargo, digit recall, garden and visual-beat gameplay. Four corrected stage100 visual layouts use subsequent exact Chrome captures after style refinement.",
   "items": [
     {
       "game": "game-062",
@@ -1056,16 +1056,16 @@
     },
     {
       "game": "game-073",
-      "sourceArtifactRun": 52796390900,
+      "sourceArtifactRun": 52798480480,
       "capture": "terminal-073-won.jpg",
-      "captureSha256": "e3dd869c451c369171c6d103dedac16e414114636bc30d00b9966fd5c0d721fb",
+      "captureSha256": "15b15f9cf2a85d24ef78e4ffd0ae1425440e74e797b3c18e99e895bd559773cb",
       "crop": [
         168,
         454,
         932,
         1025
       ],
-      "imageSha256": "971d80029638ad99d548326eaae28c8900b80ab5474df5d52637905b7532a036"
+      "imageSha256": "157f0d199b6396a4c7a5dd991a141b981457d4c154610c9551977a0c53a8ba04"
     },
     {
       "game": "game-074",
@@ -1134,16 +1134,16 @@
     },
     {
       "game": "game-083",
-      "sourceArtifactRun": 52796390900,
+      "sourceArtifactRun": 52798480480,
       "capture": "390-083.jpg",
-      "captureSha256": "aba904517d669af71d29f8538d53dca61f6834605fef246451156b95fd82525e",
+      "captureSha256": "3a86f21b49b7cdfc419c9137b815f1ec8593e2c0903c44a3e7bb8b87c51f93f0",
       "crop": [
         32,
         323,
         358,
         528
       ],
-      "imageSha256": "7899fe3c10c1438b05a08dfc8ea0f6d1708fbacc9dd83373ba6e8206b454f84d"
+      "imageSha256": "c5ba67d3cb65151d50f9587381270185bd453161aacd399bedd695c87c65c6d4"
     },
     {
       "game": "game-085",
@@ -1173,16 +1173,16 @@
     },
     {
       "game": "game-087",
-      "sourceArtifactRun": 52796390900,
-      "capture": "390-087.jpg",
-      "captureSha256": "c6a86eb5568f249500698f5471aaeca924e8fcd869cc3ca122b7d26cfbee293f",
+      "sourceArtifactRun": 52798480480,
+      "capture": "087-scene-0.jpg",
+      "captureSha256": "4f831522be5f6a11fd5bcb7137c14eca5a04c87b1889ef299bebbcf209b6ee9b",
       "crop": [
         32,
         306,
         358,
-        633
+        634
       ],
-      "imageSha256": "06740a47a9d9e74aadf8899f2261567e59e8c366bdc9fc4408777b84add06116"
+      "imageSha256": "3c1e55d61c05dc42f06580371b6864a6f6eca3b804c63a4d208739fe8ae3dacd"
     },
     {
       "game": "game-088",
@@ -1238,16 +1238,16 @@
     },
     {
       "game": "game-095",
-      "sourceArtifactRun": 52796390900,
-      "capture": "390-095.jpg",
-      "captureSha256": "d04406ea08453108c36c4711f620e355926e00899a6e3ee6487c1e823e7e2d4c",
+      "sourceArtifactRun": 52798480480,
+      "capture": "095-scene-0.jpg",
+      "captureSha256": "e97cd9244ae21e6ff50f6a474d4e2f714634f64ffea9bfbe3dfea83f81a4c90b",
       "crop": [
         32,
         306,
         358,
-        580
+        710
       ],
-      "imageSha256": "8749ba182adf69a933a6ca9827d9e6a2f94c1ad228ff67fada8688b7dda0631b"
+      "imageSha256": "f548d687f3968213b430a4077c8ed0f5c4c089667d46f12ceeddcc83cc436d85"
     },
     {
       "game": "game-096",
