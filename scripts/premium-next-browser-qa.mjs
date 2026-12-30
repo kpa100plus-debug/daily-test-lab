@@ -59,13 +59,13 @@ async function playTerminal(page,f,id,win,seed){
  }
 }
 for(const id of ids){
- const context=await createContext(1100),page=await context.newPage();
+ const context=await createContext(1100),page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(String(e)));
  try{const f=await ready(page,id);const date=await page.evaluate(()=>{const d=new Date;return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')});const seed=dateSeed(date);
  await f.locator('#daily').click();assert.equal(await f.locator('#daily').getAttribute('aria-pressed'),'true');if(await f.locator('#sound').getAttribute('aria-pressed')==='true')await f.locator('#sound').click();
  for(const win of [true,false]){await f.locator('#restart').click();assert.equal(await status(f),'ready');await f.locator('#start').click();await playTerminal(page,f,id,win,seed);await page.waitForFunction(status=>document.querySelector('iframe').contentDocument.querySelector('#game').dataset.status===status,win?'won':'lost',{timeout:10000});const score=Number(await f.locator('#score').textContent());assert.equal(await f.locator('#message').getAttribute('data-result'),win?'won':'lost');
  await page.screenshot({path:out+'/terminal-'+id+'-'+(win?'won':'lost')+'.jpg',type:'jpeg',quality:72,fullPage:true});
  if(win){assert(score>0);await copyAndReceiver(page,context,id,f.locator('#share'),score);assert.ok(Number(await f.locator('#best').textContent())>=score);await f.locator('#next').click();assert.equal(await f.locator('#stage').textContent(),'2/3');}
- await f.locator('#restart').click();assert.equal(await status(f),'ready');assert.equal(await f.locator('#score').textContent(),'0');passed.push(id+' actual '+(win?'win + share score receiver + next stage':'loss')+' + restart');}
+ await f.locator('#restart').click();assert.equal(await status(f),'ready');assert.equal(await f.locator('#score').textContent(),'0');assert.deepEqual(errors,[]);passed.push(id+' actual '+(win?'win + share score receiver + next stage':'loss')+' + restart');}
  }catch(e){failures.push(id+' terminal: '+e.stack);await page.screenshot({path:out+'/terminal-'+id+'-fail.jpg',type:'jpeg',quality:72,fullPage:true}).catch(()=>{})}finally{await context.close()}
 }
 await browser.close();await writeFile(out+'/results.json',JSON.stringify({passed,failures},null,2));console.log(JSON.stringify({passed,failures},null,2));if(failures.length)process.exitCode=1;
