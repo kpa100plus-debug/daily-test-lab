@@ -3,7 +3,7 @@ import {createHash}from'node:crypto';import {readFile,mkdir,writeFile}from'node:
 const {chromium}=createRequire(import.meta.url)(process.env.QA_PLAYWRIGHT||'playwright-core');
 const base='https://dtlabkr.dpdns.org',out='qa-live-shell';await mkdir(out,{recursive:true});
 const checks=[],errors=[];
-for(const path of ['assets/css/unified-shell.css','assets/js/share-menu.js','assets/js/share-service.js']){
+for(const path of ['assets/css/unified-shell.css','assets/js/share-menu.js','assets/js/share-service.js',...['x','facebook','whatsapp','telegram','kakaotalk','instagram'].map(v=>'assets/img/share-brands/'+v+'.svg')]){
  const expected=await readFile('src/site/'+path),r=await fetch(base+'/'+path+'?verify=20261230-shell');assert.equal(r.status,200);
  const actual=Buffer.from(await r.arrayBuffer());assert.equal(createHash('sha256').update(actual).digest('hex'),createHash('sha256').update(expected).digest('hex'));checks.push('exact deployed '+path);
 }
@@ -18,7 +18,7 @@ for(const width of [390,1366]){const mobile=width<500,c=await browser.newContext
   if(name!=='home'){await action(nav.locator('a[href*="'+path+'"]'));await p.waitForURL(u=>u.pathname===path);}
   assert.equal(await p.locator('.dtl-shared-header').count(),1);assert.equal(await p.locator('.dtl-shared-footer').count(),1);assert.equal(await nav.locator('a').count(),5);assert.equal(await nav.locator('[aria-current=page]').count(),1);assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));await p.screenshot({path:out+'/'+width+'-'+name+'.jpg',type:'jpeg',quality:78});checks.push(width+'/'+name+' actual public navigation');
  }
- await p.goto(base+'/arcade/game-062/?lang=ko',{waitUntil:'networkidle'});await action(p.locator('#arcade-share'));const d=p.locator('dialog[data-dtl-share-menu]');await d.waitFor();assert.equal(await d.locator('img').count(),6);assert(await d.locator('img').evaluateAll(ns=>ns.every(n=>n.complete&&n.naturalWidth>0)));
+ await p.goto(base+'/arcade/game-062/?lang=ko',{waitUntil:'networkidle'});await action(p.locator('#arcade-share'));const d=p.locator('dialog[data-dtl-share-menu]');await d.waitFor();assert.equal(await d.locator('img').count(),6);await p.waitForFunction(()=>[...document.querySelectorAll('dialog[data-dtl-share-menu] img')].length===6&&[...document.querySelectorAll('dialog[data-dtl-share-menu] img')].every(n=>n.complete&&n.naturalWidth>0),{}, {timeout:12000});
  const payload=await d.locator('textarea').inputValue(),url=payload.match(/https:\/\/[^\s]+$/)[0];assert.equal(new URL(url).origin,base);assert.equal(new URL(url).pathname,'/arcade/game-062/');await d.screenshot({path:out+'/'+width+'-share.jpg'});
  await action(d.locator('header button'));await d.waitFor({state:'detached'});const cancelled=await p.locator('#arcade-share-status').textContent();assert(!/복사됨|공유 완료|copied|shared/i.test(cancelled));checks.push(width+' actual dialog cancellation (not sent)');
  await action(p.locator('#arcade-share'));await d.waitFor();await action(d.locator('[data-dtl-share-copy]'));await p.waitForFunction(x=>navigator.clipboard.readText().then(v=>v===x),payload);await action(d.locator('header button'));
