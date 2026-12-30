@@ -99,3 +99,5 @@ dialog[data-dtl-share-menu]::backdrop{background:#020810b8;backdrop-filter:blur(
 .dtl-unified .balance-live-badge,.dtl-unified .balance-live-chip{background:#25493e;color:#c9ebd8;border-color:#52746e}
 .dtl-unified .balance-next-button{background:#24394a;color:#f0f7fa;border-color:#506b80;box-shadow:none}
 .dtl-unified [data-i18n="changesDaily"]{background:#25493e;color:#c9ebd8;border-color:#52746e}
+.dtl-unified .live-badge{background:#25493e;color:#c9ebd8;border-color:#52746e}
+.dtl-unified .dtl-reward-feedback{color:#b4efc3}

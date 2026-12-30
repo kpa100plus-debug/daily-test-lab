@@ -21,6 +21,9 @@ for(const width of [320,390,430,768,1366]){
       const selectors={tests:['.test-list-hero>div:first-child','.test-list-hero-stat'],balance:['.balance-list-hero>div:first-child','.balance-list-stat'],mini:['.mini-game-list-hero>div:first-child','.mini-game-list-stat'],records:['.member-hero>div:first-child','.member-hero-badge']};
       const overlap=await p.evaluate(([a,b])=>{const x=document.querySelector(a).getBoundingClientRect(),y=document.querySelector(b).getBoundingClientRect();return Math.max(0,Math.min(x.right,y.right)-Math.max(x.left,y.left))*Math.max(0,Math.min(x.bottom,y.bottom)-Math.max(x.top,y.top))},selectors[name]);assert.equal(overlap,0,'hero text and visual overlap');
     }
+    if(name==='balance'){
+      const badge=p.locator('.live-badge');assert(await badge.isVisible());const colors=await badge.evaluate(el=>({bg:getComputedStyle(el).backgroundColor,fg:getComputedStyle(el).color}));assert.equal(colors.bg,'rgb(37, 73, 62)');assert.equal(colors.fg,'rgb(201, 235, 216)');
+    }
     if(name==='arcade-detail'){
      await p.locator('#arcade-share').click();const d=p.locator('dialog[data-dtl-share-menu]');await d.waitFor({state:'visible'});assert.equal(await d.locator('img').count(),6);assert(await d.locator('img').evaluateAll(ns=>ns.every(n=>n.complete&&n.naturalWidth>0)));assert.equal(await d.locator('[data-dtl-share-social]').count(),4);
      const payload=await d.locator('textarea').inputValue();const url=payload.match(/http:\/\/[^\s]+$/)[0];assert.equal(new URL(url).pathname,path);
