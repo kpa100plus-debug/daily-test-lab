@@ -1,0 +1,29 @@
+name: Deployed shell read-only browser confirmation
+on:
+  push:
+    branches: ['work/dtl-shell-live-qa-20261230']
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Install pinned browser test library and Korean system fonts
+        run: |
+          npm install --prefix "$RUNNER_TEMP/dtl-browser" --ignore-scripts --no-audit --no-fund --no-package-lock playwright-core@1.56.1
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends fonts-noto-cjk
+      - name: Confirm only public routes/clipboard/cancel; block third-party requests
+        run: QA_PLAYWRIGHT="$RUNNER_TEMP/dtl-browser/node_modules/playwright-core" node scripts/dtl-shell-live-browser-qa.mjs
+      - name: Retain actual production read-only screenshots
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: dtl-live-shell-confirmation
+          path: qa-live-shell/
+          retention-days: 1
