@@ -121,7 +121,8 @@ test('embedded completed challenge includes bounded score and opener treats it a
  const outer=readFileSync('src/site/assets/js/arcade.js','utf8');
  assert.match(bridge,/Number\.isFinite\(score\)&&score>=0&&score<=1e9/);
  assert.match(bridge,/url\.searchParams\.set\('challenge',String\(challenge\)\)/);
- assert.match(outer,/Number\.isSafeInteger\(data\?\.challenge\)/);
+ assert.match(outer,/window\.dtlOpenArcadeShare=createArcadeResultShareHandler/);
+ assert.match(readFileSync('src/site/assets/js/arcade-challenge.js','utf8'),/Number\.isSafeInteger\(data\?\.challenge\)/);
  const start=outer.indexOf('function renderSharedChallenge()');
  const end=outer.indexOf('async function share(copy)',start);
  const view=outer.slice(start,end);
@@ -131,5 +132,141 @@ test('embedded completed challenge includes bounded score and opener treats it a
  assert.match(reader,/amount <= 1e9/);
  assert.doesNotMatch(reader,/localStorage|saveRecord|postMessage|awardReward/);
  assert.doesNotMatch(view,/localStorage|saveRecord|postMessage|awardReward/);
- assert.match(outer,/친구가 공유한 도전 기록/);
+ assert.match(reader,/친구가 공유한 도전 기록/);
+});
+
+test('outer arcade invite and re-share carry a localized title, CTA and only an explicitly validated friend score',async()=>{
+ const {challengeLabels,buildArcadeShareText,arcadeChallengeUrl,readSharedChallenge}=await import('../src/site/assets/js/arcade-challenge.js');
+ const {getMessage}=await import('../src/site/assets/js/locale.js');
+ const prefix='https://dtl-fixture.invalid/arcade/game-061/';
+ assert.deepEqual(Object.keys(challengeLabels).sort(),[...supportedLocales].sort());
+ for(const locale of supportedLocales){
+  const [friend,unit,cta]=challengeLabels[locale],title=getMessage(locale,'game061title');
+  assert.ok(title);
+  for(const input of ['','?challenge=-1','?challenge=1.5','?challenge=1000000001','?challenge=112&challenge=112','?challenge=NaN','?challenge=','?challenge=1e3','?challenge=%3Cscript%3E','?challenge=112&challenge=999']){
+   const text=buildArcadeShareText(title,input,locale);
+   assert.equal(text,title+' · '+cta,locale+input);
+   assert.equal(arcadeChallengeUrl('game-061',prefix+input),prefix);
+  }
+  for(const n of [0,112,1000000000]){
+   const input='?challenge='+n+'&tracking=private#ignore';
+   const text=buildArcadeShareText(title,'?challenge='+n,locale);
+   assert.equal(text,[title,friend,n.toLocaleString(locale)+unit,cta].join(' · '));
+   const dest=normalizeShareData({title,text,url:arcadeChallengeUrl('game-061',prefix+input)},locale,prefix);
+   assert.equal(dest.url,prefix+'?challenge='+n+'&lang='+locale);
+   assert.equal(readSharedChallenge(new URL(dest.url).search),n);
+   assert.equal(buildArcadeShareText(title,new URL(dest.url).search,locale),text);
+   if(locale!=='ko')assert.doesNotMatch(text,/[가-힣]/u);
+  }
+ }
+ assert.equal(buildArcadeShareText('Game','?challenge=0','not-supported'),'Game · Friend’s shared challenge · 0 points · Try the game');
+ const source=readFileSync('src/site/assets/js/arcade.js','utf8');
+ const outerShare=source.slice(source.indexOf('async function share(copy)'),source.indexOf("document.querySelector('#arcade-share')"));
+ assert.match(outerShare,/text:buildArcadeShareText\(title,frame\?location\.search:'',locale\)/);
+ assert.doesNotMatch(outerShare,/localStorage|saveRecord|awardReward|postMessage/);
+});
+test('outer arcade re-share sends text and exact challenge link to native, clipboard and manual copy',async()=>{
+ const {buildArcadeShareText,arcadeChallengeUrl}=await import('../src/site/assets/js/arcade-challenge.js');
+ const fixture='https://dtl-fixture.invalid/arcade/game-061/?challenge=112&lang=ja&tracking=private';
+ const title='Localized arcade game';
+ const payload=normalizeShareData({title,text:buildArcadeShareText(title,new URL(fixture).search,'ja'),url:arcadeChallengeUrl('game-061',fixture)},'ja',fixture);
+ assert.equal(payload.url,'https://dtl-fixture.invalid/arcade/game-061/?challenge=112&lang=ja');
+ const contents=payload.text+'\n\n'+payload.url;
+ let received;
+ await harness({navigator:{canShare:()=>true,share:async data=>{received=data}}},async()=>{
+  assert.deepEqual(await shareTransport(payload,{locale:'ja'}),{ok:true,method:'shared'});
+  assert.deepEqual(received,payload);
+ });
+ await harness({clipboard:'yes'},async h=>{
+  assert.deepEqual(await shareOrCopy(payload,{forceCopy:true,locale:'ja'}),{ok:true,method:'copied'});
+  assert.deepEqual(h.stats().clipboard,[contents]);
+ });
+ await harness({clipboard:'deny',execThrow:true},async h=>{
+  assert.deepEqual(await shareOrCopy(payload,{forceCopy:true,locale:'ja'}),{ok:false,method:'manual'});
+  assert.equal(h.stats().prompts[0][1],contents);
+ });
+});
+
+test('completed score bridge keeps 061 translations, exact route and bounded score while other frames stay Korean or English',async()=>{
+ const {normalizeArcadeLocale,arcadeFrameLocale,buildArcadeResultShareText,challengeLabels}=await import('../src/site/assets/js/arcade-challenge.js');
+ const saved=Object.fromEntries(['window','parent','location','document','navigator'].map(key=>[key,Object.getOwnPropertyDescriptor(globalThis,key)]));
+ const set=(key,value)=>Object.defineProperty(globalThis,key,{value,writable:true,configurable:true});
+ const gameId='game-061',origin='https://dtl-fixture.invalid',title='Puzzle';
+ let payload,feedback;
+ try{
+  set('window',{});set('navigator',{});set('document',{documentElement:{lang:'en'},querySelector:()=>({textContent:title})});
+  const parentFixture={location:new URL(origin+'/arcade/game-061/'),document:{documentElement:{dataset:{locale:'en'}}},dtlOpenArcadeShare:async value=>{payload=value;return {ok:true,method:'copied'}}};
+  set('parent',parentFixture);set('location',new URL(origin+'/arcade/play/game-061.html'));
+  await import('../src/site/assets/js/arcade-share-bridge.js');
+  for(const lang of supportedLocales){
+   assert.equal(normalizeArcadeLocale(lang),lang);
+   assert.equal(arcadeFrameLocale('game-061',lang),lang);
+   assert.equal(arcadeFrameLocale('game-001',lang),lang==='ko'?'ko':'en');
+   parentFixture.location=new URL(origin+'/arcade/game-061/?lang='+lang+'&challenge=88');
+   set('location',new URL(origin+'/arcade/play/game-061.html?lang='+lang+'&challenge=88'));
+   for(const n of [0,112,1e9]){
+    const original=title+' · '+challengeLabels[lang][2]+' '+n+challengeLabels[lang][1];
+    await window.dtlArcadeShare({text:original+' '+origin+'/arcade/game-061/'},gameId,(...args)=>{feedback=args},n);
+    assert.equal(payload.text,original,lang);
+    assert.equal(payload.challenge,n);
+    assert.equal(payload.url,origin+'/arcade/game-061/?lang='+lang+'&challenge='+n);
+    assert.deepEqual(feedback,[shareMenuLabels(lang)[4],'success']);
+   }
+   for(const n of [-1,1e9+1,NaN,Infinity,'123',undefined]){
+    await window.dtlArcadeShare({text:title+' · False score 88'},gameId,()=>{},n);
+    assert.equal(payload.challenge,null);
+    assert.equal(payload.text,title+' · '+challengeLabels[lang][2]);
+    assert.equal(payload.url,origin+'/arcade/game-061/?lang='+lang);
+   }
+   await window.dtlArcadeShare({text:title+' · False score 88'},gameId,()=>{},112);
+   assert.equal(payload.text,buildArcadeResultShareText(title,112,lang));
+   assert.doesNotMatch(payload.text,/88/);
+   if(lang!=='ko')assert.doesNotMatch(payload.text,/[가-힣]/u);
+   await window.dtlArcadeShare({text:title+' · Raw 112.6'},gameId,()=>{},112.6);
+   assert.equal(payload.challenge,113);
+   assert.equal(payload.text,buildArcadeResultShareText(title,113,lang));
+   await window.dtlArcadeShare({text:title+' · Raw 112'},'game-001',()=>{},112);
+   assert.equal(payload.text,buildArcadeResultShareText(title,112,lang==='ko'?'ko':'en'));
+   assert.equal(payload.url,origin+'/arcade/game-001/?lang='+lang+'&challenge=112');
+  }
+  for(const [input,lang] of [['zh-hant-TW','zh-TW'],['zh-cn','zh-CN'],['es-MX','es'],['ko-KR','ko'],['invalid','en']])assert.equal(normalizeArcadeLocale(input),lang);
+ }finally{for(const [key,descriptor] of Object.entries(saved)){if(descriptor)Object.defineProperty(globalThis,key,descriptor);else delete globalThis[key];}}
+});
+
+test('actual outer handler forwards exact 061 locale to transport and preserves legacy behavior',async()=>{
+ const {createArcadeResultShareHandler,arcadeChallengeUrl,explicitArcadeLocale}=await import('../src/site/assets/js/arcade-challenge.js');
+ const origin='https://dtl-fixture.invalid',prefix=origin+'/arcade/game-061/';
+ const actualSource=readFileSync('src/site/assets/js/arcade.js','utf8');
+ assert.match(actualSource,/window\.dtlOpenArcadeShare=createArcadeResultShareHandler\(\{[\s\S]*?currentLocale:getCurrentLocale,shareOrCopy/);
+ let current,selected,captured;
+ const opts={frameId:'game-061',currentUrl:()=>current,currentLocale:()=>selected,shareOrCopy:async(...args)=>{captured=args;return {ok:true,method:'copied'}}};
+ const open=createArcadeResultShareHandler(opts);
+ for(const lang of supportedLocales){
+  selected='en';current=prefix+'?lang='+lang+'&challenge=88&tracking=private#old';
+  assert.equal(arcadeChallengeUrl('game-061',current),prefix+'?challenge=88&lang='+lang);
+  assert.equal(arcadeChallengeUrl('game-001',current),origin+'/arcade/game-001/?challenge=88');
+  for(const score of [0,112,1e9]){
+   const text='Localized result '+score;
+   assert.deepEqual(await open({title:'Puzzle',text,challenge:score,url:'https://foreign.invalid/?lang=ar&tracking=secret'},'game-061'),{ok:true,method:'copied'});
+   assert.deepEqual(captured,[{title:'Puzzle',text,url:prefix+'?challenge='+score+'&lang='+lang},{locale:lang}]);
+   const dest=normalizeShareData(captured[0],captured[1].locale,current);
+   assert.equal(dest.url,prefix+'?challenge='+score+'&lang='+lang);
+  }
+  for(const score of [-1,1e9+1,NaN,Infinity,1.5,'88',null,undefined]){
+   await open({title:'Puzzle',text:'Invite',challenge:score},'game-061');
+   assert.deepEqual(captured,[{title:'Puzzle',text:'Invite',url:prefix+'?lang='+lang},{locale:lang}]);
+  }
+ }
+ for(const suffix of ['', '?lang=invalid','?lang=ja&lang=ja','?lang=ja&lang=ko','?lang=ZH-cn','?lang=constructor']){
+  selected='ar';current=prefix+suffix;
+  assert.equal(arcadeChallengeUrl('game-061',current),prefix);
+  assert.equal(explicitArcadeLocale(new URL(current).search),null);
+  await open({title:'Puzzle',text:'Invite',challenge:0},'game-061');
+  assert.deepEqual(captured,[{title:'Puzzle',text:'Invite',url:prefix+'?challenge=0&lang=ar'},{locale:'ar'}]);
+ }
+ const before=captured;
+ assert.deepEqual(await open({challenge:88},'game-001'),{ok:false,method:'failed'});assert.equal(captured,before);
+ const legacy=createArcadeResultShareHandler({...opts,frameId:'game-001'});
+ await legacy({title:'Puzzle',text:'Challenge',challenge:112},'game-001');
+ assert.deepEqual(captured,[{title:'Puzzle',text:'Challenge',url:origin+'/arcade/game-001/?challenge=112'}]);
 });

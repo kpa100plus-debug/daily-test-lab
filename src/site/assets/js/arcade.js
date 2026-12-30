@@ -1,6 +1,6 @@
 import {getCurrentLocale,getMessage} from './locale.js?v=i18n-20261226-8';
 import {shareOrCopy,shareStatusMessage} from './share-service.js?v=share-menu-20261228-2';
-import {readSharedChallenge,arcadeChallengeUrl} from './arcade-challenge.js?v=challenge-20261229-1';
+import {readSharedChallenge,arcadeChallengeUrl,challengeLabels,buildArcadeShareText,arcadeFrameLocale,createArcadeResultShareHandler,explicitArcadeLocale} from './arcade-challenge.js?v=challenge-20261230-1';
 const recordKey='dtl100:completed:v1';
 function records(){try{const data=JSON.parse(localStorage.getItem(recordKey)||'{}');return data&&typeof data==='object'&&!Array.isArray(data)?data:{}}catch{return {}}}
 function saveRecord(id,score){try{const data=records();data[id]={score:Math.max(Number(data[id]?.score)||0,score),date:new Date().toISOString().slice(0,10)};localStorage.setItem(recordKey,JSON.stringify(data));return true}catch{return false}}
@@ -63,37 +63,17 @@ if(search&&collection){
   if(hash&&tabs.some(t=>t.dataset.arcadeTab===hash[1]))active=hash[1];
   refreshCollection=render;render();
 }
-const localeRefresh=()=>{const lang=getCurrentLocale();for(const el of document.querySelectorAll('.arcade-locale-note'))el.hidden=lang==='ko';if(search){search.placeholder=lang==='ko'?'게임 이름 또는 장르':getMessage(lang,'arcadeSearch');refreshCollection();}const f=document.querySelector('.arcade-play');if(f){const url=new URL(f.src);const gameLang=lang==='ko'?'ko':'en';if(url.searchParams.get('lang')!==gameLang){url.searchParams.set('lang',gameLang);f.src=url.href}}};
+const localeRefresh=()=>{const lang=getCurrentLocale();for(const el of document.querySelectorAll('.arcade-locale-note'))el.hidden=lang==='ko';if(search){search.placeholder=lang==='ko'?'게임 이름 또는 장르':getMessage(lang,'arcadeSearch');refreshCollection();}const f=document.querySelector('.arcade-play');if(f){const url=new URL(f.src);const gameLang=arcadeFrameLocale(f.dataset.gameId,lang);if(url.searchParams.get('lang')!==gameLang){url.searchParams.set('lang',gameLang);f.src=url.href}}};
 localeRefresh();new MutationObserver(localeRefresh).observe(document.documentElement,{attributes:true,attributeFilter:['data-locale','lang']});
 const frame=document.querySelector('.arcade-play');
 if(frame){let observer;frame.addEventListener('load',()=>{try{observer?.disconnect();const doc=frame.contentDocument;const apply=()=>{const nodes=[...doc.body.children].filter(el=>!['SCRIPT','STYLE'].includes(el.tagName));const bodyBottom=doc.body.getBoundingClientRect().bottom;const height=Math.ceil(Math.max(bodyBottom,...nodes.map(el=>el.getBoundingClientRect().bottom),400))+2;if(height<3000&&Math.abs(frame.clientHeight-height)>3)frame.style.height=height+'px'};observer=new ResizeObserver(apply);observer.observe(doc.body);apply()}catch{}});window.addEventListener('message',event=>{const d=event.data;if(event.origin!==location.origin||event.source!==frame.contentWindow||!d||d.type!=='dtl100-score'||d.id!==frame.dataset.gameId||d.completed!==true||typeof d.score!=='number'||!Number.isFinite(d.score)||d.score<0||d.score>1e9)return;const saved=saveRecord(d.id,d.score);const status=document.querySelector('#arcade-result-status');if(status)status.textContent=saved?'게임 완료 · 이 기기에 기록 저장':'게임 완료 · 기기 저장 불가';updateRecords()});}
 // Same-origin embedded score sharing opens the menu in this top-level page,
 // preserving sandbox restrictions and allowing user-clicked SNS links.
-if(frame)window.dtlOpenArcadeShare=(data,gameId)=>{
- if(gameId!==frame.dataset.gameId||!/^game-(00[1-9]|0[1-9][0-9]|100)$/.test(gameId))return Promise.resolve({ok:false,method:'failed'});
- const url=new URL('/arcade/'+gameId+'/',location.origin);
- if(Number.isSafeInteger(data?.challenge)&&data.challenge>=0&&data.challenge<=1e9)url.searchParams.set('challenge',String(data.challenge));
- return shareOrCopy({title:String(data?.title||'DAILY TEST LAB').slice(0,200),text:String(data?.text||'').slice(0,1000),url:url.href});
-};
+if(frame)window.dtlOpenArcadeShare=createArcadeResultShareHandler({
+ frameId:frame.dataset.gameId,currentUrl:()=>location.href,currentLocale:getCurrentLocale,shareOrCopy
+});
 // A challenge query is a friend's shared, self-reported score, not a verified
 // leaderboard or a local completion. Never write it to any score storage.
-const challengeLabels={
- ko:['친구가 공유한 도전 기록','점','나도 도전'],
- en:['Friend’s shared challenge',' points','Try the game'],
- ja:['友達が共有したチャレンジ記録','点','自分も挑戦'],
- 'zh-CN':['好友分享的挑战记录','分','我也挑战'],
- 'zh-TW':['好友分享的挑戰紀錄','分','我也挑戰'],
- es:['Reto que compartió tu amigo',' puntos','Jugar'],
- fr:['Défi partagé par un ami',' points','Essayer'],
- de:['Von Freunden geteilter Rekord',' Punkte','Selbst spielen'],
- pt:['Desafio compartilhado por um amigo',' pontos','Jogar'],
- id:['Tantangan yang dibagikan teman',' poin','Coba gim'],
- th:['สถิติท้าทายที่เพื่อนแชร์',' คะแนน','ลองเล่น'],
- vi:['Thử thách bạn bè chia sẻ',' điểm','Thử chơi'],
- hi:['दोस्त ने शेयर किया स्कोर',' अंक','खेलें'],
- ar:['تحدي شاركه صديقك',' نقطة','جرّب اللعبة'],
- ru:['Результат, которым поделился друг',' очков','Попробовать']
-};
 function renderSharedChallenge(){
  if(!frame)return;
  const amount=readSharedChallenge(location.search);if(amount===null)return;
@@ -112,7 +92,13 @@ function renderSharedChallenge(){
 }
 renderSharedChallenge();
 new MutationObserver(renderSharedChallenge).observe(document.documentElement,{attributes:true,attributeFilter:['data-locale','lang']});
-async function share(copy){const status=document.querySelector('#arcade-share-status');const result=await shareOrCopy({title:document.querySelector('h1')?.textContent||'DAILY TEST LAB',url:frame?arcadeChallengeUrl(frame.dataset.gameId,location.href):new URL(location.pathname,location.origin).href},{forceCopy:copy});status.textContent=shareStatusMessage(result.method,getCurrentLocale())||'공유할 수 없습니다.'}
+async function share(copy){
+ const status=document.querySelector('#arcade-share-status');
+ const title=document.querySelector('h1')?.textContent||'DAILY TEST LAB';
+ const locale=(frame?.dataset.gameId==='game-061'?explicitArcadeLocale(location.search):null)||getCurrentLocale();
+ const result=await shareOrCopy({title,text:buildArcadeShareText(title,frame?location.search:'',locale),url:frame?arcadeChallengeUrl(frame.dataset.gameId,location.href):new URL(location.pathname,location.origin).href},{forceCopy:copy,locale});
+ status.textContent=shareStatusMessage(result.method,locale)||'공유할 수 없습니다.';
+}
 document.querySelector('#arcade-share')?.addEventListener('click',()=>share(false));document.querySelector('#arcade-copy')?.addEventListener('click',()=>share(true));
 const editable=el=>el instanceof Element&&!!el.closest('input,textarea,select,[contenteditable="true"]');
 document.addEventListener('contextmenu',e=>{if(!editable(e.target))e.preventDefault()});document.addEventListener('dragstart',e=>{if(!editable(e.target))e.preventDefault()});

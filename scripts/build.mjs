@@ -818,7 +818,7 @@ for (const entry of htmlEntries) {
   let securedHtml = ensureSecurityMeta(embeddedGame ? normalizedGame : injectGlobalEnhancements(injectAdPlacements(html)));
   if(embeddedGame){
     const gameCsp = "default-src 'self'; script-src 'self' 'unsafe-inline'; connect-src 'none'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'";
-    securedHtml=securedHtml.replace(/arcade-share-bridge\.js\?v=[^"\s]+/g,"arcade-share-bridge.js?v=share-menu-20261228-2").replace(/\s*<meta\s+name="robots"[^>]*>/gi,'').replace(/\s*<meta\s+http-equiv="Content-Security-Policy"[^>]*>/gi,'').replace(/<head\b[^>]*>/i, '$&<meta name="robots" content="noindex,nofollow"><meta http-equiv="Content-Security-Policy" content="'+gameCsp+'">').replace('</head>', '<style>html,body,main{min-height:0!important;}html,body{height:auto!important;}</style></head>');
+    securedHtml=securedHtml.replace(/arcade-share-bridge\.js\?v=[^"\s]+/g,"arcade-share-bridge.js?v=share-score-20261230-1").replace(/\s*<meta\s+name="robots"[^>]*>/gi,'').replace(/\s*<meta\s+http-equiv="Content-Security-Policy"[^>]*>/gi,'').replace(/<head\b[^>]*>/i, '$&<meta name="robots" content="noindex,nofollow"><meta http-equiv="Content-Security-Policy" content="'+gameCsp+'">').replace('</head>', '<style>html,body,main{min-height:0!important;}html,body{height:auto!important;}</style></head>');
   }
   if (isolatedQa) securedHtml = securedHtml.replace(/\s*<meta\s+name="robots"[^>]*>/gi, '').replace('</head>', '    <meta name="robots" content="noindex,nofollow">\n  </head>');
   if (securedHtml !== html) await writeFile(htmlPath, securedHtml, 'utf8');
