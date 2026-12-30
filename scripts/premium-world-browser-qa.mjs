@@ -1,0 +1,42 @@
+import assert from 'node:assert/strict';
+import {mkdir,writeFile} from 'node:fs/promises';
+import {createRequire} from 'node:module';
+const {chromium}=createRequire(import.meta.url)(process.env.QA_PLAYWRIGHT||'playwright-core');
+const base='http://127.0.0.1:4173',out='qa-worlds';await mkdir(out,{recursive:true});
+const browser=await chromium.launch({executablePath:'/usr/bin/google-chrome',headless:true,args:['--no-sandbox']});
+const first=['062','006','063','014','021','061'],next=['012','031','041','071','081','092'],ids=[...first,...next],passed=[],failed=[];
+for(const width of [320,390,430,768,1366]){
+ const mobile=width<500,c=await browser.newContext({viewport:{width,height:mobile?844:900},deviceScaleFactor:1,isMobile:mobile,hasTouch:mobile,locale:'ko-KR',permissions:['clipboard-read','clipboard-write']});
+ await c.route('**/*',r=>r.request().url().startsWith(base+'/')?r.continue():r.abort());
+ for(const id of ids){const p=await c.newPage(),errors=[],assetErrors=[];p.setDefaultTimeout(10000);p.on('pageerror',e=>errors.push(String(e)));p.on('response',r=>{if(r.url().includes('/premium-worlds/')&&r.status()!==200)assetErrors.push(r.url()+':'+r.status())});
+ try{
+  await p.goto(base+'/arcade/game-'+id+'/?lang=ko',{waitUntil:'networkidle'});
+  const f=p.frameLocator('iframe.arcade-play'),scene=f.locator(first.includes(id)?'#play':'#scene'),rounds=[],action=(n,opts)=>mobile?n.tap(opts):n.click(opts);
+  await f.locator('#start').waitFor({state:'visible'});const initial=await scene.getAttribute('data-world-index');await action(f.locator('#daily'));assert.equal(await scene.getAttribute('data-world-index'),initial);await action(f.locator('#daily'));await action(f.locator('#restart'));assert.equal(await scene.getAttribute('data-world-index'),initial);for(let i=0;i<6;i++){
+   const start=+(await scene.getAttribute('data-world-index'));assert(start>=0&&start<5);if(i)assert.notEqual(start,rounds[i-1]);rounds.push(start);
+   const expected='/assets/img/premium-worlds/game-'+id+'-bg'+(start?'-'+start:'')+'.webp';
+   await scene.evaluate((el,path)=>new Promise((ok,fail)=>{const img=new el.ownerDocument.defaultView.Image();img.onload=()=>ok(true);img.onerror=()=>fail(Error('missing scene '+path));img.src=path}),expected);
+   if(['062','006','063','061'].includes(id))await f.locator('#canvas').evaluate(el=>new Promise((ok,fail)=>{let n=0;const step=()=>{if(el.dataset.worldArt==='ready'&&el.dataset.worldIndex===el.closest('#play').dataset.worldIndex)ok(true);else if(++n>80)fail(Error('canvas art missing'));else setTimeout(step,100)};step()}));
+   else assert.ok((await scene.evaluate(el=>el.ownerDocument.defaultView.getComputedStyle(el).backgroundImage)).includes(expected));
+   if(i<5){await action(f.locator('#start'));assert.equal(await f.locator('#game').getAttribute('data-status'),'playing');
+    if(['062','063'].includes(id)){const canvas=f.locator('#canvas'),before=await canvas.evaluate(el=>el.toDataURL());await action(canvas,{position:{x:30,y:60}});await p.waitForTimeout(100);assert.notEqual(await canvas.evaluate(el=>el.toDataURL()),before);}
+    else if(id==='006'){const canvas=f.locator('#canvas'),before=await canvas.evaluate(el=>el.toDataURL());await action(f.locator('#controls button'));await p.waitForTimeout(130);assert.notEqual(await canvas.evaluate(el=>el.toDataURL()),before);}
+    else if(id==='014'){await action(f.locator('.piece').first());await action(f.locator('.cell').first());assert.notEqual(await f.locator('.cell').first().getAttribute('data-color'),'-1');}
+    else if(id==='021'){await action(f.locator('.memory-card').first());assert.ok((await f.locator('.memory-card').first().getAttribute('class')).includes('open'));}
+    else if(id==='061'){const canvas=f.locator('#canvas'),before=await canvas.evaluate(el=>el.toDataURL());await action(f.locator('#fire'));await p.waitForTimeout(120);assert.notEqual(await canvas.evaluate(el=>el.toDataURL()),before);}
+    else if(id==='012'){let tile=f.locator('.pipe-tile').nth(2);for(let j=0;j<25;j++){const q=f.locator('.pipe-tile').nth(j),mask=+(await q.getAttribute('data-mask'));if(mask>0&&mask<15){tile=q;break;}}const before=await tile.getAttribute('data-mask');await action(tile);assert.notEqual(await tile.getAttribute('data-mask'),before);}
+    else if(id==='031'){const target=await f.locator('[data-target]').first().getAttribute('data-target');await action(f.locator('[data-object="'+target+'"]'));assert.ok((await f.locator('[data-target="'+target+'"]').getAttribute('class')).includes('found'));}
+    else if(id==='041'){await action(f.locator('.letter-tile').first());assert.notEqual(await f.locator('.answer-tile').first().textContent(),'·');}
+    else if(id==='071'){await action(f.locator('.bridge').first());assert.equal(await f.locator('.bridge').first().getAttribute('aria-pressed'),'true');}
+    else if(id==='081'){for(const dir of [2,3]){await action(f.locator('[data-direction="'+dir+'"]'));if(await f.locator('#maze').getAttribute('data-player')!=='0')break;}assert.notEqual(await f.locator('#maze').getAttribute('data-player'),'0');}
+    else if(id==='092'){const before=await f.locator('#rhythm').innerHTML();await p.waitForTimeout(250);assert.notEqual(await f.locator('#rhythm').innerHTML(),before);}
+    if(width===390)await p.screenshot({path:out+'/'+id+'-scene-'+start+'.jpg',type:'jpeg',quality:72,fullPage:true});
+    await action(f.locator('#pause'));assert.equal(await scene.getAttribute('data-world-index'),String(start));await action(f.locator('#restart'));}
+  }
+  assert.equal(new Set(rounds.slice(0,5)).size,5);assert.equal(await f.locator('#score').textContent(),'0');
+  assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));const inner=await scene.evaluate(el=>({s:el.ownerDocument.documentElement.scrollWidth,w:el.ownerDocument.defaultView.innerWidth}));assert.ok(inner.s<=inner.w+1);
+  assert.deepEqual(errors,[]);assert.deepEqual(assetErrors,[]);passed.push(width+'/'+id+' 5 scenes, six rounds no repeats, actual image decode + score untouched');
+ }catch(e){failed.push(width+'/'+id+': '+e.stack);await p.screenshot({path:out+'/'+width+'-'+id+'-fail.jpg',fullPage:true}).catch(()=>{})}finally{await p.close()}}
+ await c.close();
+}
+await browser.close();await writeFile(out+'/results.json',JSON.stringify({passed,failed},null,2));console.log(JSON.stringify({passed,failed},null,2));if(failed.length)process.exitCode=1;

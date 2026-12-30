@@ -1,4 +1,5 @@
 import {W,H} from './premium-six-engine.js';
+import {sceneUrl} from './premium-world-rotation.js?v=1';
 const colors=['#76d8a7','#f3b76d','#78b9fb','#ef93b0','#b8a4f1'];
 export const tileColors=colors;
 const rr=(c,x,y,w,h,r=7)=>{c.beginPath();c.roundRect(x,y,w,h,r);};
@@ -39,8 +40,39 @@ function aim(c,s){backdrop(c,['#171d47','#20244f','#172e49'][s.stage-1],'#29395a
  if(s.ball){for(let i=0;i<s.trail.length;i++){let p=s.trail[i];ellipse(c,p.x,p.y,2,2,'#ffe4a4a0')}ball(c,s.ball,'#fff2c1')}else{const v=s.power*4.4;for(let t=.12;t<.8;t+=.1){const x=48+Math.cos(a)*v*t+s.wind*t*t/2,y=264-Math.sin(a)*v*t+122.5*t*t;ellipse(c,x,y,2,2,'#fff0ad75')}}
  for(let i=0;i<s.shots;i++)gem(c,19+i*15,300,5.5,'#efdba1');
 }
-export function drawScene(c,s){if(s.type==='bounce')bounce(c,s);else if(s.type==='runner')runner(c,s);else if(s.type==='brick')brick(c,s);else if(s.type==='aim')aim(c,s);if(s.reduceMotion)return;for(const e of s.effects){if(e.kind!=='hit')continue;c.strokeStyle='rgba(255,247,185,'+Math.max(0,e.life*1.7)+')';c.lineWidth=2;for(let k=0;k<8;k++){const a=k*Math.PI/4,r=10+(1-e.life)*17;line(c,e.x+Math.cos(a)*r,e.y+Math.sin(a)*r,e.x+Math.cos(a)*(r+8),e.y+Math.sin(a)*(r+8),c.strokeStyle,2);}}}
-export function cardArt(i){const col=['#eaa248','#8b70d7','#59b9b1','#da7fa8','#719fe4','#dfb54e','#8aba66','#dc7963'][i%8];const paths=[
+const worldIds={bounce:'062',runner:'006',brick:'063',aim:'061'};
+const worldImages=new Map();
+function worldAsset(type,kind,index=0){if(typeof Image==='undefined')return null;const id=worldIds[type];if(!id)return null;const key=id+kind+(kind==='bg'?index:'');if(!worldImages.has(key)){const img=new Image();img.src=kind==='bg'?sceneUrl('game-'+id,index):'/assets/img/premium-worlds/game-'+id+'-'+kind+'.webp';worldImages.set(key,img);}const image=worldImages.get(key);return image.complete&&image.naturalWidth>0?image:null}
+function cover(c,image,x,y,w,h,focus=.5){const z=Math.max(w/image.naturalWidth,h/image.naturalHeight),sw=w/z,sh=h/z,sx=(image.naturalWidth-sw)*focus,sy=(image.naturalHeight-sh)*.5;c.drawImage(image,sx,sy,sw,sh,x,y,w,h)}
+function contain(c,image,x,y,w,h){const z=Math.min(w/image.naturalWidth,h/image.naturalHeight),dw=image.naturalWidth*z,dh=image.naturalHeight*z;c.drawImage(image,x+(w-dw)/2,y+(h-dh)/2,dw,dh)}
+function photoScene(c,s){
+ const bg=worldAsset(s.type,'bg',s.worldIndex||0),sprite=worldAsset(s.type,'sprite');if(!bg||!sprite)return false;
+ c.save();const focus=s.type==='runner'&&!s.reduceMotion?.5+.16*Math.sin(s.dist/670):s.type==='aim'?.32:.5;cover(c,bg,0,0,W,H,focus);c.fillStyle=s.type==='runner'?'#0a112326':'#06102435';c.fillRect(0,0,W,H);
+ if(s.type==='bounce'){
+  const t=s.targetOrb;c.save();c.shadowBlur=17;c.shadowColor='#ffdf78';gem(c,t.x,t.y,t.r,'#ffda65');c.restore();
+  const b=s.ball;softGlow(c,b.x,b.y,b.r*3,'#a4ffde76');contain(c,sprite,b.x-b.r,b.y-b.r,b.r*2,b.r*2);
+  paddle(c,s.paddle,'#b1fff0');for(let i=0;i<s.lives;i++)ellipse(c,20+i*14,302,4.5,4.5,'#c5ffe1');
+ }else if(s.type==='runner'){
+  c.fillStyle='#331e1c4f';c.fillRect(0,s.ground,W,H-s.ground);line(c,0,s.ground,W,s.ground,'#ffe1a7',2);
+  for(const o of s.obstacles){c.fillStyle='#5f3925';rr(c,o.x,o.y,o.w,o.h,4);c.fill();ellipse(c,o.x+o.w/2,o.y+4,o.w/2,5,'#ddba86');ellipse(c,o.x+o.w/2,o.y+4,o.w*.28,3,'#916744');line(c,o.x+5,o.y+9,o.x+5,o.y+o.h-3,'#ba8d56',2)}
+  for(const coin of s.coins)if(!coin.collected){ellipse(c,coin.x,coin.y,coin.r,coin.r,'#ffcb5a');ellipse(c,coin.x-2,coin.y-2,coin.r*.65,coin.r*.65,'#fff3bb')}
+  const p=s.player;ellipse(c,p.x+p.w/2,s.ground,19,4,'#0007');const bob=p.grounded&&!s.reduceMotion?Math.sin(s.time*16)*1.5:0;contain(c,sprite,p.x-12,p.y-7+bob,p.w+24,p.h+7);
+ }else if(s.type==='brick'){
+  const tones=['#f3a0c7','#c0a0ff','#75cce8','#a9ebbe','#ffcd7a','#f7a87a'];
+  for(const r of s.bricks){if(!r.alive)continue;c.fillStyle=tones[r.tone%tones.length];rr(c,r.x,r.y,r.w,r.h,4);c.fill();c.save();rr(c,r.x,r.y,r.w,r.h,4);c.clip();c.filter='hue-rotate('+r.tone*46+'deg)';cover(c,sprite,r.x,r.y,r.w,r.h);c.restore();c.strokeStyle=r.hp>1?'#fff':'#fff8';c.lineWidth=r.hp>1?2:1;rr(c,r.x,r.y,r.w,r.h,4);c.stroke()}
+  ball(c,s.ball,'#fff');paddle(c,s.paddle,'#e4c9ff');for(let i=0;i<s.lives;i++)gem(c,18+i*17,302,5,'#f4d9ff');
+ }else if(s.type==='aim'){
+  c.fillStyle='#101b34af';c.fillRect(0,264,W,56);line(c,0,264,W,264,'#819dc5',2);
+  const t=s.target;c.save();c.shadowColor='#ffdc88';c.shadowBlur=16;gem(c,t.x,t.y,t.r,'#ffd57f');c.restore();c.strokeStyle='#fff0a4cc';c.beginPath();c.arc(t.x,t.y,t.r+10,0,Math.PI*2);c.stroke();
+  const a=s.angle*Math.PI/180;c.save();c.translate(48,264);c.rotate(Math.PI/4-a);contain(c,sprite,-27,-50,62,67);c.restore();
+  if(s.ball){for(const p of s.trail)ellipse(c,p.x,p.y,2,2,'#ffe4a4c0');ball(c,s.ball,'#fff2c1')}else{const v=s.power*4.4;for(let t=.12;t<.8;t+=.1){const x=48+Math.cos(a)*v*t+s.wind*t*t/2,y=264-Math.sin(a)*v*t+122.5*t*t;ellipse(c,x,y,2,2,'#fff0adbe')}}
+  for(let i=0;i<s.shots;i++)gem(c,19+i*15,300,5.5,'#efdba1');
+ }
+ c.restore();return true;
+}
+
+export function drawScene(c,s){const artReady=photoScene(c,s);if(c.canvas?.dataset){c.canvas.dataset.worldArt=artReady?'ready':'fallback';c.canvas.dataset.worldIndex=String(s.worldIndex||0);}if(!artReady){if(s.type==='bounce')bounce(c,s);else if(s.type==='runner')runner(c,s);else if(s.type==='brick')brick(c,s);else if(s.type==='aim')aim(c,s);}if(s.reduceMotion)return;for(const e of s.effects){if(e.kind!=='hit')continue;c.strokeStyle='rgba(255,247,185,'+Math.max(0,e.life*1.7)+')';c.lineWidth=2;for(let k=0;k<8;k++){const a=k*Math.PI/4,r=10+(1-e.life)*17;line(c,e.x+Math.cos(a)*r,e.y+Math.sin(a)*r,e.x+Math.cos(a)*(r+8),e.y+Math.sin(a)*(r+8),c.strokeStyle,2);}}}
+export function cardArt(i,rich=false){if(rich)return '<svg viewBox="0 0 60 60" aria-hidden="true"><image href="/assets/img/premium-worlds/memory-'+(i%8)+'.webp" x="1" y="1" width="58" height="58" preserveAspectRatio="xMidYMid meet"/></svg>';const col=['#eaa248','#8b70d7','#59b9b1','#da7fa8','#719fe4','#dfb54e','#8aba66','#dc7963'][i%8];const paths=[
 '<circle cx="30" cy="30" r="16" fill="none" stroke="currentColor" stroke-width="5"/><path d="M30 5v10M30 45v10M5 30h10M45 30h10" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>',
 '<path d="M44 44A22 22 0 0 1 22 6a22 22 0 1 0 22 38Z" fill="currentColor"/>',
 '<path d="M30 4 36 22 55 23 40 35 44 54 30 43 14 54 18 35 4 23 23 22Z" fill="currentColor"/>',

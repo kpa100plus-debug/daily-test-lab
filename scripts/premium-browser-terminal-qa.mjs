@@ -10,12 +10,15 @@ const ids=['061','062','006','063','014','021'];
 // Read-only visual observation. Capture coordinates already rendered by the
 // actual Canvas2D context. Never expose/mutate engine state, scores or clocks.
 function observeCanvas(){
- const p=CanvasRenderingContext2D.prototype,e=p.ellipse,r=p.roundRect,f=p.fillRect,m=p.moveTo;
+ const p=CanvasRenderingContext2D.prototype,e=p.ellipse,r=p.roundRect,f=p.fillRect,m=p.moveTo,im=p.drawImage;
  const get=()=>window.__renderedGeometry??={bricks:[],logs:[]};
  p.fillRect=function(x,y,w,h,...a){if(x===0&&y===0&&w===480&&h===320)window.__renderedGeometry={bricks:[],logs:[]};return f.call(this,x,y,w,h,...a)};
- p.ellipse=function(x,y,rx,ry,...a){const c=this.fillStyle,o=get();if((c==='#b4ffe3'||c==='#f4efff')&&rx===8)o.ball={x,y};if(c==='#e8ab6f'&&rx===16)o.fox={x:x-16,y:y-13};return e.call(this,x,y,rx,ry,...a)};
- p.roundRect=function(x,y,w,h,...a){const c=this.fillStyle,o=get();if(c==='#694a4b')o.logs.push({x,y,w,h});if(['#f3a0c7','#c0a0ff','#75cce8','#a9ebbe','#ffcd7a','#f7a87a'].includes(c)&&w===50&&h===17)o.bricks.push({x,y,w,h});return r.call(this,x,y,w,h,...a)};
+ p.ellipse=function(x,y,rx,ry,...a){const c=this.fillStyle,o=get();if((c==='#b4ffe3'||c==='#f4efff'||c==='#ffffff')&&rx===8)o.ball={x,y};if(c==='#e8ab6f'&&rx===16)o.fox={x:x-16,y:y-13};return e.call(this,x,y,rx,ry,...a)};
+ p.roundRect=function(x,y,w,h,...a){const c=this.fillStyle,o=get();if(c==='#694a4b'||c==='#5f3925')o.logs.push({x,y,w,h});if(['#f3a0c7','#c0a0ff','#75cce8','#a9ebbe','#ffcd7a','#f7a87a'].includes(c)&&w===50&&h===17)o.bricks.push({x,y,w,h});return r.call(this,x,y,w,h,...a)};
  p.moveTo=function(x,y,...a){if(this.fillStyle==='#ffd57f')get().target={x,y:y+16};return m.call(this,x,y,...a)};
+ // Observe the real rendered sprite destination bounds, never the engine's
+ // private state. Priors are geometric offsets of existing render paths.
+ p.drawImage=function(image,...a){const src=String(image?.currentSrc||image?.src||'');if(a.length===4){const[x,y,w,h]=a;if(src.includes('game-062-sprite.webp'))get().ball={x:x+w/2,y:y+h/2};if(src.includes('game-006-sprite.webp'))get().fox={x:x+w/2-15,y:y+h/2-19};}return im.call(this,image,...a)};
 }
 const wait=(p,ms)=>p.waitForTimeout(ms);
 async function run(id){
@@ -52,7 +55,7 @@ async function run(id){
    const end=Date.now()+22000;
    while(await state()==='playing'&&Date.now()<end){
     const g=await read(),fox=g?.fox,log=g?.logs?.find(o=>fox&&o.x+o.w>=fox.x);
-    if(win&&fox&&log&&fox.y>=221&&log.x-fox.x<78&&log.x-fox.x>23)await page.keyboard.press('Space');
+    if(win&&fox&&log&&fox.y>=218&&log.x-fox.x<78&&log.x-fox.x>23)await page.keyboard.press('Space');
     await wait(page,25);
    }
   }
@@ -100,7 +103,7 @@ async function run(id){
     const payload=await dialog.locator('textarea').inputValue(),u=new URL(payload.match(/http:\/\/[^\s]+$/)[0]);assert.equal(u.pathname,'/arcade/game-'+id+'/');assert.equal(u.searchParams.get('edition'),'premium');assert.equal(u.searchParams.get('challenge'),String(score));
     await dialog.locator('[data-dtl-share-copy]').click();await page.waitForFunction(text=>navigator.clipboard.readText().then(v=>v===text),payload);await dialog.locator('header button').click();
     assert.ok(Number(await frame.locator('#best').textContent())>=score);
-    await click(frame.locator('#next'));assert.equal(await frame.locator('#level').textContent(),'2/3');
+    const previousWorld=await frame.locator('#play').getAttribute('data-world-index');await click(frame.locator('#next'));assert.equal(await frame.locator('#level').textContent(),'2/3');if(process.env.QA_ROTATION_STAGE==='1'){assert.notEqual(previousWorld,null);assert.notEqual(await frame.locator('#play').getAttribute('data-world-index'),previousWorld);}
    }
    await reset();passes.push(id+' browser '+result+' + restart'+(win?' + score clipboard + next stage':''));
   }

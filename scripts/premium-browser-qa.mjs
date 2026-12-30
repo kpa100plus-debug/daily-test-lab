@@ -24,6 +24,11 @@ for(const width of [320,390,430,1366]){
    const canvas=frame.locator('#canvas'), image=()=>canvas.evaluate(c=>c.toDataURL());
    await frame.locator('#start').waitFor({state:'visible'});
    await status('ready');
+   if(process.env.QA_WORLD_ART==='1'){
+    if(['062','006','063','061'].includes(id))await canvas.locator('xpath=.').evaluate(el=>new Promise((resolve,reject)=>{let n=0;const check=()=>{if(el.dataset.worldArt==='ready')resolve(true);else if(++n>70)reject(Error('world art not loaded'));else setTimeout(check,100)};check()}));
+    else{const test=await frame.locator('#play').evaluate(el=>({background:el.ownerDocument.defaultView.getComputedStyle(el).backgroundImage,resources:el.ownerDocument.defaultView.performance.getEntriesByType('resource').map(x=>x.name)}));assert.ok(test.background.includes('/premium-worlds/game-'+id+'-bg'));assert.ok(test.resources.some(x=>x.includes('/premium-worlds/game-'+id+'-bg')));}
+   }
+
    assert.equal(await page.locator('iframe.arcade-play').getAttribute('data-edition'),'premium');
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'parent overflows');
    const layout=await game.evaluate(el=>{const d=el.ownerDocument,w=d.defaultView.innerWidth;return {width:w,scroll:d.documentElement.scrollWidth,overflow:[...d.querySelectorAll('main *')].map(n=>({tag:n.tagName,id:n.id,class:String(n.className).slice(0,80),right:Math.round(n.getBoundingClientRect().right),width:Math.round(n.getBoundingClientRect().width),scroll:n.scrollWidth,client:n.clientWidth})).filter(n=>n.right>w+1||n.scroll>n.client+4).slice(0,25)}});assert.ok(layout.scroll<=layout.width+1,'game overflows '+JSON.stringify(layout));
@@ -51,7 +56,12 @@ for(const width of [320,390,430,1366]){
    await page.screenshot({path:out+'/'+width+'-'+id+'.jpg',type:'jpeg',quality:65,fullPage:true});
    await click(frame.locator('#pause'));assert.equal(await game.getAttribute('data-motion'),'idle');
    await click(frame.locator('#pause'));
-   await click(frame.locator('#restart'));await status('ready');assert.equal(await frame.locator('#score').textContent(),'0');
+   await click(frame.locator('#restart'));await status('ready');
+   if(process.env.QA_WORLD_ART==='1'){
+    if(['062','006','063','061'].includes(id))await canvas.locator('xpath=.').evaluate(el=>new Promise((resolve,reject)=>{let n=0;const check=()=>{if(el.dataset.worldArt==='ready')resolve(true);else if(++n>70)reject(Error('world art not loaded'));else setTimeout(check,100)};check()}));
+    else{const test=await frame.locator('#play').evaluate(el=>({background:el.ownerDocument.defaultView.getComputedStyle(el).backgroundImage,resources:el.ownerDocument.defaultView.performance.getEntriesByType('resource').map(x=>x.name)}));assert.ok(test.background.includes('/premium-worlds/game-'+id+'-bg'));assert.ok(test.resources.some(x=>x.includes('/premium-worlds/game-'+id+'-bg')));}
+   }
+assert.equal(await frame.locator('#score').textContent(),'0');
    await click(frame.locator('#daily'));assert.equal(await frame.locator('#daily').getAttribute('aria-pressed'),'true');
    if(id==='021'&&width===1366){
     // Match cards by inspecting their rendered icons, using real click events.
