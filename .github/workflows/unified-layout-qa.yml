@@ -35,7 +35,10 @@ jobs:
           trap 'kill "$server" || true' EXIT
           for i in {1..30}; do curl --fail --silent http://127.0.0.1:4173/ >/dev/null && break; sleep 1; done
           export QA_PLAYWRIGHT="$RUNNER_TEMP/dtl-browser/node_modules/playwright-core"
-          node scripts/unified-layout-browser-qa.mjs
+          layout_status=0; art_status=0
+          node scripts/unified-layout-browser-qa.mjs || layout_status=$?
+          QA_WORLD_ART=1 QA_OUTPUT=qa-unified/art node scripts/premium-browser-qa.mjs || art_status=$?
+          if [[ "$layout_status" != 0 || "$art_status" != 0 ]]; then exit 1; fi
       - name: Retain local fixture proof screenshots for one day
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

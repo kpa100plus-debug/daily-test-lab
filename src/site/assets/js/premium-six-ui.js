@@ -1,5 +1,5 @@
 import {W,H,IDs,createGame,start,tick,key,movePaddle,jump,canPlace,place,flip,aim,fire,seedDate,clamp} from './premium-six-engine.js?v=1';
-import {drawScene,cardArt,tileColors} from './premium-six-art.js?v=1';
+import {drawScene,cardArt,tileColors} from './premium-six-art.js?v=art-review-20261230';
 import {localeRows} from './premium-six-aim-locale.js';
 import './arcade-share-bridge.js?v=quality-20261230-2';
 const $=id=>document.getElementById(id),id=document.body.dataset.gameId,type=IDs[id];
