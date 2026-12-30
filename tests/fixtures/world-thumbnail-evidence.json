@@ -1,0 +1,161 @@
+{
+  "method": "cropped actual 390px Chrome gameplay after real input, aspect preserved; no generated fake game UI",
+  "items": [
+    {
+      "game": "game-062",
+      "sourceArtifactRun": 52747713290,
+      "capture": "062-scene-0.jpg",
+      "captureSha256": "ac2cb6829e6fb6df236086f7d8108554e29d91d8b471f14b0ed9008d9e92e3cd",
+      "crop": [
+        30,
+        430,
+        360,
+        650
+      ],
+      "imageSha256": "f99b8804b6ef3d6e645ce9a366c17f59539a214a92d018f536d9fb600f930ab0"
+    },
+    {
+      "game": "game-006",
+      "sourceArtifactRun": 52747713290,
+      "capture": "006-scene-0.jpg",
+      "captureSha256": "abb8b11acbb1a76883d0fd0a65ef771f97da3c9f423c6d85210858be1174f246",
+      "crop": [
+        30,
+        430,
+        360,
+        650
+      ],
+      "imageSha256": "3e5c2cfa6098ac15ad861f5bec1badd50f0a98c65b44d50dc42f6de8038af5be"
+    },
+    {
+      "game": "game-063",
+      "sourceArtifactRun": 52747713290,
+      "capture": "063-scene-0.jpg",
+      "captureSha256": "8d94d8968679546ceefe4faf9e3d6a3d8fd4e9b0ed7699f6898f735938c9b164",
+      "crop": [
+        30,
+        412,
+        360,
+        633
+      ],
+      "imageSha256": "e13e9e1952f80d30fb3b4395d0c6ff63c24ce13fb2dcb725b48eb562bec2f46d"
+    },
+    {
+      "game": "game-014",
+      "sourceArtifactRun": 52747713290,
+      "capture": "014-scene-0.jpg",
+      "captureSha256": "187005a7773b93f4df0ec910450b2c501cd952a06118021b9048e3f8d41b2fc0",
+      "crop": [
+        30,
+        430,
+        360,
+        826
+      ],
+      "imageSha256": "a7b4ea6973b1d883bb5b7dfde2711efc6a0e196af8cf3e04d65399f38095be38"
+    },
+    {
+      "game": "game-021",
+      "sourceArtifactRun": 52747713290,
+      "capture": "021-scene-0.jpg",
+      "captureSha256": "4f1dd7c7561977af62d7be56fd814a98951e4d19ad66323958ab7296860c56c0",
+      "crop": [
+        30,
+        430,
+        360,
+        660
+      ],
+      "imageSha256": "a6b08d47030ea045324b533f22dcaaa7faa7f1c37e765b95333d4468c189b450"
+    },
+    {
+      "game": "game-061",
+      "sourceArtifactRun": 52747713290,
+      "capture": "061-scene-0.jpg",
+      "captureSha256": "154427bbbfa850b0b4d2466d17310963a03550a184abaf4681a2d3343564b994",
+      "crop": [
+        30,
+        430,
+        360,
+        650
+      ],
+      "imageSha256": "294a60f920a71a7c3bc9b66a445f39cc02be9f303f34ddb0706ff5b6706469fb"
+    },
+    {
+      "game": "game-012",
+      "sourceArtifactRun": 52747713290,
+      "capture": "012-scene-0.jpg",
+      "captureSha256": "75e43f9e23fbd9e8ab33b61bc3aa4a5c355fa56cd4f2de80a47de2d69cf214ab",
+      "crop": [
+        32,
+        397,
+        358,
+        741
+      ],
+      "imageSha256": "e944618eb780a979ac00bfa230b608850e046ff1cb146406533e96a044df9d5c"
+    },
+    {
+      "game": "game-031",
+      "sourceArtifactRun": 52747713290,
+      "capture": "031-scene-0.jpg",
+      "captureSha256": "6e78550f2a39ad28a5ea1ac1b6ca28ea03a80b25ac33158ea0b67cd062ab8297",
+      "crop": [
+        32,
+        397,
+        358,
+        666
+      ],
+      "imageSha256": "fdf4cab9cb58b7555fe980b471801c02bc064cfaa090d85c8eaafb9b8604bf66"
+    },
+    {
+      "game": "game-041",
+      "sourceArtifactRun": 52747713290,
+      "capture": "041-scene-0.jpg",
+      "captureSha256": "d82e2ca418fe6c32d99e6ec91319c17b77bb4234ae9aec546d2b607aba8a85e8",
+      "crop": [
+        32,
+        414,
+        358,
+        638
+      ],
+      "imageSha256": "2b95066e0ca44694fbb190c05650750df421d92ddde5f2a5c53035fc10bb6fe4"
+    },
+    {
+      "game": "game-071",
+      "sourceArtifactRun": 52747713290,
+      "capture": "071-scene-0.jpg",
+      "captureSha256": "aba6a263d5bc42a5ef59cc52ee19db76855023e008809a6bf7a4aeff088a2095",
+      "crop": [
+        32,
+        397,
+        358,
+        622
+      ],
+      "imageSha256": "84b2dbbb04bcb2adc46eab36b325f5b9f6476a79a6ccb3cc2628fe83f6330718"
+    },
+    {
+      "game": "game-081",
+      "sourceArtifactRun": 52747713290,
+      "capture": "081-scene-0.jpg",
+      "captureSha256": "5bf6da9afd3ab9c001402ea09b9a3b217aa67a8168b9cafb4085194a031f524b",
+      "crop": [
+        32,
+        397,
+        358,
+        741
+      ],
+      "imageSha256": "edad49bc4967cd2833ad42029ddc735c534b3821337b620ffc073a9a7dad9dda"
+    },
+    {
+      "game": "game-092",
+      "sourceArtifactRun": 52747713290,
+      "capture": "092-scene-0.jpg",
+      "captureSha256": "7f64f1ef7f2415ea403fd4a9a42b977695e37ddcbbec0a00475bb534b2dd3ebe",
+      "crop": [
+        32,
+        397,
+        358,
+        619
+      ],
+      "imageSha256": "e7628a3c93482b0d69bed4ca6fc9ccf7d4d8722e103c9370d6e1634cff68bbd8"
+    }
+  ]
+}
