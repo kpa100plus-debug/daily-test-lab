@@ -5,3 +5,21 @@
 /* Premium mobile titles already appear in the actual game frame. Retain outer
    H1 for assistive tech/SEO but remove the redundant visual block. */
 @media(max-width:760px){.quality-premium-heading{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%);white-space:nowrap!important;margin:0!important;padding:0!important;border:0!important}.quality-body .arcade-back{margin-bottom:12px}}
+
+/* A hundred games remain indexable, but never dump a wall of cards on visitors. */
+.quality-filter{padding:16px;margin:0 0 24px;background:#122337;border:1px solid #3e5967;border-radius:14px}
+.quality-search-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;margin-bottom:12px}
+.quality-search-row label{font-size:14px;font-weight:750;color:#e2e8eb}
+.quality-search-row input{min-width:0;width:100%;min-height:48px;padding:8px 14px;border:1px solid #657d88;background:#0f1d2b;border-radius:9px;color:#f4fbf8;font:inherit}
+.quality-search-row input:focus{outline:2px solid #b0e78d;outline-offset:1px}
+#quality-daily-link{display:grid;place-items:center;min-height:48px;padding:8px 13px;text-align:center;border-radius:9px;background:#d6ef9d;color:#1b302e;font-size:13px;font-weight:850;word-break:keep-all}
+.quality-filter-tabs{display:flex;flex-wrap:wrap;gap:7px}
+.quality-filter-tabs button,.quality-page-nav button{min-height:42px;border:1px solid #506a77;border-radius:8px;background:#1b3446;color:#e2edf1;padding:8px 12px;font:700 13px/1.3 system-ui,sans-serif;cursor:pointer}
+.quality-filter-tabs button[aria-pressed=true]{background:#c9e99c;color:#19352e;border-color:#f0ffc2}
+.quality-filter-tabs button:focus-visible,.quality-page-nav button:focus-visible{outline:2px solid #cef69c;outline-offset:2px}
+#quality-filter-status{font-size:13px;color:#adcad0;margin:13px 0 0}
+.quality-card[hidden],.quality-collection[hidden],.quality-page-nav[hidden]{display:none!important}
+.quality-page-nav{display:flex;justify-content:center;align-items:center;gap:14px;margin:20px auto 12px}
+.quality-page-nav button:disabled{opacity:.45;cursor:default}
+#quality-page-label{font-size:14px;font-weight:750;color:#d6e8dc}
+@media(max-width:520px){.quality-filter{padding:11px}.quality-search-row{grid-template-columns:minmax(0,1fr) auto;gap:7px}.quality-search-row label{grid-column:1/-1}.quality-search-row input{font-size:13px;padding:7px 8px}#quality-daily-link{font-size:11px;padding:6px 8px;max-width:101px}.quality-filter-tabs{gap:5px}.quality-filter-tabs button{font-size:12px;padding:7px 8px;min-height:39px}}

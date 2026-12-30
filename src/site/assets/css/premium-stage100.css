@@ -39,3 +39,5 @@
 #missing-options .hundred-icon{min-height:43px}
 #missing-objects{background:#20333eb0}
 @media(max-width:450px){.hundred-grid{gap:4px}.hundred-panel{padding:10px}.hundred-button{padding:5px 7px}.duet-target strong{font-size:12px}.hundred-map{min-height:160px}}
+
+.garden-row{display:flex;flex-wrap:wrap;justify-content:center;gap:5px}.garden-row>.sprite{width:clamp(37px,12vw,67px);height:auto}.garden-slot>.sprite{width:88%;height:88%;object-fit:contain}.flower-choice{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:60px;font-size:11px;line-height:1.2;padding:5px}.flower-choice>.sprite{width:45px;height:45px;object-fit:contain}.flower-choice>span{word-break:keep-all}

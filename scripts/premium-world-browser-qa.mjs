@@ -1,3 +1,8 @@
+import {groupAIds,playGroupAOne} from './premium-stage100a-qa-helpers.mjs';
+import {groupBIds,playGroupBOne} from './premium-stage100b-qa-helpers.mjs';
+import {groupCIds,playGroupCOne} from './premium-stage100c-qa-helpers.mjs';
+import {groupDIds,playGroupDOne} from './premium-stage100d-qa-helpers.mjs';
+import {groupEIds,playGroupEOne} from './premium-stage100e-qa-helpers.mjs';
 import {stage50Ids,playStage50One} from './premium-stage50-qa-helpers.mjs';
 import {extraIds,playFourthOne} from './premium-fourth-qa-helpers.mjs';
 import assert from 'node:assert/strict';
@@ -6,7 +11,7 @@ import {createRequire} from 'node:module';
 const {chromium}=createRequire(import.meta.url)(process.env.QA_PLAYWRIGHT||'playwright-core');
 const base='http://127.0.0.1:4173',out='qa-worlds';await mkdir(out,{recursive:true});
 const browser=await chromium.launch({executablePath:'/usr/bin/google-chrome',headless:true,args:['--no-sandbox']});
-const first=['062','006','063','014','021','061'],next=['012','031','041','071','081','092'],third=['003','015','034','052','055','070','075','093'],ids=[...first,...next,...third,...extraIds,...stage50Ids],passed=[],failed=[];
+const first=['062','006','063','014','021','061'],next=['012','031','041','071','081','092'],third=['003','015','034','052','055','070','075','093'],allIds=[...first,...next,...third,...extraIds,...stage50Ids,...groupAIds,...groupBIds,...groupCIds,...groupDIds,...groupEIds],ids=process.env.QA_RANGE==='old'?allIds.slice(0,50):process.env.QA_RANGE==='new-abc'?allIds.slice(50,80):process.env.QA_RANGE==='new-de'?allIds.slice(80):process.env.QA_RANGE==='new'?allIds.slice(50):allIds,passed=[],failed=[];
 const widths=process.env.QA_WIDTHS?process.env.QA_WIDTHS.split(',').map(Number):[320,390,430,768,1366];
 for(const width of widths){
  const mobile=width<500,c=await browser.newContext({viewport:{width,height:mobile?844:900},deviceScaleFactor:1,isMobile:mobile,hasTouch:mobile,locale:'ko-KR',permissions:['clipboard-read','clipboard-write']});
@@ -44,6 +49,11 @@ for(const width of widths){
 
     else if(extraIds.includes(id))await playFourthOne(p,f,id,action,mobile);
     else if(stage50Ids.includes(id))await playStage50One(p,f,id,action,mobile);
+    else if(groupAIds.includes(id))await playGroupAOne(p,f,id,action,mobile);
+    else if(groupBIds.includes(id))await playGroupBOne(p,f,id,action,mobile);
+    else if(groupCIds.includes(id))await playGroupCOne(p,f,id,action,mobile);
+    else if(groupDIds.includes(id))await playGroupDOne(p,f,id,action,mobile);
+    else if(groupEIds.includes(id))await playGroupEOne(p,f,id,action,mobile);
     if(width===390)await p.screenshot({path:out+'/'+id+'-scene-'+start+'.jpg',type:'jpeg',quality:72,fullPage:true});
     await action(f.locator('#pause'));assert.equal(await scene.getAttribute('data-world-index'),String(start));await action(f.locator('#restart'));}
   }
