@@ -6,7 +6,7 @@ const base='http://127.0.0.1:4173',out='qa-browser';
 await mkdir(out,{recursive:true});
 const browser=await chromium.launch({executablePath:'/usr/bin/google-chrome',headless:true,args:['--no-sandbox']});
 const passes=[],failures=[];
-const ids=['062','006','063','014','021','061'];
+const ids=['061','062','006','063','014','021'];
 // Read-only visual observation. Capture coordinates already rendered by the
 // actual Canvas2D context. Never expose/mutate engine state, scores or clocks.
 function observeCanvas(){
@@ -77,14 +77,15 @@ async function run(id){
    }
   }
   async function setRange(id,value){
-   const input=frame.locator('#'+id);await input.focus();const initial=Number(await input.inputValue()),key=value>=initial?'ArrowRight':'ArrowLeft';for(let i=0;i<Math.abs(initial-value);i++)await page.keyboard.press(key);assert.equal(Number(await input.inputValue()),value);
+   const input=frame.locator('#'+id);await page.waitForFunction(id=>!document.querySelector('iframe').contentDocument.getElementById(id).disabled,id);await input.focus();for(let i=0;i<100;i++){const current=Number(await input.inputValue());if(current===value)break;await input.press(current<value?'ArrowRight':'ArrowLeft');}assert.equal(Number(await input.inputValue()),value);
   }
   async function aim(win){
    for(let i=0;i<7&&await state()==='playing';i++){
     const t=(await read())?.target;assert.ok(t,'observed target');
     let best={a:12,p:25,min:1e9};
     if(win)for(let a=12;a<=80;a++)for(let p=25;p<=100;p++){const r=a*Math.PI/180,v=p*4.4;let x=48,y=264,vx=Math.cos(r)*v,vy=-Math.sin(r)*v,m=999;for(let n=0;n<160;n++){vy+=245/60;x+=vx/60;y+=vy/60;m=Math.min(m,Math.hypot(x-t.x,y-t.y));if(y>340||x>500)break}if(m<best.min)best={a,p,min:m};}
-    await setRange('angle',best.a);await setRange('power',best.p);await click(frame.locator('#fire'));
+    console.log('aim',win?'goal':'miss',i+1,JSON.stringify({target:t,angle:best.a,power:best.p}));await setRange('angle',best.a);await setRange('power',best.p);await click(frame.locator('#fire'));
+    await wait(page,150); // give actual animation frame time to disable controls
     const end=Date.now()+6000;while(await state()==='playing'&&await frame.locator('#fire').isDisabled()&&Date.now()<end)await wait(page,50);
    }
   }
