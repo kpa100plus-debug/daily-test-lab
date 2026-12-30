@@ -25,6 +25,18 @@ async function copyAndReceiver(page,context,id,open,score=null){
  await dialog.locator('[data-dtl-share-copy]').click();await page.waitForFunction(x=>navigator.clipboard.readText().then(v=>v===x),payload);await dialog.locator('header button').click();
  const receiver=await context.newPage();await receiver.goto(link,{waitUntil:'networkidle'});assert.equal(await receiver.locator('iframe').getAttribute('data-game-id'),'game-'+id);assert.equal(await receiver.locator('iframe').getAttribute('data-edition'),'premium');if(score!==null)assert.ok((await receiver.locator('[data-dtl-challenge-text]').textContent()).includes(score.toLocaleString('ko')));await receiver.close();
 }
+// Actual hub and homepage count, and historical challenge URL preservation.
+for(const width of [390,1366]){
+ const c=await createContext(width),p=await c.newPage();try{
+  await p.goto(base+'/arcade/?lang=ko',{waitUntil:'networkidle'});assert.equal(await p.locator('.quality-card').count(),12);assert.equal(await p.locator('.quality-card[href="/arcade/game-001/"]').count(),0);assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));await p.screenshot({path:out+'/hub-'+width+'.jpg',quality:72,type:'jpeg',fullPage:true});
+  await p.goto(base+'/?lang=ko',{waitUntil:'networkidle'});assert.equal(await p.locator('#arcade-home-title strong').textContent(),'12');await p.screenshot({path:out+'/home-'+width+'.jpg',quality:72,type:'jpeg',fullPage:true});passed.push(width+' hub 12 + homepage');
+ }catch(e){failures.push('hub '+width+': '+e.stack)}finally{await c.close()}
+}
+{
+ const c=await createContext(1100),p=await c.newPage();for(const id of ['006','014','021','061','062','063',...ids])try{
+  await p.goto(base+'/arcade/game-'+id+'/?challenge=17&lang=ko',{waitUntil:'networkidle'});const f=p.locator('iframe.arcade-play');assert.equal(await f.getAttribute('data-edition'),'legacy');assert.ok((await f.getAttribute('src')).includes('/arcade/play/game-'+id+'.html'));assert.ok((await p.locator('[data-dtl-challenge-text]').textContent()).includes('17'));passed.push(id+' historical score link opens original edition');
+ }catch(e){failures.push(id+' legacy: '+e.stack)}await c.close();
+}
 for(const width of [320,390,430,1366]){
  const context=await createContext(width),click=clickFor(width<500);
  for(const id of ids){const page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(String(e)));

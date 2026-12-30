@@ -36,11 +36,15 @@ jobs:
           for i in {1..30}; do curl --fail --silent http://127.0.0.1:4173/ >/dev/null && break; sleep 1; done
           export QA_PLAYWRIGHT="$RUNNER_TEMP/dtl-browser/node_modules/playwright-core"
           node scripts/premium-next-browser-qa.mjs
+          node scripts/premium-browser-qa.mjs
+          node scripts/premium-browser-terminal-qa.mjs
       - name: Retain local fixture proof screenshots for one day
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: premium-next-browser-evidence
-          path: qa-next/
+          path: |
+            qa-next/
+            qa-browser/
           retention-days: 1
           if-no-files-found: ignore
