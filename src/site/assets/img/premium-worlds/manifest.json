@@ -1835,8 +1835,8 @@
     },
     {
       "name": "track-cup.webp",
-      "bytes": 26000,
-      "sha256": "4f638a5cebcd74e0155b89471aa67129f1b7c5597c472a57ec5182971da969b1",
+      "bytes": 24948,
+      "sha256": "acb0b2579b6c6ee5e3038cf85f5985276cc5fa87d1bcc39fa7307d30bdce0706",
       "width": 256,
       "height": 256,
       "alpha": true

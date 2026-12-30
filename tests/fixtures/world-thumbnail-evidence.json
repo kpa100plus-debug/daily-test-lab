@@ -1,5 +1,5 @@
 {
-  "method": "cropped actual 390px Chrome gameplay after real input, aspect preserved; no generated fake game UI",
+  "method": "Cropped actual hosted Chrome gameplay boards, aspect preserved; prior and new mobile captures after real input, Orchard Catch uses actual 1366px fruit/basket frame during failed first QA round. No generated fake game UI.",
   "items": [
     {
       "game": "game-062",
@@ -260,6 +260,136 @@
         794
       ],
       "imageSha256": "86c9f78f4725bebe0f5e81350114a3d2f262bb75a9061501a9059df09db377fe"
+    },
+    {
+      "game": "game-008",
+      "sourceArtifactRun": 52763120381,
+      "capture": "1366-008-fail.jpg",
+      "captureSha256": "674c49440e3635ac890d5af082f6b94ccc81980b3607b945c87531734e43d1f2",
+      "crop": [
+        301,
+        455,
+        1065,
+        902
+      ],
+      "imageSha256": "48a224355c49cd8cdc365b6efcbc49646184e36460f25c113673a0da149994d1"
+    },
+    {
+      "game": "game-013",
+      "sourceArtifactRun": 52763120381,
+      "capture": "390-013.jpg",
+      "captureSha256": "89bfd971430becbc0029d76822f6657ce512bc65034ba6784dc952faae560a22",
+      "crop": [
+        32,
+        306,
+        358,
+        632
+      ],
+      "imageSha256": "6109f2d731400231f3bba2881350dd560af2c5a8bd718b634a5bf472d08581cd"
+    },
+    {
+      "game": "game-024",
+      "sourceArtifactRun": 52763120381,
+      "capture": "390-024.jpg",
+      "captureSha256": "983e19293e2d01e76443b6578a7ee4aa1f6556f90d78f971b184b66a0e543b4c",
+      "crop": [
+        32,
+        306,
+        358,
+        632
+      ],
+      "imageSha256": "48b19b483b2d94c3c97c3914b4ce07110fd81bdaa9f8b945ca9663396ae755c5"
+    },
+    {
+      "game": "game-039",
+      "sourceArtifactRun": 52763120381,
+      "capture": "390-039.jpg",
+      "captureSha256": "baa30068114f92dfa38b6f5332fc23f37605a5a8d6f8766c94dea3ac186b8724",
+      "crop": [
+        32,
+        306,
+        358,
+        530
+      ],
+      "imageSha256": "f5fc5af322089d9b83d767443116e439531fdf4fbfd88bacde60f600c009d83c"
+    },
+    {
+      "game": "game-048",
+      "sourceArtifactRun": 52763120381,
+      "capture": "390-048.jpg",
+      "captureSha256": "c9afc8283395f2af3905182887dc877ccbbdf790d78efc898d16d3e09b7629c8",
+      "crop": [
+        32,
+        306,
+        358,
+        557
+      ],
+      "imageSha256": "df69adfcabc194e514de88c284510eec4bea678f151a8a0b2683e6e241ee1111"
+    },
+    {
+      "game": "game-053",
+      "sourceArtifactRun": 52763120381,
+      "capture": "390-053.jpg",
+      "captureSha256": "059c6fbbc2feac0d43f3ea79ce6b0978af8bbef4962a89244399568449bbb85b",
+      "crop": [
+        32,
+        306,
+        358,
+        635
+      ],
+      "imageSha256": "e3a4a4848641d2cf192578bce6ec70ebc4a0c47685b8c7a5482c7c53a6b47857"
+    },
+    {
+      "game": "game-065",
+      "sourceArtifactRun": 52763120381,
+      "capture": "390-065.jpg",
+      "captureSha256": "3ce06170e8688ccd0b9a3faaf75437e4dcdaa42f53724a12fc3db025620f35b4",
+      "crop": [
+        32,
+        306,
+        358,
+        526
+      ],
+      "imageSha256": "690a8464b3bdee298c59ea85ec0e614dd512661ad7eb1ec5ca4493b29ab1aed8"
+    },
+    {
+      "game": "game-076",
+      "sourceArtifactRun": 52763120381,
+      "capture": "390-076.jpg",
+      "captureSha256": "29bb11d1225fe1eaf3ea6dc7036b9b25d84ec064cb10ef4c6270cf69d2e17a96",
+      "crop": [
+        32,
+        306,
+        358,
+        509
+      ],
+      "imageSha256": "880c6f7aa44e239ee5fbc117be1f87efdf5bebe9f00b38e626b0ca4ee0aa36d5"
+    },
+    {
+      "game": "game-084",
+      "sourceArtifactRun": 52763120381,
+      "capture": "390-084.jpg",
+      "captureSha256": "1286b95e72bf58992b6e0793816b0252ed0f0d22018f1d9fc301173280d3221d",
+      "crop": [
+        32,
+        323,
+        358,
+        649
+      ],
+      "imageSha256": "f9f3062541e400c1a64e7e8de2b0ffb8c756e34dbec019aa569faabb67926f13"
+    },
+    {
+      "game": "game-098",
+      "sourceArtifactRun": 52763120381,
+      "capture": "390-098.jpg",
+      "captureSha256": "52aa5e619aa8fed197dc57fdbe15a08fdafea60902116a246b68c5fb01000582",
+      "crop": [
+        32,
+        306,
+        358,
+        696
+      ],
+      "imageSha256": "a7b25204ec5ad7625742fba6dd60cf49edd0f3fe9cb941e5b9f94195818188ca"
     }
   ]
 }
