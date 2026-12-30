@@ -1,11 +1,13 @@
 import {getCurrentLocale,getMessage} from './locale.js?v=i18n-20261226-8';
 import {shareOrCopy,shareStatusMessage} from './share-service.js?v=share-menu-20261228-2';
-import {readSharedChallenge,arcadeChallengeUrl,challengeLabels,buildArcadeShareText,arcadeFrameLocale,createArcadeResultShareHandler,explicitArcadeLocale} from './arcade-challenge.js?v=challenge-20261230-1';
-const recordKey='dtl100:completed:v1';
-function records(){try{const data=JSON.parse(localStorage.getItem(recordKey)||'{}');return data&&typeof data==='object'&&!Array.isArray(data)?data:{}}catch{return {}}}
-function saveRecord(id,score){try{const data=records();data[id]={score:Math.max(Number(data[id]?.score)||0,score),date:new Date().toISOString().slice(0,10)};localStorage.setItem(recordKey,JSON.stringify(data));return true}catch{return false}}
+import {readSharedChallenge,arcadeChallengeUrl,challengeLabels,buildArcadeShareText,arcadeFrameLocale,createArcadeResultShareHandler,explicitArcadeLocale} from './arcade-challenge.js?v=quality-20261230-2';
+const recordKey='dtl100:completed:v1',premiumRecordKey='dtl100:premium-completed:v1';
+function records(key=recordKey){try{const data=JSON.parse(localStorage.getItem(key)||'{}');return data&&typeof data==='object'&&!Array.isArray(data)?data:{}}catch{return {}}}
+function saveRecord(id,score,edition){try{const target=edition==='premium'?premiumRecordKey:recordKey;const data=records(target);data[id]={score:Math.max(Number(data[id]?.score)||0,score),date:new Date().toISOString().slice(0,10)};localStorage.setItem(target,JSON.stringify(data));return true}catch{return false}}
 function updateRecords(){const count=Object.keys(records()).filter(k=>/^game-(00[1-9]|0[1-9][0-9]|100)$/.test(k)).length;const elem=document.querySelector('#arcade-local-completions');if(elem)elem.textContent=String(count);const badge=document.querySelector('#arcade-local-badge');if(badge)badge.textContent=count>=50?'🌟 50종 탐험':count>=10?'★ 10종 탐험':count?'✦ 첫 게임 완료':'첫 도전 준비'}
 updateRecords();
+function updatePremiumRecords(){const n=Object.keys(records(premiumRecordKey)).filter(k=>['game-006','game-014','game-021','game-061','game-062','game-063'].includes(k)).length;const el=document.getElementById('premium-local-completions');if(el)el.textContent=n+' / 6';}
+updatePremiumRecords();
 const search=document.querySelector('#arcade-search');
 const collection=document.querySelector('#arcade-collection');
 let refreshCollection=()=>{};
@@ -63,14 +65,17 @@ if(search&&collection){
   if(hash&&tabs.some(t=>t.dataset.arcadeTab===hash[1]))active=hash[1];
   refreshCollection=render;render();
 }
-const localeRefresh=()=>{const lang=getCurrentLocale();for(const el of document.querySelectorAll('.arcade-locale-note'))el.hidden=lang==='ko';if(search){search.placeholder=lang==='ko'?'게임 이름 또는 장르':getMessage(lang,'arcadeSearch');refreshCollection();}const f=document.querySelector('.arcade-play');if(f){const url=new URL(f.src);const gameLang=arcadeFrameLocale(f.dataset.gameId,lang);if(url.searchParams.get('lang')!==gameLang){url.searchParams.set('lang',gameLang);f.src=url.href}}};
+const versionFrame=document.querySelector('.arcade-play');const query=new URLSearchParams(location.search);
+const legacyChallenge=versionFrame?.dataset.edition==='premium'&&readSharedChallenge(location.search)!==null&&!(query.getAll('edition').length===1&&query.get('edition')==='premium');
+if(legacyChallenge){versionFrame.dataset.edition='legacy';versionFrame.src='/arcade/play/'+versionFrame.dataset.gameId+'.html';}
+const localeRefresh=()=>{const lang=getCurrentLocale();for(const el of document.querySelectorAll('[data-premium-ko]'))el.textContent=lang==='ko'?el.dataset.premiumKo:el.dataset.premiumEn;if(legacyChallenge){const heading=document.querySelector('.quality-game-heading h1');const desc=document.querySelector('.quality-game-heading h1+p');if(heading)heading.textContent=lang==='ko'?versionFrame.dataset.legacyTitle:versionFrame.dataset.legacyTitleEn;if(desc)desc.textContent=lang==='ko'?versionFrame.dataset.legacyDescription:versionFrame.dataset.legacyDescriptionEn;}for(const el of document.querySelectorAll('.arcade-locale-note'))el.hidden=lang==='ko';if(search){search.placeholder=lang==='ko'?'게임 이름 또는 장르':getMessage(lang,'arcadeSearch');refreshCollection();}const f=document.querySelector('.arcade-play');if(f){const url=new URL(f.src);const gameLang=arcadeFrameLocale(f.dataset.gameId,lang);if(url.searchParams.get('lang')!==gameLang){url.searchParams.set('lang',gameLang);f.src=url.href}}};
 localeRefresh();new MutationObserver(localeRefresh).observe(document.documentElement,{attributes:true,attributeFilter:['data-locale','lang']});
 const frame=document.querySelector('.arcade-play');
-if(frame){let observer;frame.addEventListener('load',()=>{try{observer?.disconnect();const doc=frame.contentDocument;const apply=()=>{const nodes=[...doc.body.children].filter(el=>!['SCRIPT','STYLE'].includes(el.tagName));const bodyBottom=doc.body.getBoundingClientRect().bottom;const height=Math.ceil(Math.max(bodyBottom,...nodes.map(el=>el.getBoundingClientRect().bottom),400))+2;if(height<3000&&Math.abs(frame.clientHeight-height)>3)frame.style.height=height+'px'};observer=new ResizeObserver(apply);observer.observe(doc.body);apply()}catch{}});window.addEventListener('message',event=>{const d=event.data;if(event.origin!==location.origin||event.source!==frame.contentWindow||!d||d.type!=='dtl100-score'||d.id!==frame.dataset.gameId||d.completed!==true||typeof d.score!=='number'||!Number.isFinite(d.score)||d.score<0||d.score>1e9)return;const saved=saveRecord(d.id,d.score);const status=document.querySelector('#arcade-result-status');if(status)status.textContent=saved?'게임 완료 · 이 기기에 기록 저장':'게임 완료 · 기기 저장 불가';updateRecords()});}
+if(frame){let observer;frame.addEventListener('load',()=>{try{observer?.disconnect();const doc=frame.contentDocument;const apply=()=>{const nodes=[...doc.body.children].filter(el=>!['SCRIPT','STYLE'].includes(el.tagName));const bodyBottom=doc.body.getBoundingClientRect().bottom;const height=Math.ceil(Math.max(bodyBottom,...nodes.map(el=>el.getBoundingClientRect().bottom),400))+2;if(height<3000&&Math.abs(frame.clientHeight-height)>3)frame.style.height=height+'px'};observer=new ResizeObserver(apply);observer.observe(doc.body);apply()}catch{}});window.addEventListener('message',event=>{const d=event.data;if(event.origin!==location.origin||event.source!==frame.contentWindow||!d||d.type!=='dtl100-score'||d.id!==frame.dataset.gameId||d.completed!==true||typeof d.score!=='number'||!Number.isFinite(d.score)||d.score<0||d.score>1e9)return;if(frame.dataset.edition==='premium'&&d.edition!=='premium')return;const saved=saveRecord(d.id,d.score,frame.dataset.edition);const status=document.querySelector('#arcade-result-status');if(status)status.textContent=saved?'게임 완료 · 이 기기에 기록 저장':'게임 완료 · 기기 저장 불가';updateRecords();updatePremiumRecords()});}
 // Same-origin embedded score sharing opens the menu in this top-level page,
 // preserving sandbox restrictions and allowing user-clicked SNS links.
 if(frame)window.dtlOpenArcadeShare=createArcadeResultShareHandler({
- frameId:frame.dataset.gameId,currentUrl:()=>location.href,currentLocale:getCurrentLocale,shareOrCopy
+ frameId:frame.dataset.gameId,currentUrl:()=>location.href,currentLocale:getCurrentLocale,shareOrCopy,currentEdition:()=>frame.dataset.edition
 });
 // A challenge query is a friend's shared, self-reported score, not a verified
 // leaderboard or a local completion. Never write it to any score storage.

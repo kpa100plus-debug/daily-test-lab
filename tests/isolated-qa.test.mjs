@@ -42,7 +42,7 @@ test('isolated QA build ignores live settings, denies external connections and i
     htmlCount++;
     const html=await readFile(path.join(f.parentPath,f.name),'utf8');
     assert.match(html,/<meta name="robots" content="noindex,nofollow">/);
-    if(/arcade\/play$/.test(f.parentPath)) assert.match(html,/connect-src 'none'/);
+    if(/arcade\/(?:play|premium)$/.test(f.parentPath)) assert.match(html,/connect-src 'none'/);
     else assert.match(html,/connect-src 'self'/);
     assert.doesNotMatch(html,/<script[^>]+src="https?:\/\//i);
     assert.doesNotMatch(html,/ca-pub-123456789|G-TEST12345|testverification|intentionally_test_site_key/);

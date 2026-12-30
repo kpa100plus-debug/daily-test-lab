@@ -1,6 +1,7 @@
 import { access, readFile, readdir } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import {premiumIds} from './arcade-build.mjs';
 
 const scriptDirectory = path.dirname(fileURLToPath(import.meta.url));
 const projectRoot = path.resolve(scriptDirectory, '..');
@@ -847,7 +848,7 @@ const expectedIndexableRoutes = [
   ...publishedTests.map((test) => `/test/${test.slug}/`),
   ...publishedBalanceGames.map((game) => `/vote/${game.slug}/`),
   ...publishedMiniGames.map((game) => `/game/${game.slug}/`),
-  ...(availableArcadeGames.length?['/arcade/',...availableArcadeGames.map(g=>`/arcade/${g.id}/`)]:[])
+  ...(availableArcadeGames.length?['/arcade/',...availableArcadeGames.filter(g=>premiumIds.has(g.id)).map(g=>`/arcade/${g.id}/`)]:[])
 ];
 
 function routeToHtmlPath(route) {
@@ -1011,10 +1012,10 @@ const monetizableRoutes = [
   ...publishedTests.map((test) => `/test/${test.slug}/`),
   ...publishedBalanceGames.map((game) => `/vote/${game.slug}/`),
   ...publishedMiniGames.map((game) => `/game/${game.slug}/`),
-  ...(availableArcadeGames.length?['/arcade/',...availableArcadeGames.map(g=>`/arcade/${g.id}/`)]:[])
+  ...(availableArcadeGames.length?['/arcade/',...availableArcadeGames.filter(g=>premiumIds.has(g.id)).map(g=>`/arcade/${g.id}/`)]:[])
 ];
 const nonMonetizableRoutes = ['/about/', '/legal/privacy/', '/legal/terms/', '/legal/ads/', '/contact/',
-  ...publishedTests.map((test) => `/test/${test.slug}/result/`)];
+  ...publishedTests.map((test) => `/test/${test.slug}/result/`),...availableArcadeGames.filter(g=>!premiumIds.has(g.id)).map(g=>`/arcade/${g.id}/`)];
 
 for (const route of [...monetizableRoutes, ...nonMonetizableRoutes]) {
   const html = await readFile(path.join(outputDirectory, routeToHtmlPath(route)), 'utf8');

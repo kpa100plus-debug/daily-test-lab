@@ -12,6 +12,7 @@ export function arcadeChallengeUrl(gameId, currentUrl) {
   const current = new URL(currentUrl);
   const result = new URL('/arcade/' + gameId + '/', current.origin);
   const score = readSharedChallenge(current.search);
+  if(current.searchParams.getAll('edition').length===1&&current.searchParams.get('edition')==='premium')result.searchParams.set('edition','premium');
   if (score !== null) result.searchParams.set('challenge', String(score));
   if (gameId === 'game-061') {
     const language = explicitArcadeLocale(current.search);
@@ -96,11 +97,12 @@ export function explicitArcadeLocale(search) {
 // Same-origin result bridge handler: reconstruct the public wrapper path from
 // its frame ID; never forward embedded path, tracking, fragments or arbitrary
 // URL values. Dependencies are supplied by the actual outer page.
-export function createArcadeResultShareHandler({frameId,currentUrl,currentLocale,shareOrCopy}) {
+export function createArcadeResultShareHandler({frameId,currentUrl,currentLocale,shareOrCopy,currentEdition}) {
  return (data,gameId)=>{
   if(gameId!==frameId||!/^game-(00[1-9]|0[1-9][0-9]|100)$/.test(gameId))return Promise.resolve({ok:false,method:'failed'});
   const current=new URL(currentUrl());
   const url=new URL('/arcade/'+gameId+'/',current.origin);
+  if(currentEdition?.()==='premium')url.searchParams.set('edition','premium');
   if(Number.isSafeInteger(data?.challenge)&&data.challenge>=0&&data.challenge<=1e9)url.searchParams.set('challenge',String(data.challenge));
   const payload={title:String(data?.title||'DAILY TEST LAB').slice(0,200),text:String(data?.text||'').slice(0,1000),url:url.href};
   if(gameId!=='game-061')return shareOrCopy(payload);

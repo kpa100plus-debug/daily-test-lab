@@ -1,6 +1,6 @@
 import {manualShareLabels} from './share-transport.js?v=share-menu-20261228-2';
 import {showShareMenu,shareMenuLabels} from './share-menu.js?v=share-menu-20261228-2';
-import {normalizeArcadeLocale,arcadeFrameLocale,buildArcadeResultShareText} from './arcade-challenge.js?v=challenge-20261230-1';
+import {normalizeArcadeLocale,arcadeFrameLocale,buildArcadeResultShareText} from './arcade-challenge.js?v=quality-20261230-2';
 const failures={ko:'공유하지 못했어요. 다시 시도해 주세요.',en:'Sharing failed. Please try again.',ja:'共有できませんでした。もう一度お試しください。','zh-CN':'分享失败，请重试。','zh-TW':'分享失敗，請重試。',es:'No se pudo compartir. Inténtalo de nuevo.',fr:'Le partage a échoué. Réessayez.',de:'Teilen fehlgeschlagen. Bitte erneut versuchen.',pt:'Falha ao compartilhar. Tente novamente.',id:'Gagal berbagi. Coba lagi.',th:'แชร์ไม่สำเร็จ โปรดลองอีกครั้ง',vi:'Chia sẻ thất bại. Vui lòng thử lại.',hi:'शेयर नहीं हो पाया। फिर कोशिश करें।',ar:'تعذرت المشاركة. حاول مرة أخرى.',ru:'Не удалось поделиться. Попробуйте снова.'};
 // No global locale initialization, analytics, fetch or external network.
 // Only wrapper links are shared, not embedded noindex URLs.
@@ -9,6 +9,7 @@ window.dtlArcadeShare=async(data,gameId,feedback,score)=>{
  const locale=arcadeFrameLocale(gameId,params.get('lang')||document.documentElement.lang||navigator.language||'ko');
  if(!/^game-(00[1-9]|0[1-9][0-9]|100)$/.test(gameId)||!['https:','http:'].includes(location.protocol)){feedback(failures[locale],'failure');return {ok:false,method:'failed'};}
  const url=new URL('/arcade/'+gameId+'/',location.origin);
+ if(location.pathname.includes('/arcade/premium/'))url.searchParams.set('edition','premium');
  let routeLocale=normalizeArcadeLocale(params.get('lang')||locale);
  try {if(parent!==window&&parent.location.origin===location.origin)routeLocale=new URL(parent.location.href).searchParams.get('lang')||parent.document.documentElement.dataset.locale||locale;}catch{}
  routeLocale=normalizeArcadeLocale(routeLocale);

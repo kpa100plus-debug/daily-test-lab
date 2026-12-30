@@ -785,8 +785,8 @@ for (const game of miniGames.filter((item) => item.status === 'published')) {
 
 const arcadeRoutes = await writeArcade({
   outputDirectory,...arcade,
-  seoFor: (route,title,description,game) => createSeoHead({
-    route,title,description,integrations:true,ads:true,
+  seoFor: (route,title,description,game,premium=true) => createSeoHead({
+    route,title,description,indexable:premium,integrations:premium,ads:premium,
     schemas:[publisherSchema,websiteSchema,
       createPageSchema({type:game?'WebPage':'CollectionPage',route,title,description}),
       createBreadcrumbSchema([{name:'홈',route:'/'},{name:'게임 아케이드',route:'/arcade/'},...(game?[{name:game.title,route}]:[])]),
@@ -813,12 +813,12 @@ for (const entry of htmlEntries) {
   const htmlPath = path.join(entry.parentPath, entry.name);
   const html = await readFile(htmlPath, 'utf8');
   const relative = path.relative(outputDirectory, htmlPath).replaceAll(path.sep,'/');
-  const embeddedGame = /^arcade\/play\/game-\d{3}\.html$/.test(relative);
+  const embeddedGame = /^arcade\/(?:play|premium)\/game-\d{3}\.html$/.test(relative);
   const normalizedGame = embeddedGame && !/<head\b/i.test(html) ? html.replace(/(<html\b[^>]*>)/i,'$1<head>').replace(/(<body\b[^>]*>)/i,'</head>$1') : html;
   let securedHtml = ensureSecurityMeta(embeddedGame ? normalizedGame : injectGlobalEnhancements(injectAdPlacements(html)));
   if(embeddedGame){
     const gameCsp = "default-src 'self'; script-src 'self' 'unsafe-inline'; connect-src 'none'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'";
-    securedHtml=securedHtml.replace(/arcade-share-bridge\.js\?v=[^"\s]+/g,"arcade-share-bridge.js?v=share-score-20261230-1").replace(/\s*<meta\s+name="robots"[^>]*>/gi,'').replace(/\s*<meta\s+http-equiv="Content-Security-Policy"[^>]*>/gi,'').replace(/<head\b[^>]*>/i, '$&<meta name="robots" content="noindex,nofollow"><meta http-equiv="Content-Security-Policy" content="'+gameCsp+'">').replace('</head>', '<style>html,body,main{min-height:0!important;}html,body{height:auto!important;}</style></head>');
+    securedHtml=securedHtml.replace(/arcade-share-bridge\.js\?v=[^"\s]+/g,"arcade-share-bridge.js?v=quality-20261230-2").replace(/\s*<meta\s+name="robots"[^>]*>/gi,'').replace(/\s*<meta\s+http-equiv="Content-Security-Policy"[^>]*>/gi,'').replace(/<head\b[^>]*>/i, '$&<meta name="robots" content="noindex,nofollow"><meta http-equiv="Content-Security-Policy" content="'+gameCsp+'">').replace('</head>', '<style>html,body,main{min-height:0!important;}html,body{height:auto!important;}</style></head>');
   }
   if (isolatedQa) securedHtml = securedHtml.replace(/\s*<meta\s+name="robots"[^>]*>/gi, '').replace('</head>', '    <meta name="robots" content="noindex,nofollow">\n  </head>');
   if (securedHtml !== html) await writeFile(htmlPath, securedHtml, 'utf8');
@@ -832,7 +832,7 @@ const indexableRoutes = [
   ...arcadeRoutes
 ];
 const sitemapEntries = (isolatedQa ? [] : indexableRoutes)
-  .map((route) => `  <url><loc>${escapeXml(toPublicUrl(route))}</loc><lastmod>${/^\/(test|vote|game)\/[^/]+\/$/.test(route) || route === '/' ? editorialDate : route.startsWith('/arcade/')?'2026-12-28':releaseDate}</lastmod></url>`)
+  .map((route) => `  <url><loc>${escapeXml(toPublicUrl(route))}</loc><lastmod>${/^\/(test|vote|game)\/[^/]+\/$/.test(route) || route === '/' ? editorialDate : route.startsWith('/arcade/')?'2026-12-30':releaseDate}</lastmod></url>`)
   .join('\n');
 await writeFile(
   path.join(outputDirectory, 'sitemap.xml'),

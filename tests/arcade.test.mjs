@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile, readdir } from 'node:fs/promises';
 import { arcadeMessages } from '../src/site/assets/js/arcade-locale.js';
+import {premiumIds} from '../scripts/arcade-build.mjs';
 const categories=JSON.parse(await readFile('src/content/arcade.json','utf8'));
 const games=categories.flatMap(c=>c.games);
 test('exact approved game inventory, complete unique titles and bilingual catalog',async()=>{
@@ -28,24 +29,25 @@ test('SEO pages exactly match approved game routes and embedded games cannot con
  };
  const hub=await readFile(base+'arcade/index.html','utf8');
  verifyWrapperAds(hub);
- assert.equal((hub.match(/class="arcade-card"/g)||[]).length,100);
- assert.match(hub,/100/);
+ assert.equal((hub.match(/class="quality-card"/g)||[]).length,6);
+ assert(!hub.includes('/arcade/game-001/'));
  const sitemap=await readFile(base+'sitemap.xml','utf8');
  const routes=[...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
  const arcadeRoutes=routes.filter(r=>r.includes('/arcade/'));
- assert.equal(arcadeRoutes.length,101); assert.equal(new Set(arcadeRoutes).size,101);
+ assert.equal(arcadeRoutes.length,7); assert.equal(new Set(arcadeRoutes).size,7);
  assert.ok(arcadeRoutes.every(r=>!r.includes('/play/')));
  for(const g of games){
   const outer=await readFile(base+'arcade/'+g.id+'/index.html','utf8');
   const inner=await readFile(base+'arcade/play/'+g.id+'.html','utf8');
-  assert.ok(outer.includes('/arcade/'+g.id+'/'));assert.ok(outer.includes('/arcade/play/'+g.id+'.html'));
-  assert.match(outer,/<meta name="robots" content="index,follow,/);
+  if(premiumIds.has(g.id))assert.ok(outer.includes('/arcade/'+g.id+'/'));else assert.ok(outer.includes('data-arcade-route="'+g.id+'"'));assert.ok(outer.includes('/arcade/play/'+g.id+'.html'));
+  if(premiumIds.has(g.id)) assert.match(outer,/<meta name="robots" content="index,follow,/);
+  else assert.match(outer,/<meta name="robots" content="noindex,nofollow"/);
   assert.match(inner,/<meta name="robots" content="noindex,nofollow">/);
   assert.match(inner,/connect-src 'none'/);
   assert.doesNotMatch(inner,/<script[^>]+src="https?:\/\//i);
   assert.doesNotMatch(inner,/\b(?:fetch|XMLHttpRequest|WebSocket|EventSource)\s*\(/);
   assert.ok(inner.includes('dtl100:')&&inner.includes('postMessage'));
-  verifyWrapperAds(outer);
+  if(premiumIds.has(g.id))verifyWrapperAds(outer);else assert.doesNotMatch(outer,/google-adsense-account|adsbygoogle|googletagmanager|gtag\(/);
   assert.doesNotMatch(inner,/google-adsense-account|adsbygoogle|googletagmanager|gtag\(/);
  }
 });

@@ -499,6 +499,8 @@ function applyDictionaryToDocument(locale, dictionary) {
     }
   });
 
+  // New quality cards are deliberately Korean/English until complete game translations exist.
+  for(const el of document.querySelectorAll('[data-premium-ko]')) el.textContent=locale==='ko'?el.dataset.premiumKo:el.dataset.premiumEn;
   const localizedTitle = translatePhraseWithDictionary(originalDocumentTitle, locale, dictionary);
   document.title = localizedTitle;
   const description = document.querySelector('meta[name="description"]');
