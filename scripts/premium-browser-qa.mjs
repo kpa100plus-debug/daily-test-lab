@@ -26,7 +26,7 @@ for(const width of [320,390,430,1366]){
    await status('ready');
    assert.equal(await page.locator('iframe.arcade-play').getAttribute('data-edition'),'premium');
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'parent overflows');
-   assert.ok(await game.evaluate(el=>el.ownerDocument.documentElement.scrollWidth<=el.ownerDocument.defaultView.innerWidth+1),'game overflows');
+   const layout=await game.evaluate(el=>{const d=el.ownerDocument,w=d.defaultView.innerWidth;return {width:w,scroll:d.documentElement.scrollWidth,overflow:[...d.querySelectorAll('main *')].map(n=>({tag:n.tagName,id:n.id,class:String(n.className).slice(0,80),right:Math.round(n.getBoundingClientRect().right),width:Math.round(n.getBoundingClientRect().width),scroll:n.scrollWidth,client:n.clientWidth})).filter(n=>n.right>w+1||n.scroll>n.client+4).slice(0,25)}});assert.ok(layout.scroll<=layout.width+1,'game overflows '+JSON.stringify(layout));
    if(await frame.locator('#sound').getAttribute('aria-pressed')==='true')await click(frame.locator('#sound'));
    assert.equal(await frame.locator('#sound').getAttribute('aria-pressed'),'false');
    await click(frame.locator('#start'));await status('playing');
@@ -75,7 +75,17 @@ for(const width of [320,390,430,1366]){
     passed.push('real memory win, clipboard, versioned share receiver');
    }
    await click(page.locator('#arcade-share'));const menu=page.locator('dialog[data-dtl-share-menu]');await menu.waitFor({state:'visible'});
-   assert.ok((await menu.locator('textarea').inputValue()).includes('/arcade/game-'+id+'/'));
+   const outbound=await menu.locator('textarea').inputValue(),directUrl=outbound.match(/http:\/\/[^\s]+$/)[0];
+   assert.equal(new URL(directUrl).pathname,'/arcade/game-'+id+'/');
+   if(width===1366){
+    await menu.locator('[data-dtl-share-copy]').click();
+    await page.waitForFunction(text=>navigator.clipboard.readText().then(v=>v===text),outbound);
+    const receiver=await context.newPage();await receiver.goto(directUrl,{waitUntil:'networkidle'});
+    assert.equal(await receiver.locator('iframe').getAttribute('data-game-id'),'game-'+id);
+    assert.equal(await receiver.locator('iframe').getAttribute('data-edition'),'premium');
+    await receiver.frameLocator('iframe').locator('#start').waitFor({state:'visible'});await receiver.close();
+    passed.push(id+' actual link clipboard and receiver');
+   }
    await click(menu.locator('header button'));
    assert.deepEqual(errors,[]);
    passed.push(test+' gameplay, resize, restart, daily and sharing');

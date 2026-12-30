@@ -5,3 +5,7 @@
 /* The progress element has an intrinsic 160px minimum in Chrome. At 320px
    the runner's four-digit goal must not expand the iframe beyond its width. */
 main{grid-template-columns:minmax(0,1fr)}.premium-heading>div,.goal-line progress{min-width:0}.goal-line progress{width:0;flex:1 1 0}.goal-line strong{white-space:nowrap}.game-canvas,.controls,.actions,.hud{min-width:0}
+/* The runner is the only game with a four-digit distance readout in its HUD.
+   Keep numeric values inside their own cell even on the narrowest iframe. */
+.hud strong{max-width:100%;overflow-wrap:anywhere}.hud>div:last-child strong{font-size:clamp(13px,4vw,23px);letter-spacing:-.035em}
+@media(max-width:350px){.premium-heading{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start}.premium-heading h1,.premium-heading p{overflow-wrap:anywhere}.hud{gap:4px}.hud strong{font-size:clamp(15px,4.7vw,18px)}.hud>div:last-child strong{font-size:13px}}
