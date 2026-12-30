@@ -6,7 +6,7 @@ function records(key=recordKey){try{const data=JSON.parse(localStorage.getItem(k
 function saveRecord(id,score,edition){try{const target=edition==='premium'?premiumRecordKey:recordKey;const data=records(target);data[id]={score:Math.max(Number(data[id]?.score)||0,score),date:new Date().toISOString().slice(0,10)};localStorage.setItem(target,JSON.stringify(data));return true}catch{return false}}
 function updateRecords(){const count=Object.keys(records()).filter(k=>/^game-(00[1-9]|0[1-9][0-9]|100)$/.test(k)).length;const elem=document.querySelector('#arcade-local-completions');if(elem)elem.textContent=String(count);const badge=document.querySelector('#arcade-local-badge');if(badge)badge.textContent=count>=50?'🌟 50종 탐험':count>=10?'★ 10종 탐험':count?'✦ 첫 게임 완료':'첫 도전 준비'}
 updateRecords();
-function updatePremiumRecords(){const n=Object.keys(records(premiumRecordKey)).filter(k=>['game-006','game-014','game-021','game-061','game-062','game-063','game-012','game-031','game-041','game-071','game-081','game-092'].includes(k)).length;const el=document.getElementById('premium-local-completions');if(el)el.textContent=n+' / 12';}
+function updatePremiumRecords(){const n=Object.keys(records(premiumRecordKey)).filter(k=>['game-006','game-014','game-021','game-061','game-062','game-063','game-012','game-031','game-041','game-071','game-081','game-092','game-003','game-015','game-034','game-052','game-055','game-070','game-075','game-093'].includes(k)).length;const el=document.getElementById('premium-local-completions');if(el)el.textContent=n+' / 20';}
 updatePremiumRecords();
 const search=document.querySelector('#arcade-search');
 const collection=document.querySelector('#arcade-collection');

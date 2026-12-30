@@ -10,8 +10,8 @@ await mkdir(out,{recursive:true});
 const browser=await chromium.launch({executablePath,headless:true,args:['--no-sandbox']});
 const passed=[],failures=[];
 const ids=['062','006','063','014','021','061'];
-for(const width of [320,390,430,1366]){
- const mobile=width<500,context=await browser.newContext({viewport:{width,height:mobile?844:900},deviceScaleFactor:1,isMobile:mobile,hasTouch:mobile,locale:'ko-KR',permissions:['clipboard-read','clipboard-write']});
+for(const width of [320,390,430,768,1366]){
+ const mobile=width<=768,context=await browser.newContext({viewport:{width,height:mobile?844:900},deviceScaleFactor:1,isMobile:mobile,hasTouch:mobile,locale:'ko-KR',permissions:['clipboard-read','clipboard-write']});
  await context.route('**/*',route=>route.request().url().startsWith(base+'/')?route.continue():route.abort());
  for(const id of ids){
   const page=await context.newPage(), errors=[];page.on('pageerror',error=>errors.push(String(error)));

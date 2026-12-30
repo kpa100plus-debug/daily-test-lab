@@ -4,7 +4,7 @@ const {chromium}=createRequire(import.meta.url)(process.env.QA_PLAYWRIGHT||'play
 const base='http://127.0.0.1:4173',out='qa-next';await mkdir(out,{recursive:true});
 const browser=await chromium.launch({executablePath:'/usr/bin/google-chrome',headless:true,args:['--no-sandbox']});
 const ids=Object.keys(IDS).map(x=>x.slice(-3)),passed=[],failures=[];
-const createContext=async width=>{const mobile=width<500,c=await browser.newContext({viewport:{width,height:mobile?844:900},deviceScaleFactor:1,isMobile:mobile,hasTouch:mobile,locale:'ko-KR',permissions:['clipboard-read','clipboard-write']});await c.route('**/*',r=>r.request().url().startsWith(base+'/')?r.continue():r.abort());return c;};
+const createContext=async width=>{const mobile=width<=768,c=await browser.newContext({viewport:{width,height:mobile?844:900},deviceScaleFactor:1,isMobile:mobile,hasTouch:mobile,locale:'ko-KR',permissions:['clipboard-read','clipboard-write']});await c.route('**/*',r=>r.request().url().startsWith(base+'/')?r.continue():r.abort());return c;};
 const route=id=>base+'/arcade/game-'+id+'/?lang=ko';
 async function ready(page,id){await page.goto(route(id),{waitUntil:'networkidle'});const f=page.frameLocator('iframe.arcade-play');await f.locator('#start').waitFor({state:'visible'});return f;}
 async function layout(page,f){const outer=await page.evaluate(()=>({w:innerWidth,s:document.documentElement.scrollWidth}));assert.ok(outer.s<=outer.w+1,JSON.stringify(outer));const inner=await f.locator('#game').evaluate(el=>{const d=el.ownerDocument,w=d.defaultView.innerWidth;return {w,s:d.documentElement.scrollWidth,overflow:[...d.querySelectorAll('main *')].filter(n=>n.getBoundingClientRect().right>w+1).slice(0,15).map(n=>({id:n.id,tag:n.tagName,class:String(n.className),right:n.getBoundingClientRect().right}))}});assert.ok(inner.s<=inner.w+1,JSON.stringify(inner));}
@@ -28,17 +28,17 @@ async function copyAndReceiver(page,context,id,open,score=null){
 // Actual hub and homepage count, and historical challenge URL preservation.
 for(const width of [390,1366]){
  const c=await createContext(width),p=await c.newPage();try{
-  await p.goto(base+'/arcade/?lang=ko',{waitUntil:'networkidle'});assert.equal(await p.locator('.quality-card').count(),12);assert.equal(await p.locator('.quality-card[href="/arcade/game-001/"]').count(),0);assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));await p.screenshot({path:out+'/hub-'+width+'.jpg',quality:72,type:'jpeg',fullPage:true});
-  await p.goto(base+'/?lang=ko',{waitUntil:'networkidle'});assert.equal(await p.locator('#arcade-home-title strong').textContent(),'12');await p.screenshot({path:out+'/home-'+width+'.jpg',quality:72,type:'jpeg',fullPage:true});passed.push(width+' hub 12 + homepage');
+  await p.goto(base+'/arcade/?lang=ko',{waitUntil:'networkidle'});assert.equal(await p.locator('.quality-card').count(),20);assert.equal(await p.locator('.quality-card[href="/arcade/game-001/"]').count(),0);assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));await p.screenshot({path:out+'/hub-'+width+'.jpg',quality:72,type:'jpeg',fullPage:true});
+  await p.goto(base+'/?lang=ko',{waitUntil:'networkidle'});assert.equal(await p.locator('#arcade-home-title strong').textContent(),'20');await p.screenshot({path:out+'/home-'+width+'.jpg',quality:72,type:'jpeg',fullPage:true});passed.push(width+' hub 20 + homepage');
  }catch(e){failures.push('hub '+width+': '+e.stack)}finally{await c.close()}
 }
 {
- const c=await createContext(1100),p=await c.newPage();for(const id of ['006','014','021','061','062','063',...ids])try{
+ const c=await createContext(1100),p=await c.newPage();for(const id of ['006','014','021','061','062','063',...ids,'003','015','034','052','055','070','075','093'])try{
   await p.goto(base+'/arcade/game-'+id+'/?challenge=17&lang=ko',{waitUntil:'networkidle'});const f=p.locator('iframe.arcade-play');assert.equal(await f.getAttribute('data-edition'),'legacy');assert.ok((await f.getAttribute('src')).includes('/arcade/play/game-'+id+'.html'));assert.ok((await p.locator('[data-dtl-challenge-text]').textContent()).includes('17'));passed.push(id+' historical score link opens original edition');
  }catch(e){failures.push(id+' legacy: '+e.stack)}await c.close();
 }
-for(const width of [320,390,430,1366]){
- const context=await createContext(width),click=clickFor(width<500);
+for(const width of [320,390,430,768,1366]){
+ const context=await createContext(width),click=clickFor(width<=768);
  for(const id of ids){const page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(String(e)));
  try{let f=await ready(page,id);await layout(page,f);assert.equal(await page.locator('iframe').getAttribute('data-edition'),'premium');if(await f.locator('#sound').getAttribute('aria-pressed')==='true')await click(f.locator('#sound'));assert.equal(await f.locator('#sound').getAttribute('aria-pressed'),'false');
  await click(f.locator('#start'));assert.equal(await status(f),'playing');await playOne(page,f,id,click);await layout(page,f);await page.screenshot({path:out+'/'+width+'-'+id+'.jpg',type:'jpeg',quality:68,fullPage:true});await click(f.locator('#pause'));assert.equal(await f.locator('#game').getAttribute('data-motion'),'idle');await click(f.locator('#pause'));await click(f.locator('#restart'));assert.equal(await status(f),'ready');assert.equal(await f.locator('#score').textContent(),'0');await click(f.locator('#daily'));assert.equal(await f.locator('#daily').getAttribute('aria-pressed'),'true');
