@@ -1,3 +1,4 @@
+import {stage50Ids,playStage50One} from './premium-stage50-qa-helpers.mjs';
 import {extraIds,playFourthOne} from './premium-fourth-qa-helpers.mjs';
 import assert from 'node:assert/strict';
 import {mkdir,writeFile} from 'node:fs/promises';
@@ -5,8 +6,9 @@ import {createRequire} from 'node:module';
 const {chromium}=createRequire(import.meta.url)(process.env.QA_PLAYWRIGHT||'playwright-core');
 const base='http://127.0.0.1:4173',out='qa-worlds';await mkdir(out,{recursive:true});
 const browser=await chromium.launch({executablePath:'/usr/bin/google-chrome',headless:true,args:['--no-sandbox']});
-const first=['062','006','063','014','021','061'],next=['012','031','041','071','081','092'],third=['003','015','034','052','055','070','075','093'],ids=[...first,...next,...third,...extraIds],passed=[],failed=[];
-for(const width of [320,390,430,768,1366]){
+const first=['062','006','063','014','021','061'],next=['012','031','041','071','081','092'],third=['003','015','034','052','055','070','075','093'],ids=[...first,...next,...third,...extraIds,...stage50Ids],passed=[],failed=[];
+const widths=process.env.QA_WIDTHS?process.env.QA_WIDTHS.split(',').map(Number):[320,390,430,768,1366];
+for(const width of widths){
  const mobile=width<500,c=await browser.newContext({viewport:{width,height:mobile?844:900},deviceScaleFactor:1,isMobile:mobile,hasTouch:mobile,locale:'ko-KR',permissions:['clipboard-read','clipboard-write']});
  await c.route('**/*',r=>r.request().url().startsWith(base+'/')?r.continue():r.abort());
  for(const id of ids){const p=await c.newPage(),errors=[],assetErrors=[];p.setDefaultTimeout(10000);p.on('pageerror',e=>errors.push(String(e)));p.on('response',r=>{if(r.url().includes('/premium-worlds/')&&r.status()!==200)assetErrors.push(r.url()+':'+r.status())});
@@ -41,6 +43,7 @@ for(const width of [320,390,430,768,1366]){
     else if(id==='093'){await action(f.locator('.color[data-color="1"]'));await action(f.locator('[data-pixel="0"]'));assert.equal(await f.locator('[data-pixel="0"]').getAttribute('data-value'),'1');assert.equal(await f.locator('[data-pixel="0"]').textContent(),'●');}
 
     else if(extraIds.includes(id))await playFourthOne(p,f,id,action,mobile);
+    else if(stage50Ids.includes(id))await playStage50One(p,f,id,action,mobile);
     if(width===390)await p.screenshot({path:out+'/'+id+'-scene-'+start+'.jpg',type:'jpeg',quality:72,fullPage:true});
     await action(f.locator('#pause'));assert.equal(await scene.getAttribute('data-world-index'),String(start));await action(f.locator('#restart'));}
   }
