@@ -1,5 +1,5 @@
 {
-  "method": "Cropped actual hosted Chrome gameplay boards, aspect preserved; prior and new mobile captures after real input, Orchard Catch uses actual 1366px fruit/basket frame during failed first QA round. No generated fake game UI. Stage50 uses real Chrome mobile gameplay crops and four desktop terminal boards after successful play.",
+  "method": "Cropped actual hosted Chrome gameplay boards, aspect preserved; prior and new mobile captures after real input, Orchard Catch uses actual 1366px fruit/basket frame during failed first QA round. No generated fake game UI. Stage50 uses real Chrome mobile gameplay crops and four desktop terminal boards after successful play. Stage100 remaining50 use actual hosted Chrome 390px gameplay after visible real input, aspect-preserved crops. All earlier50 provenance is unchanged. Selected stage100 terminal captures show completed cargo, digit recall, garden and visual-beat gameplay.",
   "items": [
     {
       "game": "game-062",
@@ -650,6 +650,656 @@
         665
       ],
       "imageSha256": "4ce111c1ecfe894170e9add950a6288e3eba2e635b836655cad2057ad717f817"
+    },
+    {
+      "game": "game-004",
+      "sourceArtifactRun": 52796390900,
+      "capture": "390-004.jpg",
+      "captureSha256": "2ca373dbebd502afa4e608db8620a2464c2194a02effad9fe56539f59cdae99f",
+      "crop": [
+        32,
+        306,
+        358,
+        487
+      ],
+      "imageSha256": "46c6ce07003c95f3616acc5bba01bf3ab9f3d265e8dc6e9587410bef08b56a40"
+    },
+    {
+      "game": "game-007",
+      "sourceArtifactRun": 52796390900,
+      "capture": "terminal-007-won.jpg",
+      "captureSha256": "2ba9c5378cebae8819b87c6c420ff8d2dad80c04d11603928c59c03d121014f7",
+      "crop": [
+        168,
+        454,
+        932,
+        905
+      ],
+      "imageSha256": "723a3d647a638978e143fe2bcb32819eddf087d76df9f70d2c1703df28439d53"
+    },
+    {
+      "game": "game-009",
+      "sourceArtifactRun": 52796390900,
+      "capture": "390-009.jpg",
+      "captureSha256": "9eb4a24b849c5c9bd93283dc290e84b797fc025cee971198bcdd536550fba734",
+      "crop": [
+        32,
+        323,
+        358,
+        550
+      ],
+      "imageSha256": "9076729fc6ee01c81e7e6a927876af997ffeedea8edb9c5c8781ac1a627253b6"
+    },
+    {
+      "game": "game-010",
+      "sourceArtifactRun": 52796390900,
+      "capture": "390-010.jpg",
+      "captureSha256": "6bdd9a33a531e75f6bf2e5239bd1cd19d84474ec8be788ce1bf73ae06af3bffc",
+      "crop": [
+        32,
+        306,
+        358,
+        558
+      ],
+      "imageSha256": "a65c1d0223e0a2f8d09e8fc54187ac9b34b51dbe9074280bdf730a9b92d9bd22"
+    },
+    {
+      "game": "game-016",
+      "sourceArtifactRun": 52796390900,
+      "capture": "390-016.jpg",
+      "captureSha256": "98a55937e8f9036d43eb348497f81ff79cd8420ee4c3c04b247431891e7e8242",
+      "crop": [
+        32,
+        306,
+        358,
+        661
+      ],
+      "imageSha256": "f6598f40385613500f2cfb5325d20370090876cfc8e9084d303d53bd09cdc469"
+    },
+    {
+      "game": "game-017",
+      "sourceArtifactRun": 52796390900,
+      "capture": "390-017.jpg",
+      "captureSha256": "b4455c6e25551ecb4276ab8559197f85d7f1ffdaf678826fb83e9e6c2526640d",
+      "crop": [
+        32,
+        306,
+        358,
+        527
+      ],
+      "imageSha256": "e7a53a61138ede712fa2f2933fb3a45e3a95db2a8f1329b97a7be6a510ce0a0a"
+    },
+    {
+      "game": "game-018",
+      "sourceArtifactRun": 52796390900,
+      "capture": "390-018.jpg",
+      "captureSha256": "1f41408b9dac5d019dfd2669e2da861bc872844d1073095fd1462c80a6035e34",
+      "crop": [
+        32,
+        306,
+        358,
+        614
+      ],
+      "imageSha256": "9a74a5c6f733aa93af263cb8cc9856c9ef41cf051d1d981e2f76a031c0187748"
+    },
+    {
+      "game": "game-020",
+      "sourceArtifactRun": 52796390900,
+      "capture": "390-020.jpg",
+      "captureSha256": "25845ecd304777b7646287570cbd54f7529b15739ec7bce5cf78127dc13a504d",
+      "crop": [
+        32,
+        306,
+        358,
+        586
+      ],
+      "imageSha256": "3967d004170388a46a949edd599b6b59c657cde26084ccd8e07aa961f1c2a668"
+    },
+    {
+      "game": "game-022",
+      "sourceArtifactRun": 52796390900,
+      "capture": "terminal-022-won.jpg",
+      "captureSha256": "c19af3582de49839bee0177b6dc612268185505ab541d5a832189a76e0d2b642",
+      "crop": [
+        168,
+        454,
+        932,
+        600
+      ],
+      "imageSha256": "4afb6a7a434b89a68b43c8b28510b473f8cf4fb5e328c767cffbd0bc0f955aa1"
+    },
+    {
+      "game": "game-023",
+      "sourceArtifactRun": 52796390900,
+      "capture": "390-023.jpg",
+      "captureSha256": "5e007cf183274e68abbcfd9250fe41e30d8542a1585c1a826971ce51b8f3ad3c",
+      "crop": [
+        32,
+        306,
+        358,
+        528
+      ],
+      "imageSha256": "01bab2fa409caceee2383a5817e8bd05aa34d1efaebed77ee99dd4677753f87f"
+    },
+    {
+      "game": "game-027",
+      "sourceArtifactRun": 52796390900,
+      "capture": "390-027.jpg",
+      "captureSha256": "d47b627894ce6a330de6e30a58d45ab9015589993c5b0f8a66543566c1c920f9",
+      "crop": [
+        32,
+        306,
+        358,
+        760
+      ],
+      "imageSha256": "a112ca1cce54177bc412ff1550ab451116654cc023d1a0d1f0257cb02b67d61c"
+    },
+    {
+      "game": "game-028",
+      "sourceArtifactRun": 52796390900,
+      "capture": "390-028.jpg",
+      "captureSha256": "e4c2702a3fa9de146686f0c189be05f6fb534ea294dcc7ef97a99fde2a14274b",
+      "crop": [
+        32,
+        306,
+        358,
+        637
+      ],
+      "imageSha256": "e2198d757943849d54f2c64576132af6d1afeaa66e508ad6754438f6ccf459aa"
+    },
+    {
+      "game": "game-029",
+      "sourceArtifactRun": 52796390900,
+      "capture": "390-029.jpg",
+      "captureSha256": "b3712a04b99f04d6bcf3ef4977317619b2b4d0a868f74cbd71075d7b06e9537d",
+      "crop": [
+        32,
+        306,
+        358,
+        554
+      ],
+      "imageSha256": "3a49b07c355499fbf4e1e9a86f81ab4bf748c4ab6e582b725bc0faccb8a6c9e6"
+    },
+    {
+      "game": "game-030",
+      "sourceArtifactRun": 52796390900,
+      "capture": "390-030.jpg",
+      "captureSha256": "b0c8a891f32b73c8135df2f58b34c7f51f3ed5be781035ca21d3886e24c70f10",
+      "crop": [
+        32,
+        306,
+        358,
+        638
+      ],
+      "imageSha256": "6c777e1b595e205e390bbe7a4dffaaf72c81c995b9ff1ccf6ee58446d5ac12d3"
+    },
+    {
+      "game": "game-033",
+      "sourceArtifactRun": 52796390900,
+      "capture": "390-033.jpg",
+      "captureSha256": "d1f135a234a3c0e00bb89685ebeb278ee160cb0d2388e68af2e4e2084a4bcf7f",
+      "crop": [
+        32,
+        306,
+        358,
+        833
+      ],
+      "imageSha256": "6d3e192c8a47b04f033cc832881edacee2f40703e2cb0af6dde4730f85184d27"
+    },
+    {
+      "game": "game-035",
+      "sourceArtifactRun": 52796390900,
+      "capture": "390-035.jpg",
+      "captureSha256": "77f43db372fbb54126800186718a75249639fed6e4370651cbda6d9d2cafee80",
+      "crop": [
+        32,
+        323,
+        358,
+        504
+      ],
+      "imageSha256": "6952939284951792da05479e0019aaca64b209d2577315849f134882f278b825"
+    },
+    {
+      "game": "game-036",
+      "sourceArtifactRun": 52796390900,
+      "capture": "390-036.jpg",
+      "captureSha256": "49889e659e45ef4928d1c69880e4f53fb0e35d54fd2b95cba04421486688c21a",
+      "crop": [
+        32,
+        306,
+        358,
+        651
+      ],
+      "imageSha256": "42888e084b9bdf9467ebf1e5d4eb1ecd96253740dfe97d02ee5c39fd07c817bd"
+    },
+    {
+      "game": "game-037",
+      "sourceArtifactRun": 52796390900,
+      "capture": "390-037.jpg",
+      "captureSha256": "f243a9c83d2dbca9ca32e756443b0c607cdfa6c8a8b0b337290aef7faae1359a",
+      "crop": [
+        32,
+        306,
+        358,
+        676
+      ],
+      "imageSha256": "ed4793e1b1c0a63c78f22e6317933bd45a810e4a8b4c1f729f5717404814508c"
+    },
+    {
+      "game": "game-040",
+      "sourceArtifactRun": 52796390900,
+      "capture": "390-040.jpg",
+      "captureSha256": "2184f977aaeacacbcf2d3300d74e19ea3a90d55860d0d42798eba86af1e81569",
+      "crop": [
+        32,
+        306,
+        358,
+        694
+      ],
+      "imageSha256": "71828232ffdaafa9fb81ac9cf7feb9c6cc217417fbbc08261e2c3bddd6f6e916"
+    },
+    {
+      "game": "game-042",
+      "sourceArtifactRun": 52796390900,
+      "capture": "390-042.jpg",
+      "captureSha256": "9b992a385b9e7035479e34166df3f6a767b405b645cb16b774a3ad1c77b9ad0f",
+      "crop": [
+        32,
+        306,
+        358,
+        641
+      ],
+      "imageSha256": "fdd9fb85fb198ada9e9f9649446dfcfa2f4a2efd04d88dde2395ab119b0cbc80"
+    },
+    {
+      "game": "game-043",
+      "sourceArtifactRun": 52796390900,
+      "capture": "390-043.jpg",
+      "captureSha256": "8407df6e1b2c35782a105f731c1accf118aeabe17cf08d20bb31130655cc18c0",
+      "crop": [
+        32,
+        306,
+        358,
+        708
+      ],
+      "imageSha256": "1e288a65021d7b3a7138366a00814e102fe78040029a5ef962d95416cd59e3fb"
+    },
+    {
+      "game": "game-045",
+      "sourceArtifactRun": 52796390900,
+      "capture": "390-045.jpg",
+      "captureSha256": "0661c8dec76af0b7aaef987e8f01d26f3aeb1870a4d4c5c8f3cf9bfdf73957f9",
+      "crop": [
+        32,
+        306,
+        358,
+        505
+      ],
+      "imageSha256": "c6fa70f7b321edff023f6339620a47995a8194ca44dd5537184dfa82341d634f"
+    },
+    {
+      "game": "game-046",
+      "sourceArtifactRun": 52796390900,
+      "capture": "390-046.jpg",
+      "captureSha256": "993d0f522979d6e5f18ccfb290babb324484db5a90928d6f49e40db477ade449",
+      "crop": [
+        32,
+        306,
+        358,
+        551
+      ],
+      "imageSha256": "61305df11a1add719a49c7964c26dbbc2ef2a0eb3a38007cec136da6cbadc624"
+    },
+    {
+      "game": "game-049",
+      "sourceArtifactRun": 52796390900,
+      "capture": "390-049.jpg",
+      "captureSha256": "fdab01adad6dffac7903a97a14b71301849fdff3508e2369593fb9aaa9ddbd79",
+      "crop": [
+        32,
+        306,
+        358,
+        505
+      ],
+      "imageSha256": "6437731ec28f774bdddef1281503dd59265a68a7c189cf80b35fbef4c97b1add"
+    },
+    {
+      "game": "game-050",
+      "sourceArtifactRun": 52796390900,
+      "capture": "390-050.jpg",
+      "captureSha256": "70fbe0fb68ce45e8b40615698a77976551c62da2e7f87f945f56914f9d82e7e8",
+      "crop": [
+        32,
+        306,
+        358,
+        498
+      ],
+      "imageSha256": "2dcf5eba61d8dab97ec80e211a297c78c0b08b758260f2b198ae07b945c8ed7d"
+    },
+    {
+      "game": "game-054",
+      "sourceArtifactRun": 52796390900,
+      "capture": "390-054.jpg",
+      "captureSha256": "799108a18fff721981f6dc776526d1fc7ce7617bac581563a268eb94044c69e7",
+      "crop": [
+        32,
+        323,
+        358,
+        562
+      ],
+      "imageSha256": "e9466657719afe91daa63c9cafa838a57aa9a9924033fd78de1f948a7d7e6f84"
+    },
+    {
+      "game": "game-057",
+      "sourceArtifactRun": 52796390900,
+      "capture": "390-057.jpg",
+      "captureSha256": "542ffb93ec161d7371aa56ff8ceb778b2ee45af931889828eaf2d76cf0651b70",
+      "crop": [
+        32,
+        306,
+        358,
+        684
+      ],
+      "imageSha256": "e98d709d5256990ae625a38dc54013c6ca9ca20d1e677fbf97d023e3dfbbea6c"
+    },
+    {
+      "game": "game-059",
+      "sourceArtifactRun": 52796390900,
+      "capture": "390-059.jpg",
+      "captureSha256": "3e926f851b4c4e6515c224a2db391d43b54a878467db3ffdf9a97d5b6c4bc42f",
+      "crop": [
+        32,
+        306,
+        358,
+        590
+      ],
+      "imageSha256": "a58c8ea6f18a470cebdb425ae16f7f176b9bbeec39b3c572005c26e12f7d19e3"
+    },
+    {
+      "game": "game-066",
+      "sourceArtifactRun": 52796390900,
+      "capture": "390-066.jpg",
+      "captureSha256": "9e4992d9c658034c1d6f1cf4538db43b8a79cca91a0818478a6d4ca16bed972e",
+      "crop": [
+        32,
+        323,
+        358,
+        538
+      ],
+      "imageSha256": "dd41e7ee65248f30648fd526ca436856c4917e7f08e124dd2555f59a830d1389"
+    },
+    {
+      "game": "game-068",
+      "sourceArtifactRun": 52796390900,
+      "capture": "390-068.jpg",
+      "captureSha256": "d1df625f3871a4c3909d420809f2dcbbcdceb31a480fb339e95d9006555032f0",
+      "crop": [
+        32,
+        323,
+        358,
+        616
+      ],
+      "imageSha256": "ee77f56a06ced5174b5ee9f22c9f95bc5ff765b37ee089dc7325ffdd8eba55d2"
+    },
+    {
+      "game": "game-069",
+      "sourceArtifactRun": 52796390900,
+      "capture": "390-069.jpg",
+      "captureSha256": "a70286308a18e9aa313c50a8ee7188eba8545a224ed8a3ba15eb1ffe6ea9b937",
+      "crop": [
+        32,
+        306,
+        358,
+        590
+      ],
+      "imageSha256": "737df768769b8775006734b71636587444b12cb5b8cf9614595dd3196b2d0ef9"
+    },
+    {
+      "game": "game-073",
+      "sourceArtifactRun": 52796390900,
+      "capture": "terminal-073-won.jpg",
+      "captureSha256": "e3dd869c451c369171c6d103dedac16e414114636bc30d00b9966fd5c0d721fb",
+      "crop": [
+        168,
+        454,
+        932,
+        1025
+      ],
+      "imageSha256": "971d80029638ad99d548326eaae28c8900b80ab5474df5d52637905b7532a036"
+    },
+    {
+      "game": "game-074",
+      "sourceArtifactRun": 52796390900,
+      "capture": "390-074.jpg",
+      "captureSha256": "b95d722987fdc5bf6190ce721c0a47ac63426d3798c8bc5cef76e6975345e1c9",
+      "crop": [
+        32,
+        323,
+        358,
+        636
+      ],
+      "imageSha256": "8f6b4c142fb342ff0bf703f909c06c4a00e8342b68dd10d45e7609b70ab3240f"
+    },
+    {
+      "game": "game-077",
+      "sourceArtifactRun": 52796390900,
+      "capture": "390-077.jpg",
+      "captureSha256": "ae305e5e78d0091aa8bdf8597e08c54e4425da9f33b10ccc5b12a9241f72efef",
+      "crop": [
+        32,
+        306,
+        358,
+        500
+      ],
+      "imageSha256": "bd033c9e898154e983c8e6bd89c097736b7d5dbbf8804adff7167f05ccfd2910"
+    },
+    {
+      "game": "game-078",
+      "sourceArtifactRun": 52796390900,
+      "capture": "390-078.jpg",
+      "captureSha256": "2845a672146a84b685156b8715f5a2f7cf99a9193306d406c171db728f66170e",
+      "crop": [
+        32,
+        306,
+        358,
+        566
+      ],
+      "imageSha256": "bc3bfb77589bcb4c7cac3c12be239e808d6b2a81e0db178579cc7364ee23a89f"
+    },
+    {
+      "game": "game-079",
+      "sourceArtifactRun": 52796390900,
+      "capture": "390-079.jpg",
+      "captureSha256": "dbbabda84fc9dedd7f1e3ff7734d1baf3be79e24f4ab4afea4a49cdd5a5b4171",
+      "crop": [
+        32,
+        306,
+        358,
+        518
+      ],
+      "imageSha256": "8a9890560e37c70431209360d5c20feb2e0dee9f3f0aadf9f9ccf9a483187bb0"
+    },
+    {
+      "game": "game-082",
+      "sourceArtifactRun": 52796390900,
+      "capture": "390-082.jpg",
+      "captureSha256": "739768a87ea6644de41cda17ba83029357c1577862aabf522f54929fb6000aa0",
+      "crop": [
+        32,
+        323,
+        358,
+        592
+      ],
+      "imageSha256": "95685b148fc81a5e9561a7fd83991662428ab9deddf10d32082f6d818763192c"
+    },
+    {
+      "game": "game-083",
+      "sourceArtifactRun": 52796390900,
+      "capture": "390-083.jpg",
+      "captureSha256": "aba904517d669af71d29f8538d53dca61f6834605fef246451156b95fd82525e",
+      "crop": [
+        32,
+        323,
+        358,
+        528
+      ],
+      "imageSha256": "7899fe3c10c1438b05a08dfc8ea0f6d1708fbacc9dd83373ba6e8206b454f84d"
+    },
+    {
+      "game": "game-085",
+      "sourceArtifactRun": 52796390900,
+      "capture": "390-085.jpg",
+      "captureSha256": "87fe0effd313bfa39a00fb7cb826b465f34a9324e5565380de724428d8fd08ae",
+      "crop": [
+        32,
+        306,
+        358,
+        562
+      ],
+      "imageSha256": "69c86d94a6c13650946e36cc141b4d5b4bb32d0a64ebb106c9e0a08abe30dac9"
+    },
+    {
+      "game": "game-086",
+      "sourceArtifactRun": 52796390900,
+      "capture": "390-086.jpg",
+      "captureSha256": "f7c36c22d08d78b53d412159fc964629e6db7337d6eb83ee7a93d6a8aef59e35",
+      "crop": [
+        32,
+        323,
+        358,
+        604
+      ],
+      "imageSha256": "23ed4eaaed1bc190fffcfd936d446ef362ca914f8ad8561fa2a40bad879bafe8"
+    },
+    {
+      "game": "game-087",
+      "sourceArtifactRun": 52796390900,
+      "capture": "390-087.jpg",
+      "captureSha256": "c6a86eb5568f249500698f5471aaeca924e8fcd869cc3ca122b7d26cfbee293f",
+      "crop": [
+        32,
+        306,
+        358,
+        633
+      ],
+      "imageSha256": "06740a47a9d9e74aadf8899f2261567e59e8c366bdc9fc4408777b84add06116"
+    },
+    {
+      "game": "game-088",
+      "sourceArtifactRun": 52796390900,
+      "capture": "390-088.jpg",
+      "captureSha256": "174805498c9afe9c9112da412e4efd5b21788421af18e2a7c8df3f79e287e69a",
+      "crop": [
+        32,
+        306,
+        358,
+        633
+      ],
+      "imageSha256": "1c11eb5ac4e02663b2dc6f261564ee1aa3b597adf2aa56f1e84712bcdea9a361"
+    },
+    {
+      "game": "game-089",
+      "sourceArtifactRun": 52796390900,
+      "capture": "390-089.jpg",
+      "captureSha256": "b2fde3f6718a1a0c38877f56557449a85f793b31f5791c3e1ac198324eec8354",
+      "crop": [
+        32,
+        323,
+        358,
+        647
+      ],
+      "imageSha256": "f82aedc4f52445ed0b53f75ede2bc60ee5f1f0fd02407a3d02a4abf190cf6ba3"
+    },
+    {
+      "game": "game-090",
+      "sourceArtifactRun": 52796390900,
+      "capture": "390-090.jpg",
+      "captureSha256": "48570c12e622eb853ef46cb095fd64f6166fd08cc04e8db9dffa9e2df0bb343b",
+      "crop": [
+        32,
+        323,
+        358,
+        598
+      ],
+      "imageSha256": "adfe0230c2ae24749bdfe0c6bec82967bcbd8573d2161ea72b75af04480afd31"
+    },
+    {
+      "game": "game-094",
+      "sourceArtifactRun": 52796390900,
+      "capture": "390-094.jpg",
+      "captureSha256": "e709514c5f56b05e635c2526475517dc210516827316d61281006aca4f769d67",
+      "crop": [
+        32,
+        306,
+        358,
+        522
+      ],
+      "imageSha256": "9f8cbdcb33f3be0155450b7474b4c2e9bd7fa32da315cecf33b4feb62cb7fc60"
+    },
+    {
+      "game": "game-095",
+      "sourceArtifactRun": 52796390900,
+      "capture": "390-095.jpg",
+      "captureSha256": "d04406ea08453108c36c4711f620e355926e00899a6e3ee6487c1e823e7e2d4c",
+      "crop": [
+        32,
+        306,
+        358,
+        580
+      ],
+      "imageSha256": "8749ba182adf69a933a6ca9827d9e6a2f94c1ad228ff67fada8688b7dda0631b"
+    },
+    {
+      "game": "game-096",
+      "sourceArtifactRun": 52796390900,
+      "capture": "terminal-096-won.jpg",
+      "captureSha256": "664849f6aa18b8876c201faf695271e2925eb176af95839e923c8b880c54f6a1",
+      "crop": [
+        168,
+        454,
+        932,
+        671
+      ],
+      "imageSha256": "64e7c575c965592c21f03f86734358d0da6be99ee8a7a342a72b76a7ca6b7c32"
+    },
+    {
+      "game": "game-097",
+      "sourceArtifactRun": 52796390900,
+      "capture": "390-097.jpg",
+      "captureSha256": "e3dfca93ddedb5111bb61b74b14b70f5e35018be64b762985ebd0a0406ea353d",
+      "crop": [
+        32,
+        323,
+        358,
+        541
+      ],
+      "imageSha256": "aa2e8481fc5f55087e50a51cc3a609f1238ca26defb8c07399cbd45fdbf22d57"
+    },
+    {
+      "game": "game-099",
+      "sourceArtifactRun": 52796390900,
+      "capture": "390-099.jpg",
+      "captureSha256": "2186b60649d705ae98dbc15ea12305d2beb228fcd8ed5639d95dd76e2cfee47f",
+      "crop": [
+        32,
+        306,
+        358,
+        496
+      ],
+      "imageSha256": "f9787459707483728ae51548ef1fcedfa850d841f1b21698cab716d67d951914"
+    },
+    {
+      "game": "game-100",
+      "sourceArtifactRun": 52796390900,
+      "capture": "390-100.jpg",
+      "captureSha256": "6216eed558b5d92ef0ab3be5f25fb4117939ceff1b9983864d881d758b16422c",
+      "crop": [
+        32,
+        306,
+        358,
+        511
+      ],
+      "imageSha256": "8e8466d975335071191de320ec398397a2c331d78351d58c5d0a23a1ed47a655"
     }
   ]
 }

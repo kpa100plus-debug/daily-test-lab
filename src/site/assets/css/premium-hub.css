@@ -18,7 +18,7 @@
 .quality-filter-tabs button[aria-pressed=true]{background:#c9e99c;color:#19352e;border-color:#f0ffc2}
 .quality-filter-tabs button:focus-visible,.quality-page-nav button:focus-visible{outline:2px solid #cef69c;outline-offset:2px}
 #quality-filter-status{font-size:13px;color:#adcad0;margin:13px 0 0}
-.quality-card[hidden],.quality-collection[hidden],.quality-page-nav[hidden]{display:none!important}
+.quality-card[hidden],.quality-collection[hidden],.quality-page-nav[hidden],.quality-collections-nav[hidden]{display:none!important}
 .quality-page-nav{display:flex;justify-content:center;align-items:center;gap:14px;margin:20px auto 12px}
 .quality-page-nav button:disabled{opacity:.45;cursor:default}
 #quality-page-label{font-size:14px;font-weight:750;color:#d6e8dc}

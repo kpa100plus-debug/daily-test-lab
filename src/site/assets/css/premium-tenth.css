@@ -10,3 +10,6 @@
 [data-theme=platform]{--panel:#315a6e;--line:#86c3d6;--accent:#f4d18b;background:#213f59}
 [data-theme=levers]{--panel:#55483d;--line:#b79e88;--accent:#f2c77b;background:#3d3230}
 [data-theme=trail]{--panel:#42533d;--line:#a9b58e;--accent:#ecdfa2;background:#2c3b2c}
+
+.garden-plot .sprite{max-width:80%!important;max-height:80%!important;width:72%;height:auto;object-fit:contain}
+.garden-plot:disabled{opacity:1}.garden-plot[data-fixed=true]{opacity:.9}

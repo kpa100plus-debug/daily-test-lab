@@ -45,3 +45,6 @@
 .blend-row button{padding:5px;min-width:0}
 #blend-check{background:#d5dfb2;color:#263b38}
 @media(max-width:430px){.bit-wrap{gap:5px}.bit-side .hundred-grid{gap:2px;padding:3px}.bit-cell{font-size:11px}.loop-panel{gap:4px}.maze-cell{border-width:1.5px}.blend-row strong{font-size:12px}}
+.loop-tile{width:100%;min-height:clamp(25px,7vw,47px);aspect-ratio:1.6}
+.scene[data-kind=lanternpath] .e-maze{background:#0d263b75}
+.scene[data-kind=lanternpath] .maze-cell.hidden-cell{background:#102436bc}

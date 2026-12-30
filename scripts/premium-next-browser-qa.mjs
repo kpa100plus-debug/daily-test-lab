@@ -28,7 +28,7 @@ async function copyAndReceiver(page,context,id,open,score=null){
 // Actual hub and homepage count, and historical challenge URL preservation.
 for(const width of [390,1366]){
  const c=await createContext(width),p=await c.newPage();try{
-  await p.goto(base+'/arcade/?lang=ko',{waitUntil:'networkidle'});assert.equal(await p.locator('.quality-card').count(),100);assert.equal(await p.locator('.quality-card[href="/arcade/game-027/"]').count(),1);assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));await p.screenshot({path:out+'/hub-'+width+'.jpg',quality:72,type:'jpeg',fullPage:true});
+  await p.goto(base+'/arcade/?lang=ko',{waitUntil:'networkidle'});assert.equal(await p.locator('.quality-card').count(),100);assert.equal(await p.locator('.quality-card[data-quality-id="game-027"]').count(),1);assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));await p.screenshot({path:out+'/hub-'+width+'.jpg',quality:72,type:'jpeg',fullPage:true});
   await p.goto(base+'/?lang=ko',{waitUntil:'networkidle'});assert.equal(await p.locator('#arcade-home-title strong').textContent(),'50');await p.screenshot({path:out+'/home-'+width+'.jpg',quality:72,type:'jpeg',fullPage:true});passed.push(width+' hub 50 + homepage');
  }catch(e){failures.push('hub '+width+': '+e.stack)}finally{await c.close()}
 }
