@@ -12,7 +12,7 @@ for(const width of [320,390,430,768,1366]){
  try{
   await p.goto(base+'/arcade/game-'+id+'/?lang=ko',{waitUntil:'networkidle'});
   const f=p.frameLocator('iframe.arcade-play'),scene=f.locator(first.includes(id)?'#play':'#scene'),rounds=[],action=(n,opts)=>mobile?n.tap(opts):n.click(opts);
-  await f.locator('#start').waitFor({state:'visible'});const initial=await scene.getAttribute('data-world-index');await action(f.locator('#daily'));assert.equal(await scene.getAttribute('data-world-index'),initial);await action(f.locator('#daily'));await action(f.locator('#restart'));assert.equal(await scene.getAttribute('data-world-index'),initial);for(let i=0;i<6;i++){
+  await f.locator('#start').waitFor({state:'visible'});if(width<=760){const h=p.locator('.quality-premium-heading');assert.equal(await h.locator('h1').count(),1);assert.equal(await h.getAttribute('aria-hidden'),null); const box=await h.boundingBox();assert(box&&box.width<=1&&box.height<=1);assert.ok(await f.locator('h1').isVisible());}const initial=await scene.getAttribute('data-world-index');await action(f.locator('#daily'));assert.equal(await scene.getAttribute('data-world-index'),initial);await action(f.locator('#daily'));await action(f.locator('#restart'));assert.equal(await scene.getAttribute('data-world-index'),initial);for(let i=0;i<6;i++){
    const start=+(await scene.getAttribute('data-world-index'));assert(start>=0&&start<5);if(i)assert.notEqual(start,rounds[i-1]);rounds.push(start);
    const expected='/assets/img/premium-worlds/game-'+id+'-bg'+(start?'-'+start:'')+'.webp';
    await scene.evaluate((el,path)=>new Promise((ok,fail)=>{const img=new el.ownerDocument.defaultView.Image();img.onload=()=>ok(true);img.onerror=()=>fail(Error('missing scene '+path));img.src=path}),expected);

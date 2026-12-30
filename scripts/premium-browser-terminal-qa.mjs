@@ -1,3 +1,4 @@
+import {createGame,start as modelStart,canPlace,place as modelPlace,seedDate} from '../src/site/assets/js/premium-six-engine.js';
 import assert from 'node:assert/strict';
 import {mkdir,writeFile} from 'node:fs/promises';
 import {createRequire} from 'node:module';
@@ -65,6 +66,10 @@ async function run(id){
    for(let i=0;i<keys.length;i++){if(done.has(i))continue;const j=keys.findIndex((k,n)=>n!==i&&!done.has(n)&&k===keys[i]);assert.ok(j>=0);await click(cards.nth(i));await click(cards.nth(j));done.add(i);done.add(j)}
   }
   async function blocks(win){
+   if(!win){const date=await page.evaluate(()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')});const seed=seedDate(date);let solution=null;
+    for(let trial=1;trial<=100&&!solution;trial++){const model=createGame('blocks',1,seed);modelStart(model);let rnd=trial*9973,seq=[];for(let n=0;n<500&&model.status==='playing';n++){let choices=[];for(let k=0;k<3;k++)for(let i=0;i<64;i++)if(canPlace(model,model.pieces[k],i%8,Math.floor(i/8)))choices.push([k,i]);if(!choices.length)break;rnd=(Math.imul(rnd,1664525)+1013904223)>>>0;const[k,i]=choices[rnd%choices.length];seq.push([k,i]);modelPlace(model,i%8,Math.floor(i/8),k);}if(model.status==='lost')solution=seq;}
+    assert(solution,'deterministic daily puzzle has a real losing move sequence');for(const[k,i]of solution){if(await state()!=='playing')break;await click(frame.locator('.piece').nth(k));await click(frame.locator('.cell').nth(i));}return;
+   }
    for(let attempts=0;attempts<180&&await state()==='playing';attempts++){
     const board=await frame.locator('.cell').evaluateAll(ns=>ns.map(n=>Number(n.dataset.color)));
     const pieces=await frame.locator('.piece').evaluateAll(ns=>ns.map(n=>({used:n.disabled,cells:[...n.querySelectorAll('i')].flatMap((x,i)=>x.classList.contains('filled')?[[i%3,Math.floor(i/3)]]:[])})));
@@ -93,6 +98,7 @@ async function run(id){
    }
   }
   const play=id==='062'||id==='063'?paddle:id==='006'?runner:id==='021'?memory:id==='014'?blocks:aim;
+  if(id==='014')await click(frame.locator('#daily'));
   for(const win of [true,false]){
    await reset();await start();await play(win);
    await page.waitForFunction(({expected})=>document.querySelector('iframe').contentDocument.querySelector('#game').dataset.status===expected,{expected:win?'won':'lost'},{timeout:10000});

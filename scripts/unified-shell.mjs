@@ -23,5 +23,5 @@ export function applyUnifiedShell(html,relative){
  html=html.replace(/<nav\b[^>]*class="[^"]*bottom-nav[^"]*"[^>]*>[\s\S]*?<\/nav>/gi,'');
  html=html.replace(/<footer\b[^>]*class="[^"]*(?:site-footer|arcade-footer)[^"]*"[^>]*>[\s\S]*?<\/footer>/i,sharedFooter(active));
  html=html.replace(/<meta\s+name="theme-color"\s+content="[^"]*"\s*>/i,'<meta name="theme-color" content="#0b1421">');
- return html.replace('</head>','<link rel="stylesheet" href="/assets/css/unified-shell.css?v=review-20261230-1"></head>');
+ return html.replace('</head>','<link rel="stylesheet" href="/assets/css/unified-shell.css?v=worlds-20261230-3"></head>');
 }

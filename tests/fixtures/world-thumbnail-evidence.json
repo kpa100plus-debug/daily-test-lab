@@ -156,6 +156,110 @@
         619
       ],
       "imageSha256": "e7628a3c93482b0d69bed4ca6fc9ccf7d4d8722e103c9370d6e1634cff68bbd8"
+    },
+    {
+      "game": "game-003",
+      "sourceArtifactRun": 52751745146,
+      "capture": "003-scene-0.jpg",
+      "captureSha256": "8a4fbe407e98b3240cfb2557693dfaa35d60ea72610010d5adcc663022be0b88",
+      "crop": [
+        32,
+        412,
+        358,
+        633
+      ],
+      "imageSha256": "459d5b09d0e6e43b6575633b99c28b4de387ee28a71e9f488c26ca2ea64f1ec3"
+    },
+    {
+      "game": "game-015",
+      "sourceArtifactRun": 52751745146,
+      "capture": "015-scene-0.jpg",
+      "captureSha256": "588701a8d44591aa09f5d02859483b45aa2f88977a56907b70540bd5f595d122",
+      "crop": [
+        32,
+        412,
+        358,
+        737
+      ],
+      "imageSha256": "c40346a41634c8bc9126f05c073989cb09b4dec24b43b05a6135b99ee79a4a92"
+    },
+    {
+      "game": "game-034",
+      "sourceArtifactRun": 52751745146,
+      "capture": "034-scene-0.jpg",
+      "captureSha256": "cb0f5a5f6d8cbcb7f240637506acf1f40aa09b6cd45621758101332e9ec8009f",
+      "crop": [
+        32,
+        396,
+        358,
+        674
+      ],
+      "imageSha256": "e767a6b6467462c490400ea88440672fadce6c979a6d0f0b2598804014016210"
+    },
+    {
+      "game": "game-052",
+      "sourceArtifactRun": 52751745146,
+      "capture": "052-scene-0.jpg",
+      "captureSha256": "01430d6f7b47443cee056d292c0d2a429839a0737dce70b8975733134542e634",
+      "crop": [
+        32,
+        412,
+        358,
+        689
+      ],
+      "imageSha256": "e0ad4ab689379f5fb4f9c086e5dd05763d0cc5e91ec2c9cc1c45d4472060402a"
+    },
+    {
+      "game": "game-055",
+      "sourceArtifactRun": 52751745146,
+      "capture": "055-scene-0.jpg",
+      "captureSha256": "6519b88e462824cc757c398b16672ab000ff469ec0c945c671c0a12a48f95716",
+      "crop": [
+        32,
+        396,
+        358,
+        689
+      ],
+      "imageSha256": "88b280e8efc6ebfcecbe3303b8b5e62c946670b3c35a79dc5ef5cf4f2991f967"
+    },
+    {
+      "game": "game-070",
+      "sourceArtifactRun": 52751745146,
+      "capture": "070-scene-0.jpg",
+      "captureSha256": "f3cae7ac8fa6eafc6407fce06601281165ac99897b7d87863a7b251cd9161719",
+      "crop": [
+        30,
+        392,
+        360,
+        620
+      ],
+      "imageSha256": "796fd11456d188f239bd47ba258cd4ddf302a1cfe463a634e5ef92f4f3618eb7"
+    },
+    {
+      "game": "game-075",
+      "sourceArtifactRun": 52751745146,
+      "capture": "075-scene-0.jpg",
+      "captureSha256": "00bb950510bfd400dbbc905936cd22476ba468705d8f1f47584e6309049f455f",
+      "crop": [
+        32,
+        412,
+        358,
+        634
+      ],
+      "imageSha256": "ee0697b50a92f9f18f6cc2a8fb3994a0dbbe1715825f250e6776a830ba9d5087"
+    },
+    {
+      "game": "game-093",
+      "sourceArtifactRun": 52751745146,
+      "capture": "093-scene-0.jpg",
+      "captureSha256": "430b76ddc31e0e035c5a743cf45f039dcfaa9b40f8d0c34aa6203c4cc1e2f42d",
+      "crop": [
+        32,
+        396,
+        358,
+        794
+      ],
+      "imageSha256": "86c9f78f4725bebe0f5e81350114a3d2f262bb75a9061501a9059df09db377fe"
     }
   ]
 }

@@ -101,3 +101,5 @@ dialog[data-dtl-share-menu]::backdrop{background:#020810b8;backdrop-filter:blur(
 .dtl-unified [data-i18n="changesDaily"]{background:#25493e;color:#c9ebd8;border-color:#52746e}
 .dtl-unified .live-badge{background:#25493e;color:#c9ebd8;border-color:#52746e}
 .dtl-unified .dtl-reward-feedback{color:#b4efc3}
+
+@media(max-width:760px){html:has(body.dtl-unified){scroll-padding-block-end:calc(88px + env(safe-area-inset-bottom,0px))}}
