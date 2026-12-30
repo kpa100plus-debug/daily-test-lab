@@ -1,0 +1,80 @@
+/* DTL unified visual review candidate. No game logic or record changes.
+   Shared navy surfaces, lime brand, readable subtle content accents. */
+body.dtl-unified{
+ color-scheme:dark;--background:#0b1421;--surface:#152436;--ink:#f0f5f9;--muted:#b7c9d6;
+ --primary:#c1ff65;--primary-dark:#b4ef70;--primary-soft:#2b443e;--pink:#e8a1b8;--orange:#f5ca87;
+ --mint:#98e6d0;--blue:#a4c8f1;--success:#a6e8b8;--border:#35495c;--shadow:none;--shadow-soft:none;
+ margin:0;background:#0b1421!important;color:var(--ink);min-width:320px;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Noto Sans KR","Noto Sans CJK KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif;word-break:keep-all;overflow-wrap:break-word;
+}
+.dtl-unified :focus-visible{outline:3px solid #c1ff65;outline-offset:3px}
+.dtl-unified .dtl-shared-header{max-width:1236px;width:calc(100% - 48px);min-height:78px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:24px;padding:0;margin:0 auto 18px;border-bottom:1px solid #304356;box-sizing:border-box}
+.dtl-unified .dtl-brand{display:inline-flex;align-items:center;gap:10px;color:#f3f7fa;font-size:15px;font-weight:850;letter-spacing:-.025em;text-decoration:none;white-space:nowrap;min-width:0}
+.dtl-brand-mark{display:grid;place-items:center;width:43px;height:43px;flex:none;border-radius:11px;background:#c1ff65;color:#172721;font-size:27px;font-weight:950;letter-spacing:-.07em;line-height:1}
+.dtl-brand-name{display:block;font-size:15px;line-height:1.15;font-weight:850;letter-spacing:.015em}.dtl-brand-name small{display:block;margin-top:4px;color:#a7becb;font-size:8px;letter-spacing:.13em;font-weight:750}
+.dtl-unified .dtl-top-nav{display:flex;align-items:center;justify-content:center;gap:clamp(5px,1.7vw,25px);min-width:0}
+.dtl-top-nav a{display:inline-flex;align-items:center;justify-content:center;padding:12px 8px;text-decoration:none;color:#c5d2df;font-size:14px;font-weight:750;white-space:nowrap;border-bottom:2px solid transparent}
+.dtl-top-nav a[aria-current=page]{color:#c1ff65;border-bottom-color:#c1ff65}.dtl-top-nav a:hover{color:white}
+.dtl-unified .dtl-shared-header .language-control{display:flex;align-items:center;gap:5px;max-width:145px;min-width:0;padding:5px 7px;border:1px solid #455d6d;border-radius:8px;background:#1a2b3a;color:#d7e7ed;font-size:13px;margin:0}
+.dtl-unified .dtl-shared-header #site-language-selector{max-width:112px;min-width:0;min-height:32px;border:0;background:#1a2b3a;color:#f0f5fa;padding:4px;font:inherit;font-weight:650}
+.dtl-unified :is(.page-shell,.test-page-shell,.balance-page-shell,.member-page-shell,.mini-game-page-shell,.policy-shell,.arcade-main){width:calc(100% - 48px);max-width:1236px;margin-inline:auto;min-width:0}
+.dtl-unified .arcade-main{padding:10px 0 24px}
+.dtl-unified .dtl-shared-footer{max-width:1236px;width:calc(100% - 48px);margin:40px auto 0;padding:22px 0 30px;border-top:1px solid #35485c;display:flex;align-items:center;justify-content:space-between;gap:20px;color:#b5c4d2;font-size:13px}
+.dtl-footer-brand{display:flex;flex-direction:column;gap:6px}.dtl-footer-brand strong{color:#eff5f8;font-size:15px;letter-spacing:.03em}.dtl-footer-brand small{font-size:11px;color:#90a6b7}.dtl-shared-footer nav{display:flex;gap:14px;flex-wrap:wrap}.dtl-shared-footer a{color:#b5c4d2;text-decoration:none}
+.dtl-unified .dtl-bottom-nav{display:none}
+@media(max-width:760px){
+ .dtl-unified .dtl-shared-header{width:calc(100% - 28px);min-height:64px;grid-template-columns:minmax(0,1fr) auto;gap:7px;margin-bottom:12px}
+ .dtl-unified .dtl-top-nav{display:none}.dtl-unified .dtl-brand-mark{width:36px;height:36px;font-size:23px;border-radius:9px}
+ .dtl-unified .dtl-brand{gap:7px}.dtl-brand-name{font-size:13px;letter-spacing:.01em}.dtl-brand-name small{font-size:7px;letter-spacing:.075em}
+ .dtl-unified .dtl-shared-header .language-control{max-width:118px;padding:4px}.dtl-unified .dtl-shared-header #site-language-selector{max-width:92px;font-size:12px}
+ .dtl-unified :is(.page-shell,.test-page-shell,.balance-page-shell,.member-page-shell,.mini-game-page-shell,.policy-shell,.arcade-main){width:calc(100% - 28px)}
+ .dtl-unified .dtl-shared-footer{width:calc(100% - 28px);align-items:flex-start;flex-direction:column;gap:14px;margin-top:24px;padding:18px 0 22px}
+ body.dtl-unified{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+ .dtl-unified .dtl-bottom-nav{position:fixed;z-index:1000;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));width:100%;max-width:none;padding:6px max(7px,env(safe-area-inset-left,0px)) calc(7px + env(safe-area-inset-bottom,0px)) max(7px,env(safe-area-inset-right,0px));gap:3px;border:0;border-top:1px solid #40576b;border-radius:0;background:#122235f7;box-shadow:0 -3px 12px #0004;transform:none;backdrop-filter:blur(12px)}
+ .dtl-unified .dtl-bottom-nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#c2d2dc;text-decoration:none;font-size:11px;font-weight:700;padding:5px 1px;min-height:48px;min-width:0;white-space:normal;line-height:1.15;text-align:center;border-radius:7px}
+ .dtl-bottom-nav svg{width:23px;height:23px}.dtl-unified .dtl-bottom-nav a[aria-current=page]{color:#c1ff65;background:#293b37}.dtl-unified .dtl-bottom-nav a span{font-size:11px;color:inherit}
+}
+@media(max-width:350px){.dtl-unified .dtl-shared-header{width:calc(100% - 22px);gap:4px}.dtl-brand-name{font-size:12px}.dtl-brand-name small{font-size:6px}.dtl-unified .dtl-brand-mark{width:32px;height:32px;font-size:21px}.dtl-unified .dtl-shared-header .language-control{gap:3px;max-width:106px}.dtl-unified .dtl-shared-header #site-language-selector{max-width:82px}}
+/* Shared editorial headings and consistent dark card surfaces. */
+.dtl-unified h1,.dtl-unified h2,.dtl-unified h3{color:#eff5f8;letter-spacing:-.035em;word-break:keep-all}
+.dtl-unified .section-kicker,.dtl-unified .eyebrow,.dtl-unified .text-link,.dtl-unified .recommend-action{color:#c1ff65}
+.dtl-unified :is(.test-list-hero,.balance-list-hero,.mini-game-list-hero,.member-hero,.policy-heading){background:#152638!important;border:1px solid #385469;border-radius:20px;box-shadow:none;color:#e9f2f6;min-height:0;padding:clamp(24px,4vw,45px)}
+.dtl-unified :is(.test-list-hero,.balance-list-hero,.mini-game-list-hero,.member-hero) h1{font-size:clamp(32px,4.7vw,55px);line-height:1.18;margin:8px 0 12px;letter-spacing:-.055em}
+.dtl-unified :is(.test-list-hero,.balance-list-hero,.mini-game-list-hero,.member-hero) h1 span{color:#c1ff65}
+.dtl-unified :is(.test-list-hero-stat,.balance-list-stat,.mini-game-list-stat,.member-hero-badge){background:#22394b;border:1px solid #426377;border-radius:16px;box-shadow:none;backdrop-filter:none;min-height:160px;color:#e1eef2}
+.dtl-unified :is(.test-list-hero-stat,.balance-list-stat,.mini-game-list-stat) strong{color:#c1ff65;font-size:clamp(38px,5vw,62px)}
+.dtl-unified :is(.test-list-hero,.balance-list-hero,.mini-game-list-hero,.member-hero)>div>p:last-child{color:#bdcfdc;font-size:15px}
+.dtl-unified :is(.test-catalog,.balance-daily-section,.mini-game-catalog-section){padding-top:36px}
+.dtl-unified :is(.content-card,.feature-card,.test-catalog-card,.balance-catalog-card,.mini-game-card,.test-list-note,.balance-list-note,.mini-game-list-note,.member-account-card,.member-loading,.member-error,.member-privacy-note,.policy-shell>section,.fun-reward-panel,.test-app-card,.balance-app-card,.mini-game-app-card,.quiz-panel,.test-result-screen,.balance-result-screen,.mini-game-result){background:#152436;color:#eff5f9;border:1px solid #35495c;box-shadow:none;border-radius:16px}
+.dtl-unified :is(.test-intro,.mini-game-intro,.mini-game-intro[data-accent],.balance-question-screen){background:#152436!important;color:#eff5f9}
+.dtl-unified :is(.test-meta-row span,.test-card-category,.test-card-icon,.balance-once,.mini-game-intro-record,.mini-game-result-stat,.result-traits span,.test-filter button){background:#24394b!important;color:#d4e2ec;border-color:#425976;box-shadow:none}
+.dtl-unified .test-filter button.active{background:#c1ff65!important;color:#1d2b21;border-color:#c1ff65}
+.dtl-unified :is(.test-start-button,.result-share-button,.primary-button,.arcade-home-cta,.arcade-button,.policy-home-link,.mini-game-start-button,.mini-game-primary-button,.balance-share-button){background:#c1ff65!important;color:#18261e!important;border-color:#c1ff65;box-shadow:none;border-radius:9px}
+.dtl-unified :is(.answer-button,.result-retry-button,.mini-game-mode-option,.mini-game-change-mode,.member-google-button,.member-signout-button,.premium-followup){background:#22364a;color:#e8f1f5;border:1px solid #496279;border-radius:12px;box-shadow:none}
+.dtl-unified .answer-button.selected,.dtl-unified .mini-game-mode-option[aria-pressed=true],.dtl-unified .premium-followup[aria-pressed=true]{background:#325344;color:#d6f4cb;border-color:#b0df8e}
+.dtl-unified .answer-letter{background:#304c5d;color:#c1ff65}
+.dtl-unified .balance-choice-a{background:#203c53!important;border-color:#6184a4;color:#f4f7fa}.dtl-unified .balance-choice-b{background:#432d42!important;border-color:#9e6c8b;color:#f4f7fa}
+.dtl-unified .balance-category{background:#483342;color:#f2bcd1}.dtl-unified .balance-question-screen .section-kicker{color:#f2bcd1}.dtl-unified .balance-vs{color:#cfdae5}
+.dtl-unified :is(.result-description,.result-tips li,.policy-shell section p,.policy-shell section li,.test-disclaimer,.balance-result-message){color:#bfcedb}
+.dtl-unified :is(.result-hero,.balance-result-hero,.mini-game-result-hero){background:#233b50!important;color:#f5f8fb}
+.dtl-unified :is(.result-label,.balance-result-label,.mini-game-result-label,.mini-game-intro-record strong,.quiz-label,.quiz-result){color:#f3d39d}
+.dtl-unified :is(.premium-result-card,.premium-scenario,.premium-mixed){background:#22364a;border-color:#455f72;color:#e8f0f4}
+.dtl-unified :is(.premium-result-card h3,.premium-mixed strong,.premium-scenario strong){color:#b7e8d6}.dtl-unified .premium-result-card small{color:#b8cad8}
+.dtl-unified .premium-static-note{border-color:#43566b}
+.dtl-unified .member-record-section{background:#152436;border:1px solid #35495c;border-radius:16px}
+.dtl-unified .member-record-card{background:#22374a;border-color:#455e73}
+.dtl-unified .member-record-value{color:#c1ff65}
+.dtl-unified .fun-reward-note{color:#b7c8d5}.dtl-unified .fun-mini-kicker,.dtl-unified .fun-quest-symbol,.dtl-unified .fun-collection-link{color:#c1ff65}
+.dtl-unified .fun-level-card{background:#29483f;color:#e5f5dc}.dtl-unified .fun-progress{accent-color:#c1ff65}
+.dtl-unified .fun-reward-totals>div,.dtl-unified .fun-quest-item,.dtl-unified .fun-character-collect,.dtl-unified .fun-earned-card,.dtl-unified .fun-earned-badge,.dtl-unified .fun-reset{background:#22394a;color:#dce9f0;border-color:#445f71;box-shadow:none}
+.dtl-unified .fun-reward-totals strong{color:#c1ff65}.dtl-unified .fun-quest-item.is-complete{background:#32534a;color:#d7f3d9;border-color:#729c8e}
+.dtl-unified .fun-reward-celebrate{color:#a5edb3}
+.dtl-unified .page-shell>.arcade-home-promo+.hero{background:#172b3e!important;border-color:#3a5264;color:#eff5f8}.dtl-unified .page-shell>.arcade-home-promo+.hero .eyebrow,.dtl-unified .page-shell>.arcade-home-promo+.hero h1 span{color:#c1ff65}
+.dtl-unified .page-shell>.arcade-home-promo+.hero .hero-copy,.dtl-unified .page-shell>.arcade-home-promo+.hero .free-chip{color:#b7c9d6}
+.dtl-unified .page-shell>.arcade-home-promo+.hero .fun-sound-toggle{color:#e7eff4;border-color:#526d83;background:#23364a}
+.dtl-unified .arcade-home-promo,.dtl-unified .quality-hero{background:#152638;border-color:#385469;border-radius:20px}
+.dtl-unified .quality-kicker,.dtl-unified .quality-caption small{color:#b8e4d4}
+.dtl-unified .quality-body .arcade-button.secondary,.dtl-unified .arcade-button.secondary{background:#24394a!important;color:#eef6fa!important;border-color:#506b80;box-shadow:none}
+@media(max-width:760px){.dtl-unified :is(.test-list-hero,.balance-list-hero,.mini-game-list-hero,.member-hero){padding:20px;gap:12px;grid-template-columns:minmax(0,1.5fr) minmax(75px,.65fr)}.dtl-unified :is(.test-list-hero-stat,.balance-list-stat,.mini-game-list-stat,.member-hero-badge){padding:13px;min-height:100px;max-width:100%;width:auto;border-radius:12px}.dtl-unified :is(.test-list-hero,.balance-list-hero,.mini-game-list-hero,.member-hero) h1{font-size:clamp(25px,7vw,34px)}.dtl-unified :is(.test-list-hero-stat,.balance-list-stat,.mini-game-list-stat) strong{font-size:34px}.dtl-unified :is(.test-list-hero-stat,.balance-list-stat,.mini-game-list-stat) small{font-size:10px}}
+@media(prefers-reduced-motion:reduce){.dtl-unified :is(.dtl-shared-header,.dtl-bottom-nav,.dtl-shared-footer){transition:none;animation:none}}
+/* Common share overlay has an actual payload preview and brand destinations. */
+dialog[data-dtl-share-menu]::backdrop{background:#020810b8;backdrop-filter:blur(3px)}

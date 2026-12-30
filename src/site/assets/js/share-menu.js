@@ -37,19 +37,22 @@ export function showShareMenu(data,{locale='en'}={}){
   try{
    const existing=document.querySelector('dialog[data-dtl-share-menu]');if(existing?.open)existing.close();else existing?.remove();
    dialog=document.createElement('dialog');dialog.dataset.dtlShareMenu='true';dialog.lang=locale;dialog.dir=locale==='ar'?'rtl':'ltr';dialog.setAttribute('aria-label',heading);
-   dialog.style.cssText='box-sizing:border-box;position:fixed;inset:0;margin:auto;width:min(94vw,440px);max-height:88vh;overflow:auto;padding:18px;border:1px solid #b8b0d0;border-radius:18px;background:#fff;color:#201736;font:15px/1.45 system-ui,sans-serif;z-index:2147483647;text-align:start;box-shadow:0 16px 52px #160f30aa;';
-   const btnStyle='display:flex;align-items:center;justify-content:center;min-height:44px;box-sizing:border-box;border:1px solid #b6a5ce;border-radius:10px;background:#f3effa;color:#241b37;font:700 14px/1.25 system-ui,sans-serif;text-decoration:none;text-align:center;cursor:pointer;padding:9px;overflow-wrap:anywhere;';
+   dialog.style.cssText='box-sizing:border-box;position:fixed;inset:0;margin:auto;width:min(94vw,480px);max-height:88vh;overflow:auto;padding:18px;border:1px solid #4a6378;border-radius:18px;background:#152436;color:#edf5fa;font:15px/1.45 system-ui,sans-serif;z-index:2147483647;text-align:start;box-shadow:0 16px 52px #020811bb;';
+   const btnStyle='display:flex;align-items:center;justify-content:center;min-height:44px;box-sizing:border-box;border:1px solid #476176;border-radius:10px;background:#203347;color:#edf5fa;font:700 14px/1.25 system-ui,sans-serif;text-decoration:none;text-align:center;cursor:pointer;padding:9px;overflow-wrap:anywhere;';
    const make=(tag,txt)=>{const el=document.createElement(tag);el.textContent=txt;return el};
    const head=make('header','');head.style.cssText='display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;';
-   const h=make('h2',heading);h.style.cssText='font:800 21px/1.2 system-ui,sans-serif;margin:0;color:#201736;';
+   const h=make('h2',heading);h.style.cssText='font:800 21px/1.2 system-ui,sans-serif;margin:0;color:#f2f7fa;';
    const close=make('button','×');close.type='button';close.setAttribute('aria-label',closeLabel);close.style.cssText=btnStyle+'width:44px;min-width:44px;font-size:25px;';
-   close.onclick=()=>{if(typeof dialog.close==='function'&&dialog.open)dialog.close();else finish()};head.append(h,close);
-   const intro=make('p',choose);intro.style.cssText='margin:0 0 12px;color:#48405a;font-size:14px;';
-   const field=document.createElement('textarea');field.value=payload;field.readOnly=true;field.rows=6;field.setAttribute('aria-label',fieldLabel);field.style.cssText='box-sizing:border-box;display:block;width:100%;max-width:100%;padding:10px;border:1px solid #9687b4;border-radius:8px;background:#f7f4fc;color:#241b37;font:13px/1.4 system-ui,sans-serif;user-select:text;-webkit-user-select:text;resize:vertical;overflow-wrap:anywhere;max-height:26vh;';
+   const brand=make('span','D');brand.setAttribute('aria-hidden','true');brand.style.cssText='display:grid;place-items:center;background:#c1ff65;color:#162620;border-radius:9px;font-weight:950;font-size:23px;width:35px;height:35px;flex:none;';const titleWrap=make('div','');titleWrap.style.cssText='display:flex;gap:10px;align-items:center;min-width:0;';titleWrap.append(brand,h);
+   close.onclick=()=>{if(typeof dialog.close==='function'&&dialog.open)dialog.close();else finish()};head.append(titleWrap,close);
+   const intro=make('p',choose);intro.style.cssText='margin:0 0 12px;color:#bed0dd;font-size:14px;';
+   const preview=make('section','');preview.style.cssText='border:1px solid #456177;background:#1b2e40;border-radius:12px;padding:12px;margin-bottom:10px;';const previewTitle=make('strong',String(data.title||'DAILY TEST LAB'));previewTitle.style.cssText='display:block;font-size:15px;color:#eff7fb;overflow-wrap:anywhere;margin-bottom:5px;';let address='';try{const parsed=new URL(data.url);address=parsed.hostname+parsed.pathname}catch{}const previewUrl=make('span',address);previewUrl.style.cssText='font-size:12px;color:#a8d2e0;overflow-wrap:anywhere;';preview.append(previewTitle,previewUrl);
+   const brandIcon=(name,bg)=>{const chip=make('span','');chip.style.cssText='display:grid;place-items:center;flex:none;width:29px;height:29px;border-radius:8px;background:'+bg;const img=document.createElement('img');img.src='/assets/img/share-brands/'+name.toLowerCase()+'.svg';img.alt='';img.width=17;img.height=17;img.style.cssText='width:17px;height:17px;filter:'+(name==='KakaoTalk'?'none':'invert(1)');chip.append(img);return chip};
+   const field=document.createElement('textarea');field.value=payload;field.readOnly=true;field.rows=3;field.setAttribute('aria-label',fieldLabel);field.style.cssText='box-sizing:border-box;display:block;width:100%;max-width:100%;padding:10px;border:1px solid #456177;border-radius:8px;background:#0b1421;color:#d8e7ef;font:13px/1.4 system-ui,sans-serif;user-select:text;-webkit-user-select:text;resize:vertical;overflow-wrap:anywhere;max-height:26vh;';
    const select=()=>{field.focus();field.select();field.setSelectionRange(0,field.value.length)};
-   const status=make('p','');status.setAttribute('role','status');status.setAttribute('aria-live','polite');status.style.cssText='font:14px/1.4 system-ui,sans-serif;color:#3b2a62;margin:10px 0 0;min-height:20px;overflow-wrap:anywhere;';
+   const status=make('p','');status.setAttribute('role','status');status.setAttribute('aria-live','polite');status.style.cssText='font:14px/1.4 system-ui,sans-serif;color:#c1ff65;margin:10px 0 0;min-height:20px;overflow-wrap:anywhere;';
    const actions=make('div','');actions.style.cssText='display:grid;grid-template-columns:repeat(auto-fit,minmax(min(130px,100%),1fr));gap:8px;margin:12px 0;';
-   const copyBtn=make('button',copy);copyBtn.type='button';copyBtn.dataset.dtlShareCopy='true';copyBtn.style.cssText=btnStyle+'background:#573b9e;color:white;';
+   const copyBtn=make('button',copy);copyBtn.type='button';copyBtn.dataset.dtlShareCopy='true';copyBtn.style.cssText=btnStyle+'background:#c1ff65;color:#172721;';
    copyBtn.onclick=async()=>{copyBtn.disabled=true;try{const outcome=await shareTransport(data,{forceCopy:true,promptFallback:false,locale,selectionField:field});if(outcome.ok){status.textContent=copied;final=outcome;}else{status.textContent=manualShareLabels(locale)[0];select();if(!final.ok)final={ok:false,method:'manual'};}}finally{copyBtn.disabled=false;}};
    actions.append(copyBtn);
    if(canUseNativeShare(data)){
@@ -58,13 +61,13 @@ export function showShareMenu(data,{locale='en'}={}){
    }
    const socials=make('div','');socials.style.cssText='display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 12px;';
    for(const item of socialShareLinks(data)){
-    const a=make('a',item.icon+'  '+item.name);a.href=item.url;a.target='_blank';a.rel='noopener noreferrer';a.dataset.dtlShareSocial=item.name;a.style.cssText=btnStyle;
+    const a=make('a','');const bg={X:'#07090b',Facebook:'#0866ff',WhatsApp:'#168746',Telegram:'#168bbb'}[item.name];const chip=brandIcon(item.name,bg);const label=make('span',item.name);a.append(chip,label);a.href=item.url;a.target='_blank';a.rel='noopener noreferrer';a.dataset.dtlShareSocial=item.name;a.style.cssText=btnStyle+'gap:9px;justify-content:flex-start;';
     // A click is not a delivered post. Keep the manual fallback visible for blocked tabs.
     a.addEventListener('click',()=>{status.textContent=socialHint;if(!final.ok)final={ok:false,method:'social-open-requested'};});
     socials.append(a);
    }
-   const hint=make('p',appHint);hint.style.cssText='margin:12px 0 0;color:#514863;font:13px/1.45 system-ui,sans-serif;overflow-wrap:anywhere;';
-   dialog.append(head,intro,field,actions,socials,hint,status);document.body.append(dialog);
+   const appRow=make('div','');appRow.style.cssText='display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px;';for(const [name,bg] of [['KakaoTalk','#fee500'],['Instagram','#bb3268']]){const item=make('span','');item.style.cssText='display:inline-flex;align-items:center;gap:5px;color:#cfdae3;font-size:12px;';item.append(brandIcon(name,bg),make('span',name));appRow.append(item)}const hint=make('p',appHint);hint.style.cssText='margin:12px 0 0;color:#bccdda;font:13px/1.45 system-ui,sans-serif;overflow-wrap:anywhere;';
+   dialog.append(head,intro,preview,field,actions,socials,appRow,hint,status);document.body.append(dialog);
    dialog.addEventListener('close',finish,{once:true});
    if(typeof dialog.showModal==='function')dialog.showModal();else{dialog.setAttribute('open','');dialog.style.display='block';}
    close.focus();

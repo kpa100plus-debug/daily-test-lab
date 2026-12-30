@@ -1,6 +1,6 @@
 import { getCurrentLocale, getMessage, translatePhraseWithDictionary, withLocaleUrl } from './locale.js?v=i18n-20261226-8';
 import {canUseNativeShare,manualShareLabels,shareTransport} from './share-transport.js?v=share-menu-20261228-2';
-import {showShareMenu,socialShareLinks,shareMenuLabels} from './share-menu.js?v=share-menu-20261228-2';
+import {showShareMenu,socialShareLinks,shareMenuLabels} from './share-menu.js?v=unified-review-20261230-1';
 
 // The content text is already localized by the content repository. Use the
 // same existing locale phrase and score-unit translations for the dynamic portion.

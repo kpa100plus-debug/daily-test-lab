@@ -1,3 +1,4 @@
+import {applyUnifiedShell} from './unified-shell.mjs';
 import { cp, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -815,7 +816,7 @@ for (const entry of htmlEntries) {
   const relative = path.relative(outputDirectory, htmlPath).replaceAll(path.sep,'/');
   const embeddedGame = /^arcade\/(?:play|premium)\/game-\d{3}\.html$/.test(relative);
   const normalizedGame = embeddedGame && !/<head\b/i.test(html) ? html.replace(/(<html\b[^>]*>)/i,'$1<head>').replace(/(<body\b[^>]*>)/i,'</head>$1') : html;
-  let securedHtml = ensureSecurityMeta(embeddedGame ? normalizedGame : injectGlobalEnhancements(injectAdPlacements(html)));
+  let securedHtml = ensureSecurityMeta(embeddedGame ? normalizedGame : injectGlobalEnhancements(injectAdPlacements(applyUnifiedShell(html, relative))));
   if(embeddedGame){
     const gameCsp = "default-src 'self'; script-src 'self' 'unsafe-inline'; connect-src 'none'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'";
     securedHtml=securedHtml.replace(/arcade-share-bridge\.js\?v=[^"\s]+/g,"arcade-share-bridge.js?v=quality-20261230-2").replace(/\s*<meta\s+name="robots"[^>]*>/gi,'').replace(/\s*<meta\s+http-equiv="Content-Security-Policy"[^>]*>/gi,'').replace(/<head\b[^>]*>/i, '$&<meta name="robots" content="noindex,nofollow"><meta http-equiv="Content-Security-Policy" content="'+gameCsp+'">').replace('</head>', '<style>html,body,main{min-height:0!important;}html,body{height:auto!important;}</style></head>');

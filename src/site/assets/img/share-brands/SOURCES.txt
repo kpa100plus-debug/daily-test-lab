@@ -1,0 +1,9 @@
+Source: Simple Icons (https://github.com/simple-icons/simple-icons), CC0 1.0 universal icon source license. Individual brand marks remain their respective owners' trademarks; use only to identify available sharing destinations, not to imply endorsement or integration. No third-party logo files are fetched at runtime.
+x.svg | https://github.com/simple-icons/simple-icons/blob/develop/icons/x.svg | blob a7c37cff5b0c39b56bb0eb04a2242b002a128598
+facebook.svg | https://github.com/simple-icons/simple-icons/blob/develop/icons/facebook.svg | blob f66767e46165f562134ca2c2e3d4bea8f37fb1ac
+whatsapp.svg | https://github.com/simple-icons/simple-icons/blob/develop/icons/whatsapp.svg | blob 2a6c69fdfcbd75a9ee458964de48eb0cefe600c1
+telegram.svg | https://github.com/simple-icons/simple-icons/blob/develop/icons/telegram.svg | blob c46b0ed7098557205510d115000c08cb83af9106
+kakaotalk.svg | https://github.com/simple-icons/simple-icons/blob/develop/icons/kakaotalk.svg | blob 8e9f9b123fa3641b3e1a439b65a67e76e2167e04
+instagram.svg | https://github.com/simple-icons/simple-icons/blob/develop/icons/instagram.svg | blob c0e86b0bfc7b902c485699953dee878f290f575b
+LICENSE: https://github.com/simple-icons/simple-icons/blob/develop/LICENSE.md
+DISCLAIMER: https://github.com/simple-icons/simple-icons/blob/develop/DISCLAIMER.md
