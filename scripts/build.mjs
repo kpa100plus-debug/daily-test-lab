@@ -378,7 +378,7 @@ function createTestPageHtml(test, view) {
     <nav class="bottom-nav" aria-label="모바일 빠른 메뉴">
       <a href="/"><span>⌂</span>홈</a><a href="/test/" aria-current="page"><span>🧠</span>테스트</a><a href="/vote/"><span>⚖️</span>밸런스</a><a href="/game/"><span>⚡</span>게임</a><a href="/my/"><span>●</span>MY</a>
     </nav>
-    <script type="module" src="/assets/js/test-app.js?v=share-menu-20261228-2"></script>
+    <script type="module" src="/assets/js/test-app.js?v=unified-review-20261230-2"></script>
   </body>
 </html>
 `;
@@ -476,7 +476,7 @@ function createBalancePageHtml(game) {
     <nav class="bottom-nav" aria-label="모바일 빠른 메뉴">
       <a href="/"><span>⌂</span>홈</a><a href="/test/"><span>🧠</span>테스트</a><a href="/vote/" aria-current="page"><span>⚖️</span>밸런스</a><a href="/game/"><span>⚡</span>게임</a><a href="/my/"><span>●</span>MY</a>
     </nav>
-    <script type="module" src="/assets/js/balance-app.js?v=share-menu-20261228-2"></script>
+    <script type="module" src="/assets/js/balance-app.js?v=unified-review-20261230-2"></script>
   </body>
 </html>
 `;
@@ -576,7 +576,7 @@ function createMiniGamePageHtml(game, allGames) {
     <nav class="bottom-nav" aria-label="모바일 빠른 메뉴">
       <a href="/"><span>⌂</span>홈</a><a href="/test/"><span>🧠</span>테스트</a><a href="/vote/"><span>⚖️</span>밸런스</a><a href="/game/" aria-current="page"><span>⚡</span>게임</a><a href="/my/"><span>●</span>MY</a>
     </nav>
-    <script type="module" src="/assets/js/game-app.js?v=share-menu-20261228-2"></script>
+    <script type="module" src="/assets/js/game-app.js?v=unified-review-20261230-2"></script>
   </body>
 </html>
 `;
@@ -819,8 +819,9 @@ for (const entry of htmlEntries) {
   let securedHtml = ensureSecurityMeta(embeddedGame ? normalizedGame : injectGlobalEnhancements(injectAdPlacements(applyUnifiedShell(html, relative))));
   if(embeddedGame){
     const gameCsp = "default-src 'self'; script-src 'self' 'unsafe-inline'; connect-src 'none'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'";
-    securedHtml=securedHtml.replace(/arcade-share-bridge\.js\?v=[^"\s]+/g,"arcade-share-bridge.js?v=quality-20261230-2").replace(/\s*<meta\s+name="robots"[^>]*>/gi,'').replace(/\s*<meta\s+http-equiv="Content-Security-Policy"[^>]*>/gi,'').replace(/<head\b[^>]*>/i, '$&<meta name="robots" content="noindex,nofollow"><meta http-equiv="Content-Security-Policy" content="'+gameCsp+'">').replace('</head>', '<style>html,body,main{min-height:0!important;}html,body{height:auto!important;}</style></head>');
+    securedHtml=securedHtml.replace(/arcade-share-bridge\.js\?v=[^"\s]+/g,"arcade-share-bridge.js?v=unified-review-20261230-2").replace(/\s*<meta\s+name="robots"[^>]*>/gi,'').replace(/\s*<meta\s+http-equiv="Content-Security-Policy"[^>]*>/gi,'').replace(/<head\b[^>]*>/i, '$&<meta name="robots" content="noindex,nofollow"><meta http-equiv="Content-Security-Policy" content="'+gameCsp+'">').replace('</head>', '<style>html,body,main{min-height:0!important;}html,body{height:auto!important;}</style></head>');
   }
+  if(!embeddedGame) securedHtml=securedHtml.replace(/arcade\.js\?v=quality-20261230-3/g,"arcade.js?v=unified-review-20261230-2").replace(/((?:share-service|share-menu|test-app|balance-app|game-app|app|arcade|logic-path-ui|observation-ui)\.js)\?v=share-menu-20261228-2/g,"$1?v=unified-review-20261230-2");
   if (isolatedQa) securedHtml = securedHtml.replace(/\s*<meta\s+name="robots"[^>]*>/gi, '').replace('</head>', '    <meta name="robots" content="noindex,nofollow">\n  </head>');
   if (securedHtml !== html) await writeFile(htmlPath, securedHtml, 'utf8');
 }

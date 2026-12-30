@@ -1,5 +1,5 @@
 import {getCurrentLocale,getMessage} from './locale.js?v=i18n-20261226-8';
-import {shareOrCopy,shareStatusMessage} from './share-service.js?v=share-menu-20261228-2';
+import {shareOrCopy,shareStatusMessage} from './share-service.js?v=unified-review-20261230-2';
 import {readSharedChallenge,arcadeChallengeUrl,challengeLabels,buildArcadeShareText,arcadeFrameLocale,createArcadeResultShareHandler,explicitArcadeLocale} from './arcade-challenge.js?v=quality-20261230-2';
 const recordKey='dtl100:completed:v1',premiumRecordKey='dtl100:premium-completed:v1';
 function records(key=recordKey){try{const data=JSON.parse(localStorage.getItem(key)||'{}');return data&&typeof data==='object'&&!Array.isArray(data)?data:{}}catch{return {}}}

@@ -6,7 +6,7 @@ import { observationLabel } from './observation-labels.js';
 import { getCurrentLocale } from './locale.js?v=i18n-20261226-8';
 import {gameArtNode,gameProgress,ensureGameStyle} from './game-visual.js';
 import {awardReward,rewardFeedback} from './reward-service.js';
-import { shareOrCopy,shareStatusMessage,createResultShareTools } from './share-service.js?v=share-menu-20261228-2';
+import { shareOrCopy,shareStatusMessage,createResultShareTools } from './share-service.js?v=unified-review-20261230-2';
 
 export function mountObservationGame({ app, game, nextGame, toSiteUrl }) {
   ensureGameStyle();

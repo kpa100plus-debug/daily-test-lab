@@ -1,6 +1,6 @@
 import { premiumUi } from './premium-ui.js?v=20261226-5';
 import { hasPremiumLocale } from './premium-editorial.js?v=20261226-5';
-import { shareOrCopy, buildChoiceShareText, shareStatusMessage, createResultShareTools } from './share-service.js?v=share-menu-20261228-2';
+import { shareOrCopy, buildChoiceShareText, shareStatusMessage, createResultShareTools } from './share-service.js?v=unified-review-20261230-2';
 import { awardReward,rewardFeedback } from './reward-service.js';
 import { balanceCharacterArt } from './character-art.js';
 import { getFirebaseServices } from './firebase-client.js?v=qa-host-20261227-1';

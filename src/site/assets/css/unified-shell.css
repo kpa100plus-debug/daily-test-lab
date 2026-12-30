@@ -78,3 +78,22 @@ body.dtl-unified{
 @media(prefers-reduced-motion:reduce){.dtl-unified :is(.dtl-shared-header,.dtl-bottom-nav,.dtl-shared-footer){transition:none;animation:none}}
 /* Common share overlay has an actual payload preview and brand destinations. */
 dialog[data-dtl-share-menu]::backdrop{background:#020810b8;backdrop-filter:blur(3px)}
+.dtl-unified .dtl-result-share-tools{gap:10px;padding:13px;border:1px solid #425c70;border-radius:12px;background:#152436}
+.dtl-unified .dtl-result-social-links a{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:9px 11px;text-decoration:none}
+.dtl-unified .dtl-social-logo{width:16px;height:16px;filter:invert(1)}
+/* Actual 390px review exposed legacy absolute stat artwork covering copy. The
+   mobile grid places all artwork in-flow, with no overlap or clipping. */
+@media(max-width:760px){
+ .dtl-unified :is(.test-list-hero,.balance-list-hero,.mini-game-list-hero,.member-hero){display:grid;grid-template-columns:minmax(0,1fr) 94px;align-items:start;gap:12px}
+ .dtl-unified :is(.test-list-hero-stat,.balance-list-stat,.mini-game-list-stat,.member-hero-badge){position:relative;inset:auto;width:100%;min-width:0;min-height:0;align-self:start;transform:none;box-sizing:border-box}
+ .dtl-unified :is(.test-list-hero,.balance-list-hero,.mini-game-list-hero,.member-hero)>div:first-child{min-width:0}
+ .dtl-unified :is(.test-list-hero,.balance-list-hero,.mini-game-list-hero,.member-hero)>div>p:last-child{max-width:none;line-height:1.5;font-size:13px;word-wrap:break-word;overflow-wrap:break-word}
+ .dtl-unified .member-hero-badge{aspect-ratio:1;overflow:hidden;padding:4px}
+ .dtl-unified .member-hero-badge :is(img,svg){width:100%!important;height:auto!important;max-width:100%!important;max-height:100%!important;object-fit:contain}
+ .dtl-unified :is(.test-list-hero-stat,.balance-list-stat,.mini-game-list-stat) strong{font-size:31px}
+ .dtl-unified :is(.test-list-hero-stat,.balance-list-stat,.mini-game-list-stat) span{font-size:11px;margin-top:5px}
+ .dtl-unified :is(.test-list-hero-stat,.balance-list-stat,.mini-game-list-stat) small{font-size:9px;margin-top:4px}
+ .dtl-unified :is(.test-list-hero,.balance-list-hero,.mini-game-list-hero,.member-hero) h1{font-size:clamp(22px,6vw,31px)}
+}
+.dtl-unified .mini-game-meta span,.dtl-unified .mini-game-meta-row span{background:#24394b;color:#d9e8ef;border-color:#425976}
+.dtl-unified .balance-live-badge,.dtl-unified .balance-live-chip{background:#25493e;color:#c9ebd8;border-color:#52746e}

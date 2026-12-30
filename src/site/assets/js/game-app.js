@@ -1,5 +1,5 @@
 import {playEffect} from './fun-sound.js';
-import { shareOrCopy, buildScoreShareText, shareStatusMessage, createResultShareTools } from './share-service.js?v=share-menu-20261228-2';
+import { shareOrCopy, buildScoreShareText, shareStatusMessage, createResultShareTools } from './share-service.js?v=unified-review-20261230-2';
 import { mountLogicPathGame } from './logic-path-ui.js?v=share-menu-20261228-2';
 import { gameArtNode, gameProgress, ensureGameStyle } from './game-visual.js';
 import { awardReward, rewardFeedback } from './reward-service.js';

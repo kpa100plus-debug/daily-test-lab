@@ -680,14 +680,14 @@ if (
   !shareTransportJavaScript.includes('showManualShare') ||
   !shareServiceJavaScript.includes('shareTransport(normalizedData') ||
   !shareTransportJavaScript.includes("document.execCommand('copy')") ||
-  !appJavaScript.includes("from './share-service.js?v=share-menu-20261228-2'") ||
-  !testAppJavaScript.includes("from './share-service.js?v=share-menu-20261228-2'") ||
-  !balanceAppJavaScript.includes("from './share-service.js?v=share-menu-20261228-2'") ||
-  !gameAppJavaScript.includes("from './share-service.js?v=share-menu-20261228-2'") ||
-  !indexHtml.includes('app.js?v=share-menu-20261228-2') ||
-  !balanceListShareHtml.includes('balance-app.js?v=share-menu-20261228-2') ||
-  !buildJavaScript.includes('test-app.js?v=share-menu-20261228-2') ||
-  !buildJavaScript.includes('game-app.js?v=share-menu-20261228-2')
+  !appJavaScript.includes("from './share-service.js?v=unified-review-20261230-2'") ||
+  !testAppJavaScript.includes("from './share-service.js?v=unified-review-20261230-2'") ||
+  !balanceAppJavaScript.includes("from './share-service.js?v=unified-review-20261230-2'") ||
+  !gameAppJavaScript.includes("from './share-service.js?v=unified-review-20261230-2'") ||
+  !indexHtml.includes('app.js?v=unified-review-20261230-2') ||
+  !balanceListShareHtml.includes('balance-app.js?v=unified-review-20261230-2') ||
+  !buildJavaScript.includes('test-app.js?v=unified-review-20261230-2') ||
+  !buildJavaScript.includes('game-app.js?v=unified-review-20261230-2')
 ) {
   throw new Error('Reliable share and copy fallback is incomplete.');
 }
