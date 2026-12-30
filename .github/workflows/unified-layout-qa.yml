@@ -1,7 +1,7 @@
 name: Unified layout browser QA (branch only)
 on:
   push:
-    branches: ['work/dtl-unified-layout-20261230']
+    branches: ['work/dtl-unified-shell-release-20261230']
 permissions:
   contents: read
 concurrency:
