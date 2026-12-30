@@ -124,3 +124,8 @@
 .code-feedback{font-size:11px;text-align:right;line-height:1.3;color:#e4ebed}
 @media(max-width:620px){.difference-layout{grid-template-columns:1fr}.difference-side .game-grid{max-width:320px;margin:auto}.diff-cell{aspect-ratio:1.22}}
 @media(max-width:350px){.signal-button{min-height:190px}.product-row{gap:4px}.product-choice{font-size:10px;padding:3px}.market-grid,.pack-grid{gap:4px}.market-item,.pack-item{padding:4px}.market-item>span,.pack-item>span{font-size:11px}.pack-item>small{font-size:10px}.fraction-piece{font-size:13px}.chance-bags{gap:4px}.chance-bag>small{font-size:10px}.code-slot,.code-symbol{min-width:40px}.route-node{min-width:27px}.sequence-row{gap:5px;padding:6px}}
+/* Preserve visible keyboard focus without the distracting native blue tap flash. */
+button{-webkit-tap-highlight-color:transparent}
+.market-item:disabled,.pack-item:disabled{opacity:1}
+.market-item:disabled[aria-pressed=true]{background:#537c5d;outline-color:#e9f0ac}
+.mirror-mark{color:#173247;text-shadow:0 1px 1px #fff;font-weight:900}

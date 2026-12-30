@@ -1,5 +1,5 @@
 {
-  "method": "Cropped actual hosted Chrome gameplay boards, aspect preserved; prior and new mobile captures after real input, Orchard Catch uses actual 1366px fruit/basket frame during failed first QA round. No generated fake game UI.",
+  "method": "Cropped actual hosted Chrome gameplay boards, aspect preserved; prior and new mobile captures after real input, Orchard Catch uses actual 1366px fruit/basket frame during failed first QA round. No generated fake game UI. Stage50 uses real Chrome mobile gameplay crops and four desktop terminal boards after successful play.",
   "items": [
     {
       "game": "game-062",
@@ -390,6 +390,266 @@
         696
       ],
       "imageSha256": "a7b25204ec5ad7625742fba6dd60cf49edd0f3fe9cb941e5b9f94195818188ca"
+    },
+    {
+      "game": "game-001",
+      "sourceArtifactRun": 52777850470,
+      "capture": "390-001.jpg",
+      "captureSha256": "a2907ed64e0414a57bb4313c3b2a75fd1a0663b44b871fc157b07f770aca16a6",
+      "crop": [
+        32,
+        306,
+        358,
+        536
+      ],
+      "imageSha256": "8b7331b2e3cc709209042ab83a310f6491164bba608c292ac0a80ebd254b6e80"
+    },
+    {
+      "game": "game-002",
+      "sourceArtifactRun": 52777850470,
+      "capture": "terminal-002-won.jpg",
+      "captureSha256": "9b27f7512b500626429077042fe8fe551e4b74a23dbcebf7834805155bff8dd1",
+      "crop": [
+        168,
+        454,
+        932,
+        894
+      ],
+      "imageSha256": "08ba432b0da4fb235a4a3d45a32bcbb581b502c4519b59296889fe8ffd09d910"
+    },
+    {
+      "game": "game-005",
+      "sourceArtifactRun": 52777850470,
+      "capture": "390-005.jpg",
+      "captureSha256": "7363b753ed91a43b5598da26b34d2026ae5393dc3b6863c65395e67b61e57187",
+      "crop": [
+        32,
+        306,
+        358,
+        521
+      ],
+      "imageSha256": "ca91f466f70dc4259044eb517b4732b3a723b230462eafa46117e3cbf0cc1c75"
+    },
+    {
+      "game": "game-011",
+      "sourceArtifactRun": 52777850470,
+      "capture": "390-011.jpg",
+      "captureSha256": "4fda8e0771917165e58ec4cee968f2de9fac26a98f597bf0fb9ddffdb7a4f484",
+      "crop": [
+        32,
+        306,
+        358,
+        568
+      ],
+      "imageSha256": "5e3f353d35459b757b7d37e563a4e5ec0868f23d76f1978d76ac16fcef18c1a7"
+    },
+    {
+      "game": "game-019",
+      "sourceArtifactRun": 52777850470,
+      "capture": "terminal-019-won.jpg",
+      "captureSha256": "65712eea35d6b41d641b2582cd5c61b5f08837740aa1dd37b6aaa233d0d6e5a4",
+      "crop": [
+        168,
+        454,
+        932,
+        920
+      ],
+      "imageSha256": "698183e36dcea069f430abdaad89361a9f70dd01c2d706d305955f8668ef80de"
+    },
+    {
+      "game": "game-025",
+      "sourceArtifactRun": 52777850470,
+      "capture": "390-025.jpg",
+      "captureSha256": "5067f08e7186235b228163291d4fc95000ce230518f7e52f9829dd9544baae07",
+      "crop": [
+        32,
+        306,
+        358,
+        733
+      ],
+      "imageSha256": "910cb5e91c16c3d3de46a93a0597129335e844c07989859c44ba7d1beeb97d95"
+    },
+    {
+      "game": "game-026",
+      "sourceArtifactRun": 52777850470,
+      "capture": "terminal-026-won.jpg",
+      "captureSha256": "f080950253d41ac7be4f872439ff18d07477169cdad39a8318160cbe29f1eaf2",
+      "crop": [
+        168,
+        454,
+        932,
+        848
+      ],
+      "imageSha256": "699713787eeae93e39a3479ef7519d2575155a7ca7c18323f6f9eb9a8fc9e6c5"
+    },
+    {
+      "game": "game-032",
+      "sourceArtifactRun": 52777850470,
+      "capture": "390-032.jpg",
+      "captureSha256": "e3532835164a4a1a79d68e32bd8cc2959fbffcb22428dac1c8fd756540aa5bec",
+      "crop": [
+        32,
+        306,
+        358,
+        752
+      ],
+      "imageSha256": "1e2f50a846eb2cf19d5f1f3dfca183dc577422771379aaa42d2aca8f49e6db3c"
+    },
+    {
+      "game": "game-038",
+      "sourceArtifactRun": 52777850470,
+      "capture": "390-038.jpg",
+      "captureSha256": "cd60e459c40143dee120b10a0f9433859f02ca1d270e660a1fc3597737f85369",
+      "crop": [
+        32,
+        306,
+        358,
+        499
+      ],
+      "imageSha256": "890dff58b8cd3a11e32e51007274408440b877ff846fc0bf36b395b7f515e0ed"
+    },
+    {
+      "game": "game-044",
+      "sourceArtifactRun": 52777850470,
+      "capture": "390-044.jpg",
+      "captureSha256": "f71f449c5b3fd0f4604b5b6bc1097cbd8f23d05fec6077d0a8485a43869d2012",
+      "crop": [
+        32,
+        306,
+        358,
+        483
+      ],
+      "imageSha256": "6abadc3a9fca678f1363a55c4e2b4c2c174d4f5723cacb875ec8ddabe99774d0"
+    },
+    {
+      "game": "game-047",
+      "sourceArtifactRun": 52777850470,
+      "capture": "390-047.jpg",
+      "captureSha256": "b99e31f7ad0ef2bcd612b39200d18fe520622408307b07fc67e20c68c4598add",
+      "crop": [
+        32,
+        306,
+        358,
+        512
+      ],
+      "imageSha256": "f38f0db693f48151d499d6d29a6e75ec2aa128bed6cf4ed915637fb5f538fe5c"
+    },
+    {
+      "game": "game-051",
+      "sourceArtifactRun": 52777850470,
+      "capture": "390-051.jpg",
+      "captureSha256": "7659d700d3f70cb084bf4f977aa8917ab66d9a32825379bc3cde40ba41c04e51",
+      "crop": [
+        32,
+        306,
+        358,
+        551
+      ],
+      "imageSha256": "6e61fbe18c9545461a29bed06f32d068a429b1bbd84be95900525abd0a44f6d7"
+    },
+    {
+      "game": "game-056",
+      "sourceArtifactRun": 52777850470,
+      "capture": "390-056.jpg",
+      "captureSha256": "c7d7fd8be8d2976cd708dd2fcf500c88cf65ef4d9521b520e3daaf7b758a9683",
+      "crop": [
+        32,
+        306,
+        358,
+        571
+      ],
+      "imageSha256": "758e7872a0913e23779e6d4b021607673ece7e758acafc02eb8e2719337e233a"
+    },
+    {
+      "game": "game-058",
+      "sourceArtifactRun": 52777850470,
+      "capture": "390-058.jpg",
+      "captureSha256": "fa30c53dba1d59aadf29ba77ead3cb75d29bfbece61a2f9e242215d43f214beb",
+      "crop": [
+        32,
+        323,
+        358,
+        685
+      ],
+      "imageSha256": "d7214454db8bf4cd65fc36074a4664b031759de743c245d1bffc5d69bce77f1a"
+    },
+    {
+      "game": "game-060",
+      "sourceArtifactRun": 52777850470,
+      "capture": "390-060.jpg",
+      "captureSha256": "3c9a1d6df9b332c06a18396626218e4ab315f6b98b935f85dd5cef3707e9d14a",
+      "crop": [
+        32,
+        323,
+        358,
+        590
+      ],
+      "imageSha256": "78a072c9e9b429dd2d6a71ebfaa6242105763bd3eba2f6024dd89bb8796872cf"
+    },
+    {
+      "game": "game-064",
+      "sourceArtifactRun": 52777850470,
+      "capture": "390-064.jpg",
+      "captureSha256": "ca475fca9ae87f99ae3e3f233843cc2839826e0c12790ccd911d2c70397f5654",
+      "crop": [
+        32,
+        306,
+        358,
+        526
+      ],
+      "imageSha256": "055f6715b9a859d54107cd6f3e1e76e7bd864b22e773a7f77d09ecd3e62bdc45"
+    },
+    {
+      "game": "game-067",
+      "sourceArtifactRun": 52777850470,
+      "capture": "390-067.jpg",
+      "captureSha256": "c351e3059648c54deb07eea8dc9df789e7bf39698513c783edf13962701fb8ed",
+      "crop": [
+        32,
+        323,
+        358,
+        542
+      ],
+      "imageSha256": "bc876faecf6ff5efe1c6827463a3ca298e769366bc183a91316d6cd4ba639d87"
+    },
+    {
+      "game": "game-072",
+      "sourceArtifactRun": 52777850470,
+      "capture": "390-072.jpg",
+      "captureSha256": "d35fa557c37620f515a2654e738d123e3ca629881c1070e29f2031f90c75e0b1",
+      "crop": [
+        32,
+        306,
+        358,
+        533
+      ],
+      "imageSha256": "6820c56ab4f29249bda19b885e31d8895d4dc6016d176c5d1051688a2f6139e5"
+    },
+    {
+      "game": "game-080",
+      "sourceArtifactRun": 52777850470,
+      "capture": "390-080.jpg",
+      "captureSha256": "7a21c80c4f60f55be7790a6b64125cccc287ba2ffd4037477efe86c6dc4b17db",
+      "crop": [
+        32,
+        306,
+        358,
+        730
+      ],
+      "imageSha256": "32d63569d2281f79a35b3fc9b26145a328e33fdf7071fe5acdd05a4d339f0be2"
+    },
+    {
+      "game": "game-091",
+      "sourceArtifactRun": 52777850470,
+      "capture": "terminal-091-won.jpg",
+      "captureSha256": "7d5bef394cbd5508b39ca59aaf2359b9196c7fcf095ecfe3661d59a91691cc3b",
+      "crop": [
+        168,
+        454,
+        932,
+        665
+      ],
+      "imageSha256": "4ce111c1ecfe894170e9add950a6288e3eba2e635b836655cad2057ad717f817"
     }
   ]
 }
