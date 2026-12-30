@@ -1,6 +1,54 @@
 {
-  "version": "20261230-worlds-3",
+  "version": "20261230-worlds-4",
   "assets": [
+    {
+      "name": "catch-apple.webp",
+      "bytes": 25342,
+      "sha256": "26170f8e2e284f480605d43e77e21467e5113d747ba1a71593c54d2318b52a7a",
+      "width": 256,
+      "height": 256,
+      "alpha": true
+    },
+    {
+      "name": "catch-bad.webp",
+      "bytes": 28280,
+      "sha256": "2bf45baeadcf9e040431d66a691292be29b57c2c8edff75e2f8088a1226a600f",
+      "width": 256,
+      "height": 256,
+      "alpha": true
+    },
+    {
+      "name": "catch-basket.webp",
+      "bytes": 30396,
+      "sha256": "8f5b4fbfb15156100fecdc5141edb81ac2998281c5bbef218506bd9c0d150471",
+      "width": 256,
+      "height": 256,
+      "alpha": true
+    },
+    {
+      "name": "catch-orange.webp",
+      "bytes": 25802,
+      "sha256": "0fbb4c0681fd6de892de24ff73b935b55c381fab43f1bc1fd4f01302ca21c292",
+      "width": 256,
+      "height": 256,
+      "alpha": true
+    },
+    {
+      "name": "catch-pear.webp",
+      "bytes": 21638,
+      "sha256": "045cc48d757a97425cf15e71cf382902a492e98153231c555f3a19fd366f97a4",
+      "width": 256,
+      "height": 256,
+      "alpha": true
+    },
+    {
+      "name": "curl-stone.webp",
+      "bytes": 26874,
+      "sha256": "437ce77020e486cb9abdc583c8ba1829788ba3313e3c27c1d18ceaadf78b5ca8",
+      "width": 256,
+      "height": 256,
+      "alpha": true
+    },
     {
       "name": "game-003-bg-1.webp",
       "sha256": "297f39f2e03af33dd8e622afef3204cb75c8f800108d5e1c1e4496a4d2596976",
@@ -106,6 +154,46 @@
       "bytes": 25350
     },
     {
+      "name": "game-008-bg-1.webp",
+      "bytes": 62836,
+      "sha256": "eaff88c517e0c53960629a0f0331b59a522aacb910d78204650739670b822594",
+      "width": 720,
+      "height": 480,
+      "alpha": false
+    },
+    {
+      "name": "game-008-bg-2.webp",
+      "bytes": 64818,
+      "sha256": "d4656a434c30104295dfc62594c92aad6fa51dda0395b9d955d6c4c023b6d8ae",
+      "width": 720,
+      "height": 480,
+      "alpha": false
+    },
+    {
+      "name": "game-008-bg-3.webp",
+      "bytes": 69414,
+      "sha256": "fd3e6cbc560a92e9e24cb216ba56bb0945606a6cab0125481b9c3bc6084a3f60",
+      "width": 720,
+      "height": 480,
+      "alpha": false
+    },
+    {
+      "name": "game-008-bg-4.webp",
+      "bytes": 63068,
+      "sha256": "47f3cdd93a62e4a49339b19ba4ea2f6dbd747730253386ae7ea7757719dc31eb",
+      "width": 720,
+      "height": 480,
+      "alpha": false
+    },
+    {
+      "name": "game-008-bg.webp",
+      "bytes": 67926,
+      "sha256": "a56d9e2d8be432d623fa63a80f6ad7ef6d7695c77cdc7677c19a9785fe77c8d1",
+      "width": 720,
+      "height": 480,
+      "alpha": false
+    },
+    {
       "name": "game-012-bg-1.webp",
       "sha256": "cf9ce556135259ae4e67df0cf2284d01b43d3b300da1d90cb3c5be71167ab23a",
       "width": 504,
@@ -152,6 +240,46 @@
       "height": 298,
       "alpha": true,
       "bytes": 35144
+    },
+    {
+      "name": "game-013-bg-1.webp",
+      "bytes": 102900,
+      "sha256": "2bcc64c45444018fae1bea92e8e0a866ba56acde872228642aee89cce2cb60b9",
+      "width": 720,
+      "height": 480,
+      "alpha": false
+    },
+    {
+      "name": "game-013-bg-2.webp",
+      "bytes": 71670,
+      "sha256": "f9860fb5c197a22f7285c95dbead655e6714762dd48019a179542251812683ed",
+      "width": 720,
+      "height": 480,
+      "alpha": false
+    },
+    {
+      "name": "game-013-bg-3.webp",
+      "bytes": 84880,
+      "sha256": "9d2509bd902265602175703fd98945a5d79a33e3c461fa9d48d7513388df7fdc",
+      "width": 720,
+      "height": 480,
+      "alpha": false
+    },
+    {
+      "name": "game-013-bg-4.webp",
+      "bytes": 86662,
+      "sha256": "2b4d503236ad4fc06f93deab1989a5442f9bfa2a6ad9c7368ec322272ab918b1",
+      "width": 720,
+      "height": 480,
+      "alpha": false
+    },
+    {
+      "name": "game-013-bg.webp",
+      "bytes": 79208,
+      "sha256": "42c2825589fe4761b70e7df877ae49d55634fd7d4f4645529b576162835de320",
+      "width": 720,
+      "height": 480,
+      "alpha": false
     },
     {
       "name": "game-014-bg-1.webp",
@@ -298,6 +426,46 @@
       "bytes": 31548
     },
     {
+      "name": "game-024-bg-1.webp",
+      "bytes": 39180,
+      "sha256": "f73ea7f3da5363a0ec628404174ec5b5bd25a41f1107c7d321d9aa5dae21985e",
+      "width": 720,
+      "height": 480,
+      "alpha": false
+    },
+    {
+      "name": "game-024-bg-2.webp",
+      "bytes": 71782,
+      "sha256": "b39181ae4870c73890938dcb52ae038e1bac0a9040e67464b4424a976f10c0b0",
+      "width": 720,
+      "height": 480,
+      "alpha": false
+    },
+    {
+      "name": "game-024-bg-3.webp",
+      "bytes": 52112,
+      "sha256": "269e8cb9900a17364b5450071913b769ebf3d74500b7605a998a69096fbe7eed",
+      "width": 720,
+      "height": 480,
+      "alpha": false
+    },
+    {
+      "name": "game-024-bg-4.webp",
+      "bytes": 75288,
+      "sha256": "53bf7309c95fabbd9e9b72f15d5fa851e97135fe04f803c20a075a85157791ce",
+      "width": 720,
+      "height": 480,
+      "alpha": false
+    },
+    {
+      "name": "game-024-bg.webp",
+      "bytes": 64658,
+      "sha256": "ce2195b8a224a3987252b1388d57af86d3588477d6dac73c052fc3c976170a4c",
+      "width": 720,
+      "height": 480,
+      "alpha": false
+    },
+    {
       "name": "game-031-bg-1.webp",
       "sha256": "3a4d9c7dde260fcac33f8fe028fc8b8150dff5d5ac8ee37d98f64b02bc75fe9f",
       "width": 504,
@@ -394,6 +562,46 @@
       "bytes": 34738
     },
     {
+      "name": "game-039-bg-1.webp",
+      "bytes": 68052,
+      "sha256": "ada774bed6aad00ab1d5c3daf495ae371203c01f79e321f9e190974cbdf43485",
+      "width": 720,
+      "height": 480,
+      "alpha": false
+    },
+    {
+      "name": "game-039-bg-2.webp",
+      "bytes": 94580,
+      "sha256": "43a07c021c660757a049e44b9c0eab5a38c88435e32c6c9d1eb156f72a3351f4",
+      "width": 720,
+      "height": 480,
+      "alpha": false
+    },
+    {
+      "name": "game-039-bg-3.webp",
+      "bytes": 71174,
+      "sha256": "91f71a9f6a6fd331f6c7863c8e38ae217ca087ba355c68fad8470e0cb1084573",
+      "width": 720,
+      "height": 480,
+      "alpha": false
+    },
+    {
+      "name": "game-039-bg-4.webp",
+      "bytes": 86004,
+      "sha256": "fd58c97ecabab8c5abf8adb9f018582d460636d7052974bda8a5c91e7d236160",
+      "width": 720,
+      "height": 480,
+      "alpha": false
+    },
+    {
+      "name": "game-039-bg.webp",
+      "bytes": 76580,
+      "sha256": "d95b315f61dfe5703aa4882be97ec67c16dd73479a5a8d23ea0659e15acb003d",
+      "width": 720,
+      "height": 480,
+      "alpha": false
+    },
+    {
       "name": "game-041-bg-1.webp",
       "sha256": "e69c6136c325fa1c6f2872db24e99ac49bbe6162a5a58e3790e7548456a14645",
       "width": 504,
@@ -442,6 +650,46 @@
       "bytes": 22010
     },
     {
+      "name": "game-048-bg-1.webp",
+      "bytes": 73730,
+      "sha256": "25d7b919fbbcc605ce55d623e1d2ceebdd4693fd4c8ea7291fe4f6d99e09d2ff",
+      "width": 720,
+      "height": 480,
+      "alpha": false
+    },
+    {
+      "name": "game-048-bg-2.webp",
+      "bytes": 69924,
+      "sha256": "1598d5cc45fd13d882f6998bd8274e8a0a8e0e3550d8138b4cbc052226dc8346",
+      "width": 720,
+      "height": 480,
+      "alpha": false
+    },
+    {
+      "name": "game-048-bg-3.webp",
+      "bytes": 70996,
+      "sha256": "32e61311ee30dd1f2f8dda78e8428138bb54741ebc3b62763eca1bdc3210cb14",
+      "width": 720,
+      "height": 480,
+      "alpha": false
+    },
+    {
+      "name": "game-048-bg-4.webp",
+      "bytes": 93914,
+      "sha256": "baf0907a7d3ad48f28a5a70777da0fe4927734a84ec7939ab0612e18e32b85cc",
+      "width": 720,
+      "height": 480,
+      "alpha": false
+    },
+    {
+      "name": "game-048-bg.webp",
+      "bytes": 78792,
+      "sha256": "090c7d87c92d4e756e05663d73a2f3a042ad51c3aa06f2ce185e10417871bbc4",
+      "width": 720,
+      "height": 480,
+      "alpha": false
+    },
+    {
       "name": "game-052-bg-1.webp",
       "sha256": "916ecdd2262bc883afaf2233e631e4fb3f748f460c54a7853fa01447e553765f",
       "width": 504,
@@ -488,6 +736,46 @@
       "height": 320,
       "alpha": true,
       "bytes": 23264
+    },
+    {
+      "name": "game-053-bg-1.webp",
+      "bytes": 67086,
+      "sha256": "aa7788bf7418a3f0782eb6e54267c1ede23b6ebd937de0cda40c3cae65c6a1f0",
+      "width": 720,
+      "height": 480,
+      "alpha": false
+    },
+    {
+      "name": "game-053-bg-2.webp",
+      "bytes": 79278,
+      "sha256": "37c72549cc8c2991ef2af2924b584ef42f2f3c5cd3a1d4829c03e8169d046e9d",
+      "width": 720,
+      "height": 480,
+      "alpha": false
+    },
+    {
+      "name": "game-053-bg-3.webp",
+      "bytes": 87834,
+      "sha256": "e59cbbdc6a27d5dc3feeab0e557dda74c4dadbf532a60cfd1e2363aaf6ca1bd4",
+      "width": 720,
+      "height": 480,
+      "alpha": false
+    },
+    {
+      "name": "game-053-bg-4.webp",
+      "bytes": 95036,
+      "sha256": "17c31e339c2b1daf587a326b96db421131edddbb1b24db9556574399e2666f77",
+      "width": 720,
+      "height": 480,
+      "alpha": false
+    },
+    {
+      "name": "game-053-bg.webp",
+      "bytes": 100210,
+      "sha256": "28302282d2c9e4515a029494cc2a4420f1ebfd6845291c267758e0fe6c9ffca0",
+      "width": 720,
+      "height": 480,
+      "alpha": false
     },
     {
       "name": "game-055-bg-1.webp",
@@ -682,6 +970,46 @@
       "bytes": 21046
     },
     {
+      "name": "game-065-bg-1.webp",
+      "bytes": 57096,
+      "sha256": "5543f02ccdfdfecc87e3bf9f6b8c9e25e173f59172af75b2c2d06e80e8c45d0b",
+      "width": 720,
+      "height": 480,
+      "alpha": false
+    },
+    {
+      "name": "game-065-bg-2.webp",
+      "bytes": 65812,
+      "sha256": "e60f8fc061857df1933eec639e24db2e290a44092b88f639cbe58aac693017e6",
+      "width": 720,
+      "height": 480,
+      "alpha": false
+    },
+    {
+      "name": "game-065-bg-3.webp",
+      "bytes": 72286,
+      "sha256": "d43f73a31359c1e425b14e75937899a81e70c4521aa1f9d8226bebf928df7af6",
+      "width": 720,
+      "height": 480,
+      "alpha": false
+    },
+    {
+      "name": "game-065-bg-4.webp",
+      "bytes": 85612,
+      "sha256": "ae1247271d8d21aeb8aa44063aac04cd01b566ccbf4fb556d7f6355eac6765e2",
+      "width": 720,
+      "height": 480,
+      "alpha": false
+    },
+    {
+      "name": "game-065-bg.webp",
+      "bytes": 76724,
+      "sha256": "d29daa139164c72e8293753ff09216a373b26c673b82c05a9450195a75d49f71",
+      "width": 720,
+      "height": 480,
+      "alpha": false
+    },
+    {
       "name": "game-070-bg-1.webp",
       "sha256": "d1f6b65ffa53aaeb0626a7e5dc6f56b5034e20ecc7b50665d551eb248f65650e",
       "width": 504,
@@ -826,6 +1154,46 @@
       "bytes": 32414
     },
     {
+      "name": "game-076-bg-1.webp",
+      "bytes": 90338,
+      "sha256": "516a7f2ee041fa636fa2fd03b24629c5230a377d829a7d656146d9346dbc94cc",
+      "width": 720,
+      "height": 480,
+      "alpha": false
+    },
+    {
+      "name": "game-076-bg-2.webp",
+      "bytes": 75620,
+      "sha256": "f947ccf6e3ee7d966ca29bcaba2fd1496026aa9324a1102ca44270433edc4dd7",
+      "width": 720,
+      "height": 480,
+      "alpha": false
+    },
+    {
+      "name": "game-076-bg-3.webp",
+      "bytes": 90018,
+      "sha256": "d8c57615414947442ab7372e84d305f9cade0bdb8ae0203a8bfb646793045da7",
+      "width": 720,
+      "height": 480,
+      "alpha": false
+    },
+    {
+      "name": "game-076-bg-4.webp",
+      "bytes": 86332,
+      "sha256": "b22c86d8f8ba87e6a5f7505ecbdc9a19e57e494b4b6bbf9ee5e22ccb9ef28665",
+      "width": 720,
+      "height": 480,
+      "alpha": false
+    },
+    {
+      "name": "game-076-bg.webp",
+      "bytes": 75044,
+      "sha256": "2c8e063222d323e40228b39a5cf571e43258ccc5d1b82f59b6ad5680abc88fe1",
+      "width": 720,
+      "height": 480,
+      "alpha": false
+    },
+    {
       "name": "game-081-bg-1.webp",
       "sha256": "76c2dbbbfcfc1e9b370e567d0487a0e9a9ca9660650c697298002821d4281023",
       "width": 504,
@@ -872,6 +1240,46 @@
       "height": 320,
       "alpha": true,
       "bytes": 36342
+    },
+    {
+      "name": "game-084-bg-1.webp",
+      "bytes": 41156,
+      "sha256": "1d19f71014cde99a5a61ca95f7bae47a4347f866fe1666b9218d2a3ed1d24077",
+      "width": 720,
+      "height": 480,
+      "alpha": false
+    },
+    {
+      "name": "game-084-bg-2.webp",
+      "bytes": 76044,
+      "sha256": "b49b988311789a7f56596b8b0f3c6e3c439d0211ae91a0cc60ac628ab96f754a",
+      "width": 720,
+      "height": 480,
+      "alpha": false
+    },
+    {
+      "name": "game-084-bg-3.webp",
+      "bytes": 73824,
+      "sha256": "847a14ba8355f1c90e6ce88b8d5828fddff634e67423c84176b4187cb0aa18be",
+      "width": 720,
+      "height": 480,
+      "alpha": false
+    },
+    {
+      "name": "game-084-bg-4.webp",
+      "bytes": 64122,
+      "sha256": "4fc9174be1786a7ec1dddc2ab85b250decbfa9454c06d53241ae039e42b81bc6",
+      "width": 720,
+      "height": 480,
+      "alpha": false
+    },
+    {
+      "name": "game-084-bg.webp",
+      "bytes": 68548,
+      "sha256": "0d166e507fac4c88f1a139701686caafe4cb1b3ee56b0e326e4f619d7c38d815",
+      "width": 720,
+      "height": 480,
+      "alpha": false
     },
     {
       "name": "game-092-bg-1.webp",
@@ -970,6 +1378,46 @@
       "bytes": 46576
     },
     {
+      "name": "game-098-bg-1.webp",
+      "bytes": 67438,
+      "sha256": "62fbaf4d2a79c2d09f2626c17de5b5620034468c8eeec791f786a6b751b927d7",
+      "width": 720,
+      "height": 480,
+      "alpha": false
+    },
+    {
+      "name": "game-098-bg-2.webp",
+      "bytes": 90172,
+      "sha256": "8463a3750449c2e557650710f96e655a44789f0b9b9226d1f6c2bafae04ef3c3",
+      "width": 720,
+      "height": 480,
+      "alpha": false
+    },
+    {
+      "name": "game-098-bg-3.webp",
+      "bytes": 77628,
+      "sha256": "436b9e49f315eeb69b9806cf7f10aae8ef4c5ac35ed2c807f98c6c43e135736b",
+      "width": 720,
+      "height": 480,
+      "alpha": false
+    },
+    {
+      "name": "game-098-bg-4.webp",
+      "bytes": 65804,
+      "sha256": "90302ffe2630639afc56d9fd098b9bbc3217b4b725a9350be30f0f0d63951f9a",
+      "width": 720,
+      "height": 480,
+      "alpha": false
+    },
+    {
+      "name": "game-098-bg.webp",
+      "bytes": 85480,
+      "sha256": "ff6ebf2744988b19fe2a39d5007c2215736e2d9c8224addb037e4942a38ee0bb",
+      "width": 720,
+      "height": 480,
+      "alpha": false
+    },
+    {
       "name": "hidden-apple.webp",
       "sha256": "b065c8869c60f63788c76410939983e642cb3dc2188830b7fff0029c61f21579",
       "width": 159,
@@ -1064,6 +1512,14 @@
       "height": 136,
       "alpha": true,
       "bytes": 11274
+    },
+    {
+      "name": "lights-lantern.webp",
+      "bytes": 22476,
+      "sha256": "9938e8fa85a381cd8c249011feab6f68f9fb6f0c690ebf91d4431c32408b9021",
+      "width": 256,
+      "height": 256,
+      "alpha": true
     },
     {
       "name": "memory-0.webp",
@@ -1178,6 +1634,38 @@
       "bytes": 15176
     },
     {
+      "name": "river-boat.webp",
+      "bytes": 15184,
+      "sha256": "075c8e21dbc40b5d848a338c64e015d668633a10fe7a28046148a72a9a5afec9",
+      "width": 256,
+      "height": 256,
+      "alpha": true
+    },
+    {
+      "name": "river-canoe.webp",
+      "bytes": 11384,
+      "sha256": "06f836e2336b30d33d0b670846fe1a18b0425bff939c737057c016419dfb5987",
+      "width": 256,
+      "height": 256,
+      "alpha": true
+    },
+    {
+      "name": "river-fox.webp",
+      "bytes": 13172,
+      "sha256": "240094a4ce3cd5b553e41502843c8a0ba6c5b3e8e81e754bb530462f78a0d616",
+      "width": 256,
+      "height": 256,
+      "alpha": true
+    },
+    {
+      "name": "river-traveler.webp",
+      "bytes": 21598,
+      "sha256": "0618b432738b1fd1be5beb6176cd098d41453d4edafb2c53cb3732be52838865",
+      "width": 256,
+      "height": 256,
+      "alpha": true
+    },
+    {
       "name": "shadow-anchor.webp",
       "sha256": "cbc20aee2c8a742606b558083e3a19618d9956fd622ef779efc23f5a50dd4c83",
       "width": 136,
@@ -1272,6 +1760,86 @@
       "height": 180,
       "alpha": true,
       "bytes": 7026
+    },
+    {
+      "name": "shapes-amber.webp",
+      "bytes": 22976,
+      "sha256": "a436294b0c5efa062231ced753efb9cd864441ee7fa2ab0b6b6febd4cbe05ffb",
+      "width": 256,
+      "height": 256,
+      "alpha": true
+    },
+    {
+      "name": "shapes-mosaic.webp",
+      "bytes": 32874,
+      "sha256": "80be41f6ff88d8bf6dba75a795c05f1f37884865af792ff66a3bec19ff69b996",
+      "width": 256,
+      "height": 256,
+      "alpha": true
+    },
+    {
+      "name": "spacing-book.webp",
+      "bytes": 29180,
+      "sha256": "d88957e46f2933988754d413998d6c1464f91a029d6ce2d6475f6d356742116e",
+      "width": 256,
+      "height": 256,
+      "alpha": true
+    },
+    {
+      "name": "stars-jewel.webp",
+      "bytes": 22940,
+      "sha256": "c54f918e091ff51d8382c8bf1c9c6c095da3d054cc97f3abb3367ef6b957c428",
+      "width": 256,
+      "height": 256,
+      "alpha": true
+    },
+    {
+      "name": "stealth-emerald.webp",
+      "bytes": 23976,
+      "sha256": "39e642fe09b31f6eb3f07d98952e7f185b0a88c4046114e6db19f34c635f3da8",
+      "width": 256,
+      "height": 256,
+      "alpha": true
+    },
+    {
+      "name": "stealth-exit.webp",
+      "bytes": 24512,
+      "sha256": "cb54c54c43cdbbd7778b6e9153ac79c26f9ce2e05b01e08769579916088ba488",
+      "width": 256,
+      "height": 256,
+      "alpha": true
+    },
+    {
+      "name": "stealth-explorer.webp",
+      "bytes": 18086,
+      "sha256": "7ef663f436ad39362af60cbada94afd599f49dd2c00b983a8f46ce11c9fadf8b",
+      "width": 256,
+      "height": 256,
+      "alpha": true
+    },
+    {
+      "name": "stealth-guard.webp",
+      "bytes": 19190,
+      "sha256": "16e8df0f77df165946365596036a3763a7bf06c655780662a34e42028c74cf44",
+      "width": 256,
+      "height": 256,
+      "alpha": true
+    },
+    {
+      "name": "sudoku-tile.webp",
+      "bytes": 21592,
+      "sha256": "1fdec4896459e8876291f74634e8219e064be3bf2b538a5cf32bee107bad58b8",
+      "width": 256,
+      "height": 256,
+      "alpha": true
+    },
+    {
+      "name": "track-cup.webp",
+      "bytes": 26000,
+      "sha256": "4f638a5cebcd74e0155b89471aa67129f1b7c5597c472a57ec5182971da969b1",
+      "width": 256,
+      "height": 256,
+      "alpha": true
     }
   ]
 }

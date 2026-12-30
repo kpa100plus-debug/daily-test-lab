@@ -29,7 +29,7 @@ test('SEO pages exactly match approved game routes and embedded games cannot con
  };
  const hub=await readFile(base+'arcade/index.html','utf8');
  verifyWrapperAds(hub);
- assert.equal((hub.match(/class="quality-card"/g)||[]).length,20);
+ assert.equal((hub.match(/class="quality-card"/g)||[]).length,30);
  assert(!hub.includes('/arcade/game-001/'));
  const sitemap=await readFile(base+'sitemap.xml','utf8');
  const routes=[...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);

@@ -7,11 +7,11 @@ const advance=(s,n,act=()=>{})=>{for(let i=0;i<n&&s.status==='playing';i++){act(
 const begin=(type,stage=1,seed=1234,score=0)=>{const s=createGame(type,stage,seed,score);assert.equal(s.status,'ready');start(s);assert.equal(s.status,'playing');return s};
 test('six distinct engines and all original 100 routes/inventory remain untouched',async()=>{
  assert.equal(Object.keys(IDs).length,6);assert.equal(new Set(Object.values(IDs)).size,6);
- assert.equal((await readdir('src/site/arcade/play')).length,100);assert.equal((await readdir('src/site/arcade/premium')).length,20);
- assert.equal(premiumIds.size,20);assert(Object.keys(IDs).every(id=>premiumIds.has(id)));
- assert.equal((await readdir('src/site/assets/img/arcade-premium')).length,20);
- const hub=await readFile('dist/arcade/index.html','utf8');assert.equal((hub.match(/class="quality-card"/g)||[]).length,20);
- assert.equal((hub.match(/data-quality-id=/g)||[]).length,20);assert(!hub.includes('/arcade/game-001/'));
+ assert.equal((await readdir('src/site/arcade/play')).length,100);assert.equal((await readdir('src/site/arcade/premium')).length,30);
+ assert.equal(premiumIds.size,30);assert(Object.keys(IDs).every(id=>premiumIds.has(id)));
+ assert.equal((await readdir('src/site/assets/img/arcade-premium')).length,30);
+ const hub=await readFile('dist/arcade/index.html','utf8');assert.equal((hub.match(/class="quality-card"/g)||[]).length,30);
+ assert.equal((hub.match(/data-quality-id=/g)||[]).length,30);assert(!hub.includes('/arcade/game-001/'));
  for(const id of Object.keys(IDs)){
   const h=await readFile('dist/arcade/'+id+'/index.html','utf8'),inner=await readFile('dist/arcade/premium/'+id+'.html','utf8');assert(h.includes('/arcade/premium/'+id+'.html'));assert(h.includes('/arcade/play/'+id+'.html'));
   assert(inner.includes("connect-src 'none'")&&inner.includes('noindex,nofollow'));assert(!inner.includes('adsbygoogle'));assert(inner.includes('premium-six-ui.js'));
